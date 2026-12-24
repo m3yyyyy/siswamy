@@ -2,6 +2,7 @@ import type { Metadata, Viewport } from "next";
 import { Geist, Geist_Mono } from "next/font/google";
 import { Analytics } from "@vercel/analytics/next";
 import ServiceWorkerRegister from "@/components/ServiceWorkerRegister";
+import { ThemeSync } from "@/components/ThemeProvider";
 import { getSiteUrl } from "@/lib/siteUrl";
 import "./globals.css";
 
@@ -17,8 +18,13 @@ const geistMono = Geist_Mono({
 
 const siteUrl = getSiteUrl();
 
+const THEME_INIT_SCRIPT = `(function(){try{var t=localStorage.getItem("siswamy_theme")||"system";var d=t==="dark"||(t==="system"&&window.matchMedia("(prefers-color-scheme: dark)").matches);document.documentElement.classList.toggle("dark",d);document.documentElement.dataset.theme=d?"dark":"light";}catch(e){}})();`;
+
 export const viewport: Viewport = {
-  themeColor: "#059669",
+  themeColor: [
+    { media: "(prefers-color-scheme: light)", color: "#f6f8fb" },
+    { media: "(prefers-color-scheme: dark)", color: "#07090d" },
+  ],
 };
 
 export const metadata: Metadata = {
@@ -28,7 +34,7 @@ export const metadata: Metadata = {
     template: "%s",
   },
   description:
-    "Discover federal aid, all 14 state IPT grants, Zakat education schemes, transit passes, and .edu.my student perks across Malaysia.",
+    "Discover federal aid, all 14 state IPT grants, Zakat education schemes, transit passes and .edu.my student perks across Malaysia.",
   applicationName: "SiswaMY",
   icons: {
     icon: [
@@ -51,7 +57,7 @@ export const metadata: Metadata = {
   openGraph: {
     title: "SiswaMY Benefits Hub — Malaysian Student Grants, Zakat & Perks",
     description:
-      "Match federal aid, state IPT grants, Zakat schemes, transit passes, and .edu.my discounts in one place.",
+      "Match federal aid, state IPT grants, Zakat schemes, transit passes and .edu.my discounts in one place.",
     url: siteUrl,
     siteName: "SiswaMY Benefits Hub",
     type: "website",
@@ -70,10 +76,14 @@ export default function RootLayout({
   children: React.ReactNode;
 }>) {
   return (
-    <html lang="en">
+    <html lang="en" suppressHydrationWarning>
+      <head>
+        <script dangerouslySetInnerHTML={{ __html: THEME_INIT_SCRIPT }} />
+      </head>
       <body
-        className={`${geistSans.variable} ${geistMono.variable} antialiased`}
+        className={`${geistSans.variable} ${geistMono.variable} min-h-screen bg-canvas text-ink antialiased flagship-mesh`}
       >
+        <ThemeSync />
         {children}
         <ServiceWorkerRegister />
         <Analytics />

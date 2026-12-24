@@ -106,6 +106,14 @@
           "notes_en": "Typically submitted through HEP at the start of each intake semester.",
           "notes_ms": "Lazimnya dihantar melalui HEP pada awal setiap semester kemasukan."
         }
+      ],
+      "value_highlight_ms": "Yuran Pengajian + Elaun Bulanan (Tiada Had Pendapatan)",
+      "required_documents_ms": [
+        "MyKad",
+        "Kad OKU JKM",
+        "Surat Tawaran IPT",
+        "Invois Yuran",
+        "Penyata Akaun Bank"
       ]
     },
     {
@@ -193,6 +201,11 @@
           "notes_en": "Typically disbursed at the start of the new school academic year.",
           "notes_ms": "Lazimnya diagihkan pada awal tahun akademik persekolahan."
         }
+      ],
+      "value_highlight_ms": "RM150 BAP + Laluan Tingkatan 6",
+      "required_documents_ms": [
+        "MyKad",
+        "Pengesahan Pendaftaran Sekolah"
       ]
     },
     {
@@ -293,6 +306,10 @@
           "notes_en": "Credited on MOF/MyKasih schedules; check balance regularly before year-end expiry.",
           "notes_ms": "Dikreditkan mengikut jadual MOF/MyKasih; semak baki sebelum tamat tempoh akhir tahun."
         }
+      ],
+      "value_highlight_ms": "Kredit Barangan Asas Tanpa Tunai MyKad",
+      "required_documents_ms": [
+        "MyKad"
       ]
     },
     {
@@ -394,6 +411,14 @@
           "notes_en": "Opens in scheduled batches each year; verify active window at hpipt.selangor.gov.my.",
           "notes_ms": "Dibuka mengikut sesi tahunan; semak tarikh semasa di hpipt.selangor.gov.my."
         }
+      ],
+      "value_highlight_ms": "Geran RM1,000 Sekali Bayar",
+      "required_documents_ms": [
+        "MyKad (Pelajar & Ibu Bapa)",
+        "Sijil Lahir",
+        "Surat Tawaran IPT",
+        "Bukti Pendapatan Isi Rumah",
+        "Penyata Bank"
       ]
     },
     {
@@ -494,6 +519,13 @@
           "notes_en": "Check e-maik.my for current intake processing schedules and required stamp approvals.",
           "notes_ms": "Semak e-maik.my untuk jadual pemprosesan dan pengesahan dokumen semasa."
         }
+      ],
+      "value_highlight_ms": "Bantuan Zakat IPT Sekali Bayar / Lanjutan",
+      "required_documents_ms": [
+        "MyKad (Pelajar & Ibu Bapa)",
+        "Surat Tawaran / Surat Pengesahan Pelajar",
+        "Bukti Pendapatan Isi Rumah",
+        "Penyata Bank"
       ]
     },
     {
@@ -601,6 +633,14 @@
           "notes_en": "2026 batch closed 19 December 2026; check portal for 2027 opening.",
           "notes_ms": "Sesi 2026 ditutup pada 19 Disember 2026; semak portal bagi pembukaan 2027."
         }
+      ],
+      "value_highlight_ms": "Geran RM1,500–RM2,000 Sekali Bayar",
+      "required_documents_ms": [
+        "MyKad (Pelajar & Ibu Bapa)",
+        "Sijil Lahir",
+        "Surat Tawaran IPT",
+        "Bukti Pendapatan Isi Rumah",
+        "Penyata Bank"
       ]
     },
     {
@@ -697,6 +737,13 @@
           "notes_en": "Sub-schemes open throughout the year; verify current intake windows on yayasansarawak.org.my.",
           "notes_ms": "Skim berbeza dibuka sepanjang tahun; semak tarikh semasa di yayasansarawak.org.my."
         }
+      ],
+      "value_highlight_ms": "Bantuan Pendaftaran + Pembiayaan",
+      "required_documents_ms": [
+        "MyKad (Status K)",
+        "Sijil Lahir",
+        "Surat Tawaran IPT",
+        "Akaun SarawakID"
       ]
     },
     {
@@ -797,6 +844,13 @@
           "notes_en": "Check YPJ portal announcements for batch opening and closing dates.",
           "notes_ms": "Semak pengumuman portal YPJ bagi tarikh buka dan tutup sesi."
         }
+      ],
+      "value_highlight_ms": "Bantuan Pendaftaran RM500–RM1,000",
+      "required_documents_ms": [
+        "MyKad (Pelajar & Ibu Bapa)",
+        "Sijil Lahir",
+        "Surat Tawaran IPT",
+        "Bukti Pendapatan"
       ]
     },
     {
@@ -900,6 +954,13 @@
           "notes_en": "Opens in state-announced batches via SPPNK Kedah.",
           "notes_ms": "Dibuka mengikut sesi pengumuman SPPNK Kedah."
         }
+      ],
+      "value_highlight_ms": "Geran RM300 Sekali Bayar",
+      "required_documents_ms": [
+        "MyKad (Pelajar & Ibu Bapa)",
+        "Surat Tawaran IPT",
+        "Bukti Pendapatan",
+        "Penyata Bank"
       ]
     },
     {
@@ -996,6 +1057,13 @@
           "notes_en": "Check iBITA portal for periodic intake windows.",
           "notes_ms": "Semak portal iBITA bagi tempoh permohonan berkala."
         }
+      ],
+      "value_highlight_ms": "Geran RM800–RM1,200 Sekali Bayar",
+      "required_documents_ms": [
+        "MyKad (Pelajar & Ibu Bapa)",
+        "Surat Tawaran IPT",
+        "Bukti Pendapatan Isi Rumah",
+        "Bukti Akaun Bank"
       ]
     },
     {
@@ -1088,6 +1156,13 @@
           "notes_en": "Typically requires submission within a few months of registration; confirm on yayasanperak.gov.my.",
           "notes_ms": "Lazimnya perlu dihantar dalam beberapa bulan selepas mendaftar; sahkan di yayasanperak.gov.my."
         }
+      ],
+      "value_highlight_ms": "Geran RM500–RM1,000 Sekali Bayar",
+      "required_documents_ms": [
+        "MyKad (Pelajar & Ibu Bapa)",
+        "Sijil Lahir",
+        "Surat Tawaran IPT",
+        "Bukti Pendapatan"
       ]
     },
     {
@@ -1191,6 +1266,13 @@
           "notes_en": "Check yp.org.my for scheduled batch openings.",
           "notes_ms": "Semak yp.org.my bagi jadual pembukaan sesi."
         }
+      ],
+      "value_highlight_ms": "Bantuan Sekali Bayar + Pembiayaan Negeri",
+      "required_documents_ms": [
+        "MyKad (Pelajar & Ibu Bapa)",
+        "Sijil Lahir",
+        "Surat Tawaran IPT",
+        "Bukti Pendapatan"
       ]
     },
     {
@@ -1292,6 +1374,13 @@
           "notes_en": "Check yt.gov.my announcements for active intake dates.",
           "notes_ms": "Semak pengumuman yt.gov.my bagi tarikh permohonan semasa."
         }
+      ],
+      "value_highlight_ms": "Geran Persediaan Negeri Sekali Bayar",
+      "required_documents_ms": [
+        "MyKad (Pelajar & Ibu Bapa)",
+        "Sijil Lahir",
+        "Surat Tawaran IPT",
+        "Bukti Pendapatan"
       ]
     },
     {
@@ -1383,6 +1472,13 @@
           "notes_en": "Check yns.gov.my for active monthly/semester cutoffs.",
           "notes_ms": "Semak yns.gov.my bagi tarikh tutup bulanan atau semester semasa."
         }
+      ],
+      "value_highlight_ms": "Bantuan Sekali Bayar + Sokongan Pengajian",
+      "required_documents_ms": [
+        "MyKad (Pelajar & Ibu Bapa)",
+        "Sijil Lahir",
+        "Surat Tawaran IPT",
+        "Bukti Pendapatan"
       ]
     },
     {
@@ -1480,6 +1576,13 @@
           "notes_en": "Check tapem.melaka.gov.my for active intake dates.",
           "notes_ms": "Semak tapem.melaka.gov.my bagi tarikh sesi semasa."
         }
+      ],
+      "value_highlight_ms": "Bantuan Sekali Bayar + Pinjaman Negeri",
+      "required_documents_ms": [
+        "MyKad (Pelajar & Ibu Bapa)",
+        "Sijil Lahir",
+        "Surat Tawaran IPT",
+        "Bukti Pendapatan"
       ]
     },
     {
@@ -1577,6 +1680,13 @@
           "notes_en": "Check maips.gov.my for current semester submission windows.",
           "notes_ms": "Semak maips.gov.my bagi tempoh permohonan semester semasa."
         }
+      ],
+      "value_highlight_ms": "Bantuan Zakat IPT Negeri",
+      "required_documents_ms": [
+        "MyKad (Pelajar & Ibu Bapa)",
+        "Surat Tawaran IPT",
+        "Bukti Pendapatan",
+        "Penyata Bank"
       ]
     },
     {
@@ -1680,6 +1790,13 @@
           "notes_en": "Check yayasanwp.org/pendidikan for active batch windows.",
           "notes_ms": "Semak yayasanwp.org/pendidikan bagi tarikh pembukaan sesi."
         }
+      ],
+      "value_highlight_ms": "Bantuan Sekali Bayar & Biasiswa (WP)",
+      "required_documents_ms": [
+        "MyKad (Pelajar & Ibu Bapa)",
+        "Bukti Mastautin WP",
+        "Surat Tawaran IPT",
+        "Bukti Pendapatan"
       ]
     },
     {
@@ -1784,6 +1901,14 @@
           "notes_en": "Deadlines follow two PTPTN monthly groups per university intake.",
           "notes_ms": "Tarikh tutup mengikut dua kumpulan bulanan PTPTN bagi setiap ambilan universiti."
         }
+      ],
+      "value_highlight_ms": "Pinjaman + RM1,500 WPP + Laluan Pengecualian",
+      "required_documents_ms": [
+        "MyKad",
+        "Akaun SSPN",
+        "Surat Tawaran IPT",
+        "Transkrip SPM / Diploma",
+        "Bukti Pendapatan"
       ]
     },
     {
@@ -1878,6 +2003,13 @@
           "notes_en": "KWSP withdrawal is year-round; LHDN tax filing runs annually each spring.",
           "notes_ms": "Pengeluaran KWSP dibuka sepanjang tahun; e-Filing LHDN dibuka setiap awal tahun."
         }
+      ],
+      "value_highlight_ms": "Pelepasan Cukai + Pengeluaran Yuran KWSP",
+      "required_documents_ms": [
+        "MyKad",
+        "Surat Tawaran / Pengesahan Pelajar Aktif",
+        "Resit Yuran Rasmi",
+        "KWSP i-Akaun"
       ]
     },
     {
@@ -1978,6 +2110,11 @@
           "notes_en": "Available continuously through participating Malaysian telcos.",
           "notes_ms": "Tersedia sepanjang tahun melalui syarikat telekomunikasi terpilih."
         }
+      ],
+      "value_highlight_ms": "Pelan Data 5G/4G Harga Diskaun",
+      "required_documents_ms": [
+        "MyKad",
+        "Kad Pelajar / Emel .edu.my"
       ]
     },
     {
@@ -2084,6 +2221,13 @@
           "notes_en": "Open year-round; apply at the start of semester before commuting daily.",
           "notes_ms": "Dibuka sepanjang tahun; mohon awal semester sebelum mula berulang-alik."
         }
+      ],
+      "value_highlight_ms": "Diskaun 50% Tren & Bas Rapid",
+      "required_documents_ms": [
+        "MyKad",
+        "Gambar Pasport",
+        "Kad Pelajar",
+        "Surat Pengesahan Pelajar Aktif"
       ]
     },
     {
@@ -2177,6 +2321,11 @@
           "notes_en": "2026 redemption deadline closes 31 December 2026.",
           "notes_ms": "Tarikh akhir penebusan baucar 2026 ialah 31 Disember 2026."
         }
+      ],
+      "value_highlight_ms": "Baucar Penerbangan RM400",
+      "required_documents_ms": [
+        "MyKad",
+        "Pendaftaran Aktif IPTA/Politeknik/Matrikulasi/IPG"
       ]
     },
     {
@@ -2272,6 +2421,11 @@
           "notes_en": "Issued year-round at participating city bus hubs.",
           "notes_ms": "Dikeluarkan sepanjang tahun di hab bas negeri terlibat."
         }
+      ],
+      "value_highlight_ms": "Bas Tempatan Percuma / Bersubsidi",
+      "required_documents_ms": [
+        "MyKad",
+        "Kad Pelajar"
       ]
     },
     {
@@ -2370,6 +2524,10 @@
           "notes_en": "Open year-round; re-verify student status every 2 years if still enrolled.",
           "notes_ms": "Dibuka sepanjang tahun; sahkan semula setiap 2 tahun jika masih belajar."
         }
+      ],
+      "value_highlight_ms": "Copilot, Azure & Alat Pembangun Percuma",
+      "required_documents_ms": [
+        "Emel .edu.my atau Kad Pelajar Bertarikh"
       ]
     },
     {
@@ -2468,6 +2626,11 @@
           "notes_en": "Year-round base discounts; biggest freebie promos typically appear June–September.",
           "notes_ms": "Diskaun asas sepanjang tahun; promosi tambahan lazimnya pada Jun–September."
         }
+      ],
+      "value_highlight_ms": "Harga Pendidikan Diskaun 5%–20%",
+      "required_documents_ms": [
+        "Emel .edu.my atau Pengesahan UNiDAYS",
+        "Surat Tawaran (Pelajar Baharu)"
       ]
     },
     {
@@ -2556,6 +2719,11 @@
           "notes_en": "Issued automatically upon registration at participating public universities.",
           "notes_ms": "Dikeluarkan semasa pendaftaran di Universiti Awam terlibat."
         }
+      ],
+      "value_highlight_ms": "Kad Tanpa Yuran + Takaful Kampus",
+      "required_documents_ms": [
+        "MyKad",
+        "Surat Tawaran IPTA"
       ]
     },
     {
@@ -2652,6 +2820,11 @@
           "notes_en": "Accessible continuously via participating outlets and university HEP offices.",
           "notes_ms": "Boleh diakses sepanjang tahun melalui premis terlibat dan pejabat HEP."
         }
+      ],
+      "value_highlight_ms": "Foodbank Percuma & Hidangan RM5",
+      "required_documents_ms": [
+        "Kad Pelajar",
+        "Bukti Sokongan Insiden (untuk Kebajikan Kecemasan)"
       ]
     },
     {
@@ -2751,6 +2924,11 @@
           "notes_en": "Year-round healthcare access; book non-urgent dental slots early.",
           "notes_ms": "Akses sepanjang tahun; tempah slot pergigian bukan kecemasan lebih awal."
         }
+      ],
+      "value_highlight_ms": "Klinik RM1 / Pergigian RM2",
+      "required_documents_ms": [
+        "MyKad",
+        "Aplikasi MySejahtera"
       ]
     },
     {
@@ -2852,6 +3030,10 @@
           "notes_en": "Available daily year-round (verify live NSRC operating hours at your bank/PDRM notice).",
           "notes_ms": "Dibuka setiap hari sepanjang tahun (sahkan waktu operasi NSRC terkini bersama bank/PDRM)."
         }
+      ],
+      "value_highlight_ms": "Talian Bantuan Kebangsaan Percuma (15555 & 997)",
+      "required_documents_ms": [
+        "Resit Transaksi & Maklumat Bank (untuk NSRC 997)"
       ]
     },
     {
@@ -2939,6 +3121,11 @@
           "notes_en": "Apply 3–6 months before your scheduled industrial training semester.",
           "notes_ms": "Mohon 3–6 bulan sebelum semester latihan industri bermula."
         }
+      ],
+      "value_highlight_ms": "Elaun Minimum Latihan Industri + Hak Pelajar",
+      "required_documents_ms": [
+        "Surat Praktikum Universiti",
+        "Resume / Transkrip"
       ]
     },
     {
@@ -3039,6 +3226,10 @@
           "notes_en": "Instant free registration open year-round.",
           "notes_ms": "Pendaftaran percuma dibuka sepanjang tahun."
         }
+      ],
+      "value_highlight_ms": "e-Buku & Jurnal Akademik Percuma",
+      "required_documents_ms": [
+        "MyKad"
       ]
     },
     {
@@ -3135,6 +3326,10 @@
           "notes_en": "Available year-round; cancel/renew before annual SheerID re-check.",
           "notes_ms": "Tersedia sepanjang tahun; semak semula status sebelum pembaharuan tahunan SheerID."
         }
+      ],
+      "value_highlight_ms": "~50% Diskaun Penstriman & Baucar Belia",
+      "required_documents_ms": [
+        "Emel .edu.my atau Kad Pelajar Bertarikh"
       ]
     },
     {
@@ -3222,6 +3417,13 @@
           "notes_en": "Typically opens shortly after official SPM results release.",
           "notes_ms": "Lazimnya dibuka selepas keputusan rasmi SPM diumumkan."
         }
+      ],
+      "value_highlight_ms": "Yuran Penuh Luar Negara + Elaun",
+      "required_documents_ms": [
+        "MyKad",
+        "Slip Keputusan SPM",
+        "Rekod Kokurikulum",
+        "Bukti Pendapatan Ibu Bapa"
       ]
     },
     {
@@ -3311,6 +3513,13 @@
           "notes_en": "Typically opens in Q1/Q2 each year on penajaan.jpa.gov.my.",
           "notes_ms": "Lazimnya dibuka pada suku pertama/kedua setiap tahun di penajaan.jpa.gov.my."
         }
+      ],
+      "value_highlight_ms": "Yuran + Elaun Sara Hidup (Boleh Ubah)",
+      "required_documents_ms": [
+        "MyKad",
+        "Transkrip Universiti Terkini",
+        "Surat Tawaran",
+        "Bukti Pendapatan"
       ]
     },
     {
@@ -3399,6 +3608,12 @@
           "notes_en": "Typically opens after SPM results release alongside other JPA programmes.",
           "notes_ms": "Lazimnya dibuka selepas keputusan SPM bersama program JPA lain."
         }
+      ],
+      "value_highlight_ms": "Persediaan + Ijazah Teknologi/Kejuruteraan Luar Negara",
+      "required_documents_ms": [
+        "MyKad",
+        "Slip Keputusan SPM",
+        "Rekod Kokurikulum"
       ]
     },
     {
@@ -3489,6 +3704,13 @@
           "notes_en": "Typically opens shortly after SPM results release.",
           "notes_ms": "Lazimnya dibuka selepas keputusan rasmi SPM."
         }
+      ],
+      "value_highlight_ms": "Pinjaman Boleh Ubah Persediaan + Ijazah",
+      "required_documents_ms": [
+        "MyKad",
+        "Slip Keputusan SPM",
+        "Bukti Pendapatan Ibu Bapa",
+        "Rekod Kokurikulum"
       ]
     },
     {
@@ -3582,6 +3804,13 @@
           "notes_en": "Typically opens once or twice yearly aligned with university intakes.",
           "notes_ms": "Lazimnya dibuka sekali atau dua kali setahun mengikut ambilan universiti."
         }
+      ],
+      "value_highlight_ms": "Yuran + Elaun Bulanan (Boleh Ubah)",
+      "required_documents_ms": [
+        "MyKad",
+        "Surat Tawaran / Pelajar Aktif IPT",
+        "Transkrip Akademik",
+        "Bukti Pendapatan Isi Rumah"
       ]
     },
     {
@@ -3674,6 +3903,13 @@
           "notes_en": "Check biasiswa.mohe.gov.my for active MyBrain 2.0 intake dates.",
           "notes_ms": "Semak biasiswa.mohe.gov.my bagi tarikh pembukaan MyBrain 2.0 terkini."
         }
+      ],
+      "value_highlight_ms": "Yuran Pascasiswazah + Elaun",
+      "required_documents_ms": [
+        "MyKad",
+        "Transkrip Ijazah / Sarjana",
+        "Surat Tawaran Pascasiswazah",
+        "Kertas Cadangan Penyelidikan (jika berkaitan)"
       ]
     },
     {
@@ -3772,6 +4008,11 @@
           "notes_en": "Registration remains open year-round via KTMB KITS.",
           "notes_ms": "Pendaftaran dibuka sepanjang tahun melalui KTMB KITS."
         }
+      ],
+      "value_highlight_ms": "Komuter & Shuttle Timuran Percuma",
+      "required_documents_ms": [
+        "MyKad / Sijil Lahir",
+        "Pengesahan Sekolah atau Kad OKU JKM"
       ]
     },
     {
@@ -3867,6 +4108,11 @@
           "notes_en": "Apply online at least a week before peak holiday ETS ticket releases.",
           "notes_ms": "Mohon sekurang-kurangnya seminggu lebih awal sebelum musim puncak tiket ETS."
         }
+      ],
+      "value_highlight_ms": "Diskaun Sehingga ~40% ETS & Antarabandar",
+      "required_documents_ms": [
+        "MyKad",
+        "Kad Pelajar Bertarikh / Surat Pengesahan"
       ]
     },
     {
@@ -3973,6 +4219,12 @@
           "notes_en": "Annual state quotas typically open in the first half of the year.",
           "notes_ms": "Kuota negeri tahunan lazimnya dibuka pada separuh pertama tahun."
         }
+      ],
+      "value_highlight_ms": "Lesen Memandu B2 Tajaan Penuh",
+      "required_documents_ms": [
+        "MyKad",
+        "Bukti B40 / STR / eKasih",
+        "Sihat Fizikal & Mental"
       ]
     },
     {
@@ -4067,6 +4319,10 @@
           "notes_en": "Promotional windows rotate periodically; confirm live pricing before checkout.",
           "notes_ms": "Tempoh promosi berubah secara berkala; sahkan harga semasa sebelum melanggan."
         }
+      ],
+      "value_highlight_ms": "Percubaan Promo / Diskaun Pelajar",
+      "required_documents_ms": [
+        "Emel .edu.my atau Surat Pendaftaran"
       ]
     },
     {
@@ -4167,6 +4423,11 @@
           "notes_en": "2026 MySiswaPlace cycle closed in September 2026.",
           "notes_ms": "Sesi MySiswaPlace 2026 telah ditutup pada September 2026."
         }
+      ],
+      "value_highlight_ms": "Baucar Buku RM100 (Kitaran Lepas)",
+      "required_documents_ms": [
+        "MyKad",
+        "Status Pelajar Aktif IPT / DELIMa"
       ]
     },
     {
@@ -4274,6 +4535,13 @@
           "notes_en": "2026 portal window closed 15 December 2026. Watch LZS Portal Pendidikan for 2027 reopening.",
           "notes_ms": "Tempoh Portal Pendidikan 2026 ditutup pada 15 Disember 2026. Pantau portal LZS untuk pembukaan 2027."
         }
+      ],
+      "value_highlight_ms": "Persediaan + Yuran Pengajian (Asnaf LZS)",
+      "required_documents_ms": [
+        "MyKad (Pelajar & Ibu Bapa)",
+        "Pengesahan Asnaf LZS",
+        "Surat Tawaran IPT Panel",
+        "Invois Yuran & Bukti Pendapatan"
       ]
     },
     {
@@ -4383,6 +4651,13 @@
           "notes_en": "Accepted year-round; apply prior to enrollment or within ~1 month of registration for Persediaan IPT.",
           "notes_ms": "Diterima sepanjang tahun; mohon sebelum mendaftar atau dalam tempoh ~1 bulan dari tarikh pendaftaran."
         }
+      ],
+      "value_highlight_ms": "Sehingga RM5,000–RM8,000 (Dalam Negara)",
+      "required_documents_ms": [
+        "MyKad (Pelajar & Ibu Bapa)",
+        "Surat Tawaran IPT",
+        "Bukti Mastautin WP",
+        "Dokumen Pendapatan Isi Rumah / Had Kifayah"
       ]
     },
     {
@@ -4480,6 +4755,12 @@
           "notes_en": "Apply within 3 months (90 days) of your IPT registration date; applications remain open subject to annual allocation.",
           "notes_ms": "Mohon dalam tempoh 3 bulan (90 hari) dari tarikh pendaftaran IPT tertakluk kepada peruntukan tahunan."
         }
+      ],
+      "value_highlight_ms": "Geran Zakat IPT Sekali Bayar",
+      "required_documents_ms": [
+        "MyKad (Pemohon, Ibu Bapa & Adik-Beradik)",
+        "Surat Tawaran Rasmi IPT",
+        "Slip Gaji Terkini / Akuan Pendapatan / Penyata Pencen"
       ]
     },
     {
@@ -4591,6 +4872,13 @@
           "notes_en": "Must be submitted within 6 months (180 days) of IPT registration.",
           "notes_ms": "Mesti dikemukakan dalam tempoh 6 bulan (180 hari) dari tarikh pendaftaran IPT."
         }
+      ],
+      "value_highlight_ms": "RM800–RM2,500 Sekali Bayar",
+      "required_documents_ms": [
+        "MyKad",
+        "Surat Tawaran IPT",
+        "Bukti Bermastautin 12 Bulan di Pulau Pinang",
+        "Bukti Pendapatan Isi Rumah"
       ]
     },
     {
@@ -4689,6 +4977,13 @@
           "notes_en": "Accepted year-round for qualifying Year 1 entrants; call 1800-88-1740 for district queries.",
           "notes_ms": "Diterima sepanjang tahun bagi kemasukan Tahun 1 yang layak; hubungi 1800-88-1740 untuk pertanyaan daerah."
         }
+      ],
+      "value_highlight_ms": "Geran Zakat IPT Sekali Bayar",
+      "required_documents_ms": [
+        "MyKad",
+        "Surat Tawaran IPT",
+        "Slip Gaji / Pengesahan Pendapatan Isi Rumah",
+        "Bil Utiliti Terkini"
       ]
     },
     {
@@ -4784,6 +5079,14 @@
           "notes_en": "2026 application window ran March–April 2026 (now closed). Prepare documents right after SPM trials.",
           "notes_ms": "Tempoh permohonan 2026 ialah Mac–April 2026 (ditutup). Sediakan dokumen sebaik peperiksaan SPM selesai."
         }
+      ],
+      "value_highlight_ms": "Yuran Penuh + Elaun Sara Hidup",
+      "required_documents_ms": [
+        "MyKad",
+        "Slip Keputusan SPM Disahkan",
+        "Bukti Bahasa Inggeris CEFR",
+        "Rekod Kokurikulum",
+        "Kenyataan Peribadi / Esei"
       ]
     },
     {
@@ -4876,6 +5179,13 @@
           "notes_en": "Last recorded closing date: 12 April 2026 (typically opens March–April).",
           "notes_ms": "Tarikh tutup sesi 2026: 12 April 2026 (lazimnya dibuka Mac–April)."
         }
+      ],
+      "value_highlight_ms": "Tajaan Penuh KYUEM + Ijazah Global",
+      "required_documents_ms": [
+        "MyKad",
+        "Slip Keputusan SPM (asal semasa temu duga)",
+        "Laporan Tingkatan 4 & 5",
+        "Sijil Kokurikulum"
       ]
     },
     {
@@ -4966,6 +5276,13 @@
           "notes_en": "Currently closed; check uem.com.my/yayasan-scholarship for next Wira intake announcement.",
           "notes_ms": "Ditutup buat masa ini; semak uem.com.my/yayasan-scholarship untuk pengumuman sesi baharu."
         }
+      ],
+      "value_highlight_ms": "Ijazah IPTA Penuh (Ikatan 3 Tahun)",
+      "required_documents_ms": [
+        "MyKad",
+        "Transkrip STPM / Matrikulasi / Asasi (PNGK >= 3.50)",
+        "Sijil SPM",
+        "Surat Tawaran IPTA"
       ]
     },
     {
@@ -5064,6 +5381,14 @@
           "notes_en": "2026 window ran 3 August – 14 September 2026; USAT ran 17–22 September 2026.",
           "notes_ms": "Tempoh sesi 2026 ialah 3 Ogos – 14 September 2026; ujian USAT pada 17–22 September 2026."
         }
+      ],
+      "value_highlight_ms": "Sehingga RM12,000/thn (Pengecualian 100% ≥3.50)",
+      "required_documents_ms": [
+        "MyKad",
+        "Transkrip Akademik",
+        "Surat Tawaran IPT",
+        "2 Penjamin (Pendapatan >= RM1,000/bln)",
+        "Akaun Simpanan-i Bank Rakyat (selepas tawaran)"
       ]
     },
     {
@@ -5162,6 +5487,13 @@
           "notes_en": "Processed via your UA upon Asasi registration; 2026 results released 24 November 2026.",
           "notes_ms": "Diproses melalui UA masing-masing selepas pendaftaran Asasi; keputusan 2026 diumumkan 24 November 2026."
         }
+      ],
+      "value_highlight_ms": "~RM3,920/thn (Yuran + Elaun)",
+      "required_documents_ms": [
+        "Surat Tawaran (BKA)",
+        "Borang Perjanjian (3 Salinan)",
+        "Penyata Kewangan Penjamin",
+        "Bukti Pendapatan Isi Rumah (< RM10,000)"
       ]
     },
     {
@@ -5254,6 +5586,13 @@
           "notes_en": "Coordinated via participating polytechnics after intake registration.",
           "notes_ms": "Diselaraskan melalui politeknik terlibat selepas pendaftaran kemasukan."
         }
+      ],
+      "value_highlight_ms": "Yuran Asasi TVET + Elaun",
+      "required_documents_ms": [
+        "MyKad",
+        "Surat Tawaran Asasi TVET",
+        "Bukti Pendapatan Isi Rumah",
+        "Penyata Kewangan Penjamin"
       ]
     },
     {
@@ -5351,6 +5690,13 @@
           "notes_en": "2026 cycle ran 3–16 August 2026; results released 13–22 October 2026.",
           "notes_ms": "Sesi 2026 dibuka 3–16 Ogos 2026; keputusan diumumkan 13–22 Oktober 2026."
         }
+      ],
+      "value_highlight_ms": "Diploma Penuh + RM700/bln",
+      "required_documents_ms": [
+        "MyKad",
+        "Slip Keputusan SPM",
+        "Surat Tawaran Diploma/TVET",
+        "Bukti Pendapatan & Tanggungan Isi Rumah"
       ]
     },
     {
@@ -5443,6 +5789,13 @@
           "notes_en": "Applications open internally at Community Colleges at the start of each intake semester.",
           "notes_ms": "Permohonan dibuka secara dalaman di Kolej Komuniti pada awal setiap semester kemasukan."
         }
+      ],
+      "value_highlight_ms": "RM1,800–RM2,400 / Sem",
+      "required_documents_ms": [
+        "MyKad",
+        "Surat Tawaran Kolej",
+        "Pengesahan Pendapatan Isi Rumah",
+        "Perjanjian BKPKK Bertandatangan"
       ]
     },
     {
@@ -5535,6 +5888,13 @@
           "notes_en": "Managed per training-provider intake cycle under updated Jan 2026 fee caps on smart.ptpk.gov.my.",
           "notes_ms": "Diuruskan mengikut kitaran ambilan penyedia latihan berdasarkan kadar yuran baharu Jan 2026 di smart.ptpk.gov.my."
         }
+      ],
+      "value_highlight_ms": "Pinjaman Yuran + RM400/bln",
+      "required_documents_ms": [
+        "MyKad",
+        "Sijil Lahir",
+        "Sijil Berhenti Sekolah",
+        "Bukti Pendapatan & MyKad Penjamin"
       ]
     }
   ],

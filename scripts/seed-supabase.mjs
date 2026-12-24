@@ -87,9 +87,11 @@ async function main() {
     summary_en: b.summary_en,
     summary_ms: b.summary_ms,
     value_highlight: b.value_highlight,
+    value_highlight_ms: b.value_highlight_ms ?? null,
     estimated_value_rm: Number(b.estimated_value_rm ?? 0),
     application_steps: b.application_steps ?? [],
     required_documents: b.required_documents ?? [],
+    required_documents_ms: b.required_documents_ms ?? [],
     official_url: b.official_url,
     verification_method: b.verification_method,
     warnings_en: b.warnings_en ?? null,
@@ -192,6 +194,7 @@ async function main() {
   console.log(`benefit_rules rows: ${rCount.count}`);
   console.log(`checklist_items rows: ${cCount.count}`);
   console.log(`RPC KTN->SGR B40 matches: ${rpcCheck.data?.length ?? 0} (expected 21)`);
+  console.log(`Sample BM highlight: ${rpcCheck.data?.[0]?.value_highlight_ms ?? "(missing)"}`);
 }
 
 main().catch((err) => {

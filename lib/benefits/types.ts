@@ -142,11 +142,14 @@ export interface MatchedBenefit {
   summary_en: string;
   summary_ms: string;
   value_highlight: string;
+  value_highlight_ms?: string | null;
   estimated_value_rm: number;
   application_steps: ApplicationStep[];
   required_documents: string[];
+  required_documents_ms?: string[] | null;
   official_url: string;
   verification_method: string;
+  verification_method_ms?: string | null;
   warnings_en: string | null;
   warnings_ms: string | null;
   status: BenefitStatus;
@@ -169,6 +172,7 @@ export interface ChecklistItemResponse {
     title_en: string;
     title_ms: string;
     value_highlight: string;
+    value_highlight_ms?: string | null;
     official_url: string;
     provider_name: string;
   } | null;

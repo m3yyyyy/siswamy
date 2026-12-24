@@ -42,9 +42,11 @@ create table if not exists public.benefits (
   summary_en text not null,
   summary_ms text not null,
   value_highlight text not null,
+  value_highlight_ms text,
   estimated_value_rm double precision not null default 0 check (estimated_value_rm >= 0),
   application_steps jsonb not null default '[]'::jsonb,
   required_documents text[] not null default '{}'::text[],
+  required_documents_ms text[] not null default '{}'::text[],
   official_url text not null,
   verification_method text not null,
   warnings_en text,
@@ -210,6 +212,12 @@ create table if not exists public.reminder_logs (
 );
 
 -- 6. Matching RPC (mirrors lib/benefits/localMatcher.ts)
+drop function if exists public.match_student_benefits(
+  text, text, text, text, text, text, text, integer,
+  boolean, boolean, boolean, boolean, boolean, boolean, boolean, boolean,
+  double precision, boolean
+);
+
 create or replace function public.match_student_benefits(
   p_education_level text,
   p_institution_type text,
@@ -241,9 +249,11 @@ returns table (
   summary_en text,
   summary_ms text,
   value_highlight text,
+  value_highlight_ms text,
   estimated_value_rm double precision,
   application_steps jsonb,
   required_documents text[],
+  required_documents_ms text[],
   official_url text,
   verification_method text,
   warnings_en text,
@@ -270,9 +280,11 @@ as $$
     b.summary_en,
     b.summary_ms,
     b.value_highlight,
+    b.value_highlight_ms,
     b.estimated_value_rm,
     b.application_steps,
     b.required_documents,
+    b.required_documents_ms,
     b.official_url,
     b.verification_method,
     b.warnings_en,
