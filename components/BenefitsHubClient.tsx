@@ -1,31 +1,29 @@
 "use client";
 
 import Link from "next/link";
-import { useEffect, useMemo, useRef, useState, useSyncExternalStore } from "react";
+import {
+  useEffect,
+  useMemo,
+  useRef,
+  useState,
+  useSyncExternalStore } from "react";
 import { motion } from "motion/react";
 import {
   AlertTriangle,
   Bookmark,
-  BookOpen,
-  Building2,
   CalendarClock,
-  Code2,
   ExternalLink,
   GraduationCap,
-  HeartPulse,
-  Landmark,
   Loader2,
   PhoneCall,
-  Plane,
   Search,
   Send,
   ShieldCheck,
   SlidersHorizontal,
   Sparkles,
-  TrainFront,
-  Wallet,
   X,
 } from "lucide-react";
+import AgencyLogo from "@/components/AgencyLogo";
 import BenefitDetailDrawer from "@/components/BenefitDetailDrawer";
 import FreshieChecklistTab from "@/components/FreshieChecklistTab";
 import FreshieHeroCard from "@/components/FreshieHeroCard";
@@ -228,67 +226,6 @@ function safeHref(raw: string): string | null {
   } catch {
     return null;
   }
-}
-
-function getAgencyEmblem(benefit: MatchedBenefit) {
-  const slug = benefit.slug.toLowerCase();
-  if (slug.includes("flysiswa")) {
-    return {
-      Icon: Plane,
-      bg: "bg-sky-500/12 text-sky-600 dark:text-sky-400",
-    };
-  }
-  if (
-    benefit.category === "TRANSPORT_FLIGHTS_LICENSE" ||
-    slug.includes("rapid") ||
-    slug.includes("ktmb") ||
-    slug.includes("bas")
-  ) {
-    return {
-      Icon: TrainFront,
-      bg: "bg-rose-500/12 text-rose-600 dark:text-rose-400",
-    };
-  }
-  if (benefit.category === "TECH_CLOUD_AI_PERKS" || benefit.category === "DEVICES_CONNECTIVITY") {
-    return {
-      Icon: Code2,
-      bg: "bg-violet-500/12 text-violet-600 dark:text-violet-400",
-    };
-  }
-  if (benefit.category === "HEALTH_MENTAL_SCAM_SAFETY") {
-    return {
-      Icon: HeartPulse,
-      bg: "bg-rose-500/12 text-rose-600 dark:text-rose-400",
-    };
-  }
-  if (benefit.category === "STATE_GRANTS_ZAKAT") {
-    return {
-      Icon: Landmark,
-      bg: "bg-emerald-500/12 text-emerald-600 dark:text-emerald-400",
-    };
-  }
-  if (benefit.category === "FINANCING_SCHOLARSHIPS_TAX") {
-    return {
-      Icon: GraduationCap,
-      bg: "bg-indigo-500/12 text-indigo-600 dark:text-indigo-400",
-    };
-  }
-  if (benefit.category === "INTERNSHIP_LABOUR_ACADEMIC") {
-    return {
-      Icon: BookOpen,
-      bg: "bg-amber-500/12 text-amber-600 dark:text-amber-400",
-    };
-  }
-  if (benefit.category === "BANKING_INSURANCE_WELFARE") {
-    return {
-      Icon: Wallet,
-      bg: "bg-teal-500/12 text-teal-600 dark:text-teal-400",
-    };
-  }
-  return {
-    Icon: Building2,
-    bg: "bg-blue-500/12 text-blue-600 dark:text-blue-400",
-  };
 }
 
 function getShortProviderName(raw: string): string {
@@ -981,7 +918,6 @@ export default function BenefitsHubClient() {
                   const highlight = localizeValueHighlight(benefit, lang);
                   const isSaved = savedSet.has(benefit.slug);
                   const href = safeHref(benefit.official_url);
-                  const { Icon, bg } = getAgencyEmblem(benefit);
                   const windowBadge = isClosingOrUpcoming(benefit, nowMs);
                   const shortProvider = getShortProviderName(benefit.provider_name);
 
@@ -999,11 +935,7 @@ export default function BenefitsHubClient() {
                         {/* Agency Emblem + Title Header */}
                         <div className="flex items-start justify-between gap-2">
                           <div className="flex min-w-0 items-start gap-2.5">
-                            <span
-                              className={`flex h-9 w-9 shrink-0 items-center justify-center rounded-full ${bg}`}
-                            >
-                              <Icon className="h-4 w-4" />
-                            </span>
+                            <AgencyLogo slug={benefit.slug} providerName={benefit.provider_name} />
                             <div className="min-w-0">
                               <p className="truncate text-xs font-bold text-ink">
                                 {shortProvider}
