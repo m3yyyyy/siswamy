@@ -5,33 +5,40 @@ import { useEffect, useMemo, useRef, useState, useSyncExternalStore } from "reac
 import { motion } from "motion/react";
 import {
   AlertTriangle,
-  ArrowUpRight,
   Bookmark,
+  BookOpen,
+  Building2,
+  CalendarClock,
+  Code2,
   ExternalLink,
   GraduationCap,
-  Languages,
+  HeartPulse,
+  Landmark,
   Loader2,
   PhoneCall,
+  Plane,
   Search,
   Send,
   ShieldCheck,
   SlidersHorizontal,
   Sparkles,
+  TrainFront,
+  Wallet,
+  X,
 } from "lucide-react";
 import BenefitDetailDrawer from "@/components/BenefitDetailDrawer";
-import DeadlineRadar from "@/components/DeadlineRadar";
-import FreshieChecklistTab, {
-  useFreshieDoneIds,
-} from "@/components/FreshieChecklistTab";
+import FreshieChecklistTab from "@/components/FreshieChecklistTab";
+import FreshieHeroCard from "@/components/FreshieHeroCard";
 import MalaysiaCorridorMap from "@/components/MalaysiaCorridorMap";
 import MobileBottomNav, { type MobileNavTab } from "@/components/MobileBottomNav";
 import ProfileDrawer from "@/components/ProfileDrawer";
+import QuickSummaryCard, {
+  isClosingOrUpcoming,
+} from "@/components/QuickSummaryCard";
 import ReportBenefitModal from "@/components/ReportBenefitModal";
 import SpotlightSearchModal from "@/components/SpotlightSearchModal";
-import StudentValueWallet from "@/components/StudentValueWallet";
 import { ThemeToggle } from "@/components/ThemeProvider";
 import {
-  getProviderTypeLabel,
   getStatusLabel,
   localizeValueHighlight,
 } from "@/lib/benefits/i18n";
@@ -40,7 +47,6 @@ import {
   type BenefitCategory,
   type MalaysianState,
   type MatchedBenefit,
-  type ProviderType,
   type StudentProfile,
 } from "@/lib/benefits/types";
 
@@ -126,7 +132,22 @@ const PERSONAS: Array<{
   },
 ];
 
-/* Saved bookmarks store (hydration-safe & ESLint v9 clean) */
+const QUICK_SEARCH_TAGS = ["PTPTN", "FlySiswa", "MyRapid", "Zakat", "GitHub"];
+
+/* Hydration-safe client timestamp for card deadline badges */
+let cachedCardNowMs: number | null = null;
+function subscribeNowNoop() {
+  return () => {};
+}
+function getClientCardNowMs(): number {
+  if (cachedCardNowMs === null) cachedCardNowMs = Date.now();
+  return cachedCardNowMs;
+}
+function getServerCardNowMs(): null {
+  return null;
+}
+
+/* Saved bookmarks store */
 const SAVED_KEY = "siswamy_saved_slugs_v1";
 const savedListeners = new Set<() => void>();
 let savedRawCache: string | null = null;
@@ -209,13 +230,72 @@ function safeHref(raw: string): string | null {
   }
 }
 
-const PROVIDER_ACCENT: Record<ProviderType, string> = {
-  FEDERAL: "bg-indigo-500/12 text-indigo-700 dark:text-indigo-300",
-  STATE: "bg-emerald-500/12 text-emerald-700 dark:text-emerald-300",
-  ZAKAT: "bg-teal-500/12 text-teal-700 dark:text-teal-300",
-  CORPORATE: "bg-violet-500/12 text-violet-700 dark:text-violet-300",
-  UNIVERSITY: "bg-amber-500/12 text-amber-700 dark:text-amber-300",
-};
+function getAgencyEmblem(benefit: MatchedBenefit) {
+  const slug = benefit.slug.toLowerCase();
+  if (slug.includes("flysiswa")) {
+    return {
+      Icon: Plane,
+      bg: "bg-sky-500/12 text-sky-600 dark:text-sky-400",
+    };
+  }
+  if (
+    benefit.category === "TRANSPORT_FLIGHTS_LICENSE" ||
+    slug.includes("rapid") ||
+    slug.includes("ktmb") ||
+    slug.includes("bas")
+  ) {
+    return {
+      Icon: TrainFront,
+      bg: "bg-rose-500/12 text-rose-600 dark:text-rose-400",
+    };
+  }
+  if (benefit.category === "TECH_CLOUD_AI_PERKS" || benefit.category === "DEVICES_CONNECTIVITY") {
+    return {
+      Icon: Code2,
+      bg: "bg-violet-500/12 text-violet-600 dark:text-violet-400",
+    };
+  }
+  if (benefit.category === "HEALTH_MENTAL_SCAM_SAFETY") {
+    return {
+      Icon: HeartPulse,
+      bg: "bg-rose-500/12 text-rose-600 dark:text-rose-400",
+    };
+  }
+  if (benefit.category === "STATE_GRANTS_ZAKAT") {
+    return {
+      Icon: Landmark,
+      bg: "bg-emerald-500/12 text-emerald-600 dark:text-emerald-400",
+    };
+  }
+  if (benefit.category === "FINANCING_SCHOLARSHIPS_TAX") {
+    return {
+      Icon: GraduationCap,
+      bg: "bg-indigo-500/12 text-indigo-600 dark:text-indigo-400",
+    };
+  }
+  if (benefit.category === "INTERNSHIP_LABOUR_ACADEMIC") {
+    return {
+      Icon: BookOpen,
+      bg: "bg-amber-500/12 text-amber-600 dark:text-amber-400",
+    };
+  }
+  if (benefit.category === "BANKING_INSURANCE_WELFARE") {
+    return {
+      Icon: Wallet,
+      bg: "bg-teal-500/12 text-teal-600 dark:text-teal-400",
+    };
+  }
+  return {
+    Icon: Building2,
+    bg: "bg-blue-500/12 text-blue-600 dark:text-blue-400",
+  };
+}
+
+function getShortProviderName(raw: string): string {
+  const match = raw.match(/\(([^)]{2,12})\)/);
+  if (match) return match[1];
+  return raw.length > 26 ? `${raw.slice(0, 24)}…` : raw;
+}
 
 type SortMode = "relevance" | "value" | "az";
 
@@ -227,12 +307,11 @@ export default function BenefitsHubClient() {
   const [profile, setProfile] = useState<StudentProfile>(DEFAULT_PROFILE);
   const [benefits, setBenefits] = useState<MatchedBenefit[]>([]);
   const [totalCatalog, setTotalCatalog] = useState(0);
-  const [dataSource, setDataSource] = useState("local_json");
   const [loading, setLoading] = useState(true);
   const [error, setError] = useState<string | null>(null);
 
   const [selectedCategory, setSelectedCategory] = useState<
-    BenefitCategory | "ALL" | "EMERGENCY"
+    BenefitCategory | "ALL" | "EMERGENCY" | "CLOSING"
   >("ALL");
   const [searchQuery, setSearchQuery] = useState("");
   const [sortMode, setSortMode] = useState<SortMode>("relevance");
@@ -245,9 +324,14 @@ export default function BenefitsHubClient() {
   const [reportTarget, setReportTarget] = useState<MatchedBenefit | null>(null);
 
   const mapSectionRef = useRef<HTMLDivElement>(null);
-  const { doneIds } = useFreshieDoneIds();
   const { savedSlugs, toggleSlug } = useSavedSlugs();
   const savedSet = useMemo(() => new Set(savedSlugs), [savedSlugs]);
+
+  const nowMs = useSyncExternalStore(
+    subscribeNowNoop,
+    getClientCardNowMs,
+    getServerCardNowMs
+  );
 
   async function runMatch(nextProfile: StudentProfile) {
     setLoading(true);
@@ -265,7 +349,6 @@ export default function BenefitsHubClient() {
       }
       setBenefits(json.benefits ?? []);
       setTotalCatalog(json.total_catalog ?? 0);
-      setDataSource(json.source ?? "local_json");
     } catch {
       setError(
         lang === "en"
@@ -277,7 +360,6 @@ export default function BenefitsHubClient() {
     }
   }
 
-  /* Initial load (async-only setState so ESLint v9 passes cleanly) */
   useEffect(() => {
     let cancelled = false;
     async function loadInitial() {
@@ -294,7 +376,6 @@ export default function BenefitsHubClient() {
         } else {
           setBenefits(json.benefits ?? []);
           setTotalCatalog(json.total_catalog ?? 0);
-          setDataSource(json.source ?? "local_json");
         }
       } catch {
         if (!cancelled) {
@@ -310,26 +391,16 @@ export default function BenefitsHubClient() {
     };
   }, []);
 
-  /* Global Cmd+K / Ctrl+K / "/" spotlight shortcut */
   useEffect(() => {
     function onKeyDown(e: KeyboardEvent) {
       if ((e.metaKey || e.ctrlKey) && e.key.toLowerCase() === "k") {
         e.preventDefault();
         setSpotlightOpen((prev) => !prev);
-      } else if (
-        e.key === "/" &&
-        !spotlightOpen &&
-        document.activeElement?.tagName !== "INPUT" &&
-        document.activeElement?.tagName !== "TEXTAREA" &&
-        document.activeElement?.tagName !== "SELECT"
-      ) {
-        e.preventDefault();
-        setSpotlightOpen(true);
       }
     }
     window.addEventListener("keydown", onKeyDown);
     return () => window.removeEventListener("keydown", onKeyDown);
-  }, [spotlightOpen]);
+  }, []);
 
   function updateField<K extends keyof StudentProfile>(
     key: K,
@@ -379,10 +450,18 @@ export default function BenefitsHubClient() {
         ? "saved"
         : "explore";
 
-  const availableCategories = useMemo(() => {
-    const set = new Set<BenefitCategory>(benefits.map((b) => b.category));
-    return [...set];
+  const categoryCounts = useMemo(() => {
+    const map = new Map<BenefitCategory, number>();
+    for (const b of benefits) {
+      map.set(b.category, (map.get(b.category) ?? 0) + 1);
+    }
+    return map;
   }, [benefits]);
+
+  const availableCategories = useMemo(
+    () => [...categoryCounts.keys()],
+    [categoryCounts]
+  );
 
   const emergencyCount = useMemo(
     () => benefits.filter((b) => b.is_emergency_resource).length,
@@ -398,8 +477,15 @@ export default function BenefitsHubClient() {
           return false;
         }
         if (
+          selectedCategory === "CLOSING" &&
+          !isClosingOrUpcoming(b, nowMs).match
+        ) {
+          return false;
+        }
+        if (
           selectedCategory !== "ALL" &&
           selectedCategory !== "EMERGENCY" &&
+          selectedCategory !== "CLOSING" &&
           b.category !== selectedCategory
         ) {
           return false;
@@ -413,6 +499,7 @@ export default function BenefitsHubClient() {
         b.summary_en,
         b.summary_ms,
         b.value_highlight,
+        b.value_highlight_ms ?? "",
         ...(b.search_keywords ?? []),
       ]
         .join(" ")
@@ -433,150 +520,208 @@ export default function BenefitsHubClient() {
       );
     }
     return base;
-  }, [benefits, activeView, savedSet, selectedCategory, searchQuery, sortMode, lang]);
+  }, [
+    benefits,
+    activeView,
+    savedSet,
+    selectedCategory,
+    searchQuery,
+    sortMode,
+    lang,
+    nowMs,
+  ]);
 
   return (
     <div className="flex min-h-screen flex-col pb-24 md:pb-12">
-      {/* Frosted Flagship Header */}
+      {/* Clean Flagship Header matching mockup */}
       <header className="glass-panel sticky top-0 z-30 border-x-0 border-t-0">
-        <div className="mx-auto flex max-w-7xl items-center justify-between gap-2.5 px-4 py-3 sm:px-6">
-          {/* Brand */}
-          <div className="flex min-w-0 items-center gap-2.5">
-            <div className="flex h-9 w-9 shrink-0 items-center justify-center rounded-xl bg-gradient-to-br from-emerald-500 to-teal-600 text-white shadow-sm">
+        <div className="mx-auto flex max-w-7xl items-center justify-between gap-3 px-4 py-3 sm:px-6">
+          {/* Brand + Verified Schemes pill */}
+          <div className="flex min-w-0 items-center gap-3">
+            <div className="flex h-9 w-9 shrink-0 items-center justify-center rounded-xl bg-gradient-to-br from-indigo-600 to-blue-700 text-white shadow-sm dark:from-emerald-500 dark:to-teal-600">
               <GraduationCap className="h-5 w-5" />
             </div>
             <div className="min-w-0">
-              <div className="flex items-center gap-2">
-                <span className="text-sm font-bold tracking-tight text-ink sm:text-base">
+              <div className="flex items-center gap-2.5">
+                <span className="text-base font-bold tracking-tight text-ink">
                   SiswaMY
                 </span>
-                <span className="hidden rounded-full bg-emerald-500/12 px-2 py-0.5 font-mono text-[10px] font-semibold text-emerald-700 dark:text-emerald-300 sm:inline-block">
-                  {totalCatalog || 57} {lang === "ms" ? "Disahkan" : "Verified"}
+                <span className="hidden rounded-full bg-emerald-500/12 px-2.5 py-0.5 text-[11px] font-semibold text-emerald-700 dark:text-emerald-300 sm:inline-block">
+                  {totalCatalog || 57}{" "}
+                  {lang === "ms" ? "Skim Disahkan" : "Verified Schemes"}
                 </span>
               </div>
-              <p className="hidden truncate text-[11px] text-ink-muted lg:block">
+              <p className="hidden truncate text-[11px] text-ink-muted md:block">
                 {lang === "ms"
                   ? "Hab Bantuan Negeri, Zakat dan Manfaat Pelajar Malaysia"
-                  : "Malaysian Student Grants, Zakat and Perks Hub"}
+                  : "Malaysian Student Benefits Hub"}
               </p>
             </div>
           </div>
 
-          {/* Center Spotlight Search Trigger */}
-          <button
-            type="button"
-            onClick={() => setSpotlightOpen(true)}
-            className="hidden max-w-md flex-1 items-center justify-between gap-3 rounded-full border border-line bg-elevated/70 px-4 py-2 text-xs text-ink-muted transition hover:border-line-strong hover:text-ink md:flex cursor-pointer"
-          >
-            <span className="flex items-center gap-2 truncate">
-              <Search className="h-3.5 w-3.5 text-emerald-500" />
-              <span>
-                {lang === "ms"
-                  ? "Cari bantuan, zakat atau pas pengangkutan..."
-                  : "Search grants, Zakat or transit passes..."}
-              </span>
-            </span>
-            <kbd className="rounded-md border border-line bg-surface px-1.5 py-0.5 font-mono text-[10px] text-ink-muted">
-              ⌘K
-            </kbd>
-          </button>
-
-          {/* Right Controls */}
-          <div className="flex shrink-0 items-center gap-1.5 sm:gap-2">
-            <button
-              type="button"
-              onClick={() => setSpotlightOpen(true)}
-              aria-label="Search benefits"
-              className="inline-flex h-8 w-8 items-center justify-center rounded-full border border-line bg-elevated/80 text-ink-secondary md:hidden cursor-pointer"
+          {/* Right Controls: EN/BM segmented pill, ThemeToggle, Profile, Telegram */}
+          <div className="flex shrink-0 items-center gap-2">
+            {/* Segmented EN | BM Toggle */}
+            <div
+              role="group"
+              aria-label="Language"
+              className="inline-flex items-center rounded-full border border-line bg-elevated/80 p-0.5 text-xs font-semibold"
             >
-              <Search className="h-4 w-4" />
-            </button>
-
-            <button
-              type="button"
-              onClick={() => setProfileDrawerOpen(true)}
-              className="hidden items-center gap-1.5 rounded-full border border-line bg-elevated/80 px-3 py-1.5 font-mono text-[11px] font-semibold text-ink transition hover:border-emerald-500/40 xl:inline-flex cursor-pointer"
-            >
-              <span className="h-1.5 w-1.5 rounded-full bg-emerald-500" />
-              <span>
-                {profile.home_state} → {profile.campus_state} · {profile.income_tier}
-              </span>
-            </button>
+              <button
+                type="button"
+                onClick={() => setLang("en")}
+                className={`rounded-full px-2.5 py-1 transition cursor-pointer ${
+                  lang === "en"
+                    ? "bg-surface text-ink shadow-xs ring-1 ring-line"
+                    : "text-ink-muted hover:text-ink"
+                }`}
+              >
+                EN
+              </button>
+              <button
+                type="button"
+                onClick={() => setLang("ms")}
+                className={`rounded-full px-2.5 py-1 transition cursor-pointer ${
+                  lang === "ms"
+                    ? "bg-surface text-ink shadow-xs ring-1 ring-line"
+                    : "text-ink-muted hover:text-ink"
+                }`}
+              >
+                BM
+              </button>
+            </div>
 
             <ThemeToggle compact />
 
             <button
               type="button"
-              onClick={() => setLang((prev) => (prev === "en" ? "ms" : "en"))}
-              className="inline-flex items-center gap-1 rounded-full border border-line bg-elevated/80 px-2.5 py-1.5 text-xs font-semibold text-ink transition hover:border-line-strong cursor-pointer"
-              title="Switch language"
+              onClick={() => setProfileDrawerOpen(true)}
+              className="inline-flex items-center gap-1.5 rounded-full border border-line bg-surface px-3 py-1.5 text-xs font-semibold text-ink transition hover:border-indigo-500/40 cursor-pointer"
             >
-              <Languages className="h-3.5 w-3.5 text-emerald-500" />
-              <span>{lang === "en" ? "BM" : "EN"}</span>
+              <SlidersHorizontal className="h-3.5 w-3.5 text-indigo-600 dark:text-indigo-400" />
+              <span className="hidden sm:inline">
+                {lang === "ms" ? "Profil" : "Profile"}
+              </span>
             </button>
 
             <a
               href="https://t.me/siswamy_reminders_bot"
               target="_blank"
               rel="noopener noreferrer"
-              className="hidden items-center gap-1.5 rounded-full bg-sky-600 px-3 py-1.5 text-xs font-semibold text-white shadow-xs transition hover:bg-sky-500 sm:inline-flex"
+              className="hidden items-center gap-1.5 rounded-full border border-sky-500/25 bg-sky-500/10 px-3 py-1.5 text-xs font-semibold text-sky-700 transition hover:bg-sky-500/18 dark:text-sky-300 lg:inline-flex"
             >
-              <Send className="h-3.5 w-3.5" />
-              <span className="hidden lg:inline">
-                {lang === "ms" ? "Peringatan" : "Alerts"}
-              </span>
+              <Send className="h-3.5 w-3.5 text-sky-500" />
+              <span>@siswamy_reminders_bot</span>
             </a>
           </div>
         </div>
       </header>
 
-      <main className="mx-auto w-full max-w-7xl flex-1 space-y-6 px-4 pt-5 sm:px-6 sm:pt-6">
-        {/* Hero Bento Grid */}
+      <main className="mx-auto w-full max-w-7xl flex-1 px-4 pt-5 sm:px-6 sm:pt-6">
+        {/* 3-Column Equal Hero Bento Grid matching mockup */}
         <section
           ref={mapSectionRef}
-          className="grid grid-cols-1 gap-4 lg:grid-cols-12"
+          className="grid grid-cols-1 gap-4 lg:grid-cols-3"
         >
-          <div className="lg:col-span-5">
-            <MalaysiaCorridorMap
-              homeState={profile.home_state}
-              campusState={profile.campus_state}
-              onChangeHome={(state: MalaysianState) =>
-                updateField("home_state", state)
-              }
-              onChangeCampus={(state: MalaysianState) =>
-                updateField("campus_state", state)
-              }
-              onSwapStates={swapStates}
-              lang={lang}
-            />
-          </div>
+          <MalaysiaCorridorMap
+            profile={profile}
+            onChangeHome={(state: MalaysianState) =>
+              updateField("home_state", state)
+            }
+            onChangeCampus={(state: MalaysianState) =>
+              updateField("campus_state", state)
+            }
+            onSwapStates={swapStates}
+            onOpenProfile={() => setProfileDrawerOpen(true)}
+            lang={lang}
+          />
 
-          <div className="lg:col-span-4">
-            <StudentValueWallet
-              benefits={benefits}
-              totalCatalog={totalCatalog}
-              profile={profile}
-              dataSource={dataSource}
-              loading={loading}
-              freshieDoneCount={doneIds.length}
-              freshieTotalCount={7}
-              lang={lang}
-              onOpenProfile={() => setProfileDrawerOpen(true)}
-              onOpenRoadmap={() => setActiveView("checklist")}
-            />
-          </div>
+          <FreshieHeroCard
+            homeState={profile.home_state}
+            campusState={profile.campus_state}
+            isMuslim={profile.is_muslim}
+            lang={lang}
+            onOpenRoadmap={() => setActiveView("checklist")}
+          />
 
-          <div className="lg:col-span-3">
-            <DeadlineRadar
-              benefits={benefits}
-              lang={lang}
-              onSelectBenefit={(b) => setSelectedBenefit(b)}
-            />
-          </div>
+          <QuickSummaryCard
+            benefits={benefits}
+            totalCatalog={totalCatalog}
+            loading={loading}
+            lang={lang}
+            closingSoonActive={selectedCategory === "CLOSING"}
+            onToggleClosingSoon={() => {
+              setActiveView("matches");
+              setSelectedCategory((prev) =>
+                prev === "CLOSING" ? "ALL" : "CLOSING"
+              );
+            }}
+          />
         </section>
 
-        {/* Workspace Navigation + Quick Personas */}
-        <section className="flex flex-wrap items-center justify-between gap-3 border-b border-line pb-3">
+        {/* Centered Floating Spotlight Search Bar (bridges Hero & Categories) */}
+        <div className="relative z-20 mx-auto mt-4 max-w-2xl lg:-mt-5">
+          <div className="rounded-2xl border border-line-strong bg-surface/95 p-3 shadow-lg backdrop-blur-md">
+            <div className="flex items-center gap-2.5 px-1">
+              <Search className="h-4 w-4 shrink-0 text-ink-muted" />
+              <input
+                type="search"
+                value={searchQuery}
+                onChange={(e) => {
+                  setSearchQuery(e.target.value);
+                  if (activeView === "checklist") setActiveView("matches");
+                }}
+                placeholder={
+                  lang === "ms"
+                    ? `Cari ${totalCatalog || 57} bantuan, geran, zakat atau subsidi...`
+                    : `Search ${totalCatalog || 57} benefits, grants, Zakat or subsidies...`
+                }
+                className="w-full bg-transparent text-sm text-ink placeholder:text-ink-muted focus:outline-none"
+              />
+              {searchQuery && (
+                <button
+                  type="button"
+                  onClick={() => setSearchQuery("")}
+                  aria-label="Clear search"
+                  className="rounded-full p-1 text-ink-muted hover:bg-elevated hover:text-ink cursor-pointer"
+                >
+                  <X className="h-3.5 w-3.5" />
+                </button>
+              )}
+              <button
+                type="button"
+                onClick={() => setSpotlightOpen(true)}
+                title="Open command spotlight"
+                className="hidden shrink-0 items-center rounded-lg border border-line bg-elevated/80 px-2 py-1 font-mono text-[11px] font-semibold text-ink-muted transition hover:border-line-strong hover:text-ink sm:inline-flex cursor-pointer"
+              >
+                ⌘K
+              </button>
+            </div>
+
+            <div className="mt-2 flex flex-wrap items-center gap-1.5 border-t border-line/70 pt-2 text-[11px]">
+              {QUICK_SEARCH_TAGS.map((tag, idx) => (
+                <span key={tag} className="inline-flex items-center gap-1.5">
+                  <button
+                    type="button"
+                    onClick={() => {
+                      setSearchQuery(tag);
+                      if (activeView === "checklist") setActiveView("matches");
+                    }}
+                    className="font-medium text-ink-muted transition hover:text-indigo-600 dark:hover:text-indigo-400 cursor-pointer"
+                  >
+                    {tag}
+                  </button>
+                  {idx < QUICK_SEARCH_TAGS.length - 1 && (
+                    <span className="text-line-strong">·</span>
+                  )}
+                </span>
+              ))}
+            </div>
+          </div>
+        </div>
+
+        {/* Workspace Switcher + Personas + Sort */}
+        <section className="mt-6 flex flex-wrap items-center justify-between gap-3">
           <div className="inline-flex rounded-full border border-line bg-surface p-1 shadow-xs">
             {(
               [
@@ -585,7 +730,7 @@ export default function BenefitsHubClient() {
                   label:
                     lang === "ms"
                       ? `Padanan (${benefits.length})`
-                      : `Matched (${benefits.length})`,
+                      : `Matches (${benefits.length})`,
                 },
                 {
                   id: "checklist",
@@ -623,125 +768,127 @@ export default function BenefitsHubClient() {
             })}
           </div>
 
-          {/* Quick Persona Pills */}
-          <div className="flex items-center gap-1.5 overflow-x-auto no-scrollbar">
-            <span className="hidden items-center gap-1 text-[11px] font-medium text-ink-muted sm:inline-flex">
-              <Sparkles className="h-3 w-3 text-emerald-500" />
-              {lang === "ms" ? "Cuba:" : "Try:"}
-            </span>
-            {PERSONAS.map((persona) => (
-              <button
-                key={persona.id}
-                type="button"
-                onClick={() => applyPersona(persona.profile)}
-                className="shrink-0 rounded-full border border-line bg-surface px-3 py-1 text-[11px] font-medium text-ink-secondary transition hover:border-emerald-500/40 hover:text-ink cursor-pointer"
+          <div className="flex flex-wrap items-center gap-2">
+            <div className="hidden items-center gap-1.5 xl:flex">
+              <span className="inline-flex items-center gap-1 text-[11px] font-medium text-ink-muted">
+                <Sparkles className="h-3 w-3 text-indigo-500" />
+                {lang === "ms" ? "Cuba:" : "Try:"}
+              </span>
+              {PERSONAS.map((persona) => (
+                <button
+                  key={persona.id}
+                  type="button"
+                  onClick={() => applyPersona(persona.profile)}
+                  className="rounded-full border border-line bg-surface px-2.5 py-1 text-[11px] font-medium text-ink-secondary transition hover:border-indigo-500/40 hover:text-ink cursor-pointer"
+                >
+                  {lang === "ms" ? persona.label_ms : persona.label_en}
+                </button>
+              ))}
+            </div>
+
+            {activeView !== "checklist" && (
+              <select
+                aria-label="Sort benefits"
+                value={sortMode}
+                onChange={(e) => setSortMode(e.target.value as SortMode)}
+                className="rounded-full border border-line bg-surface px-3 py-1.5 text-xs font-semibold text-ink-secondary focus:border-indigo-500 focus:outline-none"
               >
-                {lang === "ms" ? persona.label_ms : persona.label_en}
-              </button>
-            ))}
+                <option value="relevance">
+                  {lang === "ms" ? "Susunan: Terbaik" : "Sort: Best Match"}
+                </option>
+                <option value="value">
+                  {lang === "ms" ? "Nilai Tertinggi" : "Highest RM Value"}
+                </option>
+                <option value="az">A → Z</option>
+              </select>
+            )}
           </div>
         </section>
 
         {/* Active View Content */}
         {activeView === "checklist" ? (
-          <FreshieChecklistTab
-            homeState={profile.home_state}
-            campusState={profile.campus_state}
-            isMuslim={profile.is_muslim}
-            lang={lang}
-          />
+          <div className="mt-5">
+            <FreshieChecklistTab
+              homeState={profile.home_state}
+              campusState={profile.campus_state}
+              isMuslim={profile.is_muslim}
+              lang={lang}
+            />
+          </div>
         ) : (
-          <section className="space-y-4">
-            {/* Filter Strip + Search + Sort */}
-            <div className="flex flex-col gap-3 lg:flex-row lg:items-center lg:justify-between">
-              {activeView === "matches" ? (
-                <div className="flex items-center gap-1.5 overflow-x-auto pb-1 no-scrollbar">
+          <section className="mt-4 space-y-5">
+            {/* Full-Width Unclipped Category Pills (wraps cleanly on desktop) */}
+            {activeView === "matches" ? (
+              <div className="flex items-center gap-2 overflow-x-auto pb-1 no-scrollbar md:flex-wrap md:overflow-visible md:pb-0">
+                <button
+                  type="button"
+                  onClick={() => setSelectedCategory("ALL")}
+                  className={`shrink-0 rounded-full px-3.5 py-1.5 text-xs font-semibold transition cursor-pointer ${
+                    selectedCategory === "ALL"
+                      ? "bg-indigo-500/15 text-indigo-700 ring-1 ring-indigo-500/35 dark:bg-indigo-500/20 dark:text-indigo-300"
+                      : "border border-line bg-surface text-ink-secondary hover:border-line-strong hover:text-ink"
+                  }`}
+                >
+                  {lang === "ms" ? "Semua Padanan" : "All Matches"} ({benefits.length})
+                </button>
+
+                {selectedCategory === "CLOSING" && (
                   <button
                     type="button"
                     onClick={() => setSelectedCategory("ALL")}
-                    className={`shrink-0 rounded-full px-3.5 py-1.5 text-xs font-semibold transition cursor-pointer ${
-                      selectedCategory === "ALL"
-                        ? "bg-emerald-600 text-white shadow-xs"
-                        : "border border-line bg-surface text-ink-secondary hover:border-line-strong hover:text-ink"
-                    }`}
+                    className="inline-flex shrink-0 items-center gap-1 rounded-full bg-amber-500/15 px-3.5 py-1.5 text-xs font-semibold text-amber-700 ring-1 ring-amber-500/35 dark:text-amber-300 cursor-pointer"
                   >
-                    {lang === "ms" ? "Semua" : "All"} ({benefits.length})
+                    <CalendarClock className="h-3.5 w-3.5" />
+                    <span>
+                      {lang === "ms" ? "Tarikh Terdekat" : "Closing & Opening"}
+                    </span>
+                    <X className="h-3 w-3" />
                   </button>
+                )}
 
-                  {emergencyCount > 0 && (
+                {availableCategories.map((cat) => {
+                  const active = selectedCategory === cat;
+                  const count = categoryCounts.get(cat) ?? 0;
+                  return (
                     <button
+                      key={cat}
                       type="button"
-                      onClick={() => setSelectedCategory("EMERGENCY")}
-                      className={`inline-flex shrink-0 items-center gap-1 rounded-full px-3.5 py-1.5 text-xs font-semibold transition cursor-pointer ${
-                        selectedCategory === "EMERGENCY"
-                          ? "bg-rose-600 text-white shadow-xs"
-                          : "border border-rose-500/25 bg-rose-500/10 text-rose-700 hover:bg-rose-500/15 dark:text-rose-300"
+                      onClick={() => setSelectedCategory(cat)}
+                      className={`shrink-0 rounded-full px-3.5 py-1.5 text-xs font-semibold transition cursor-pointer ${
+                        active
+                          ? "bg-indigo-500/15 text-indigo-700 ring-1 ring-indigo-500/35 dark:bg-indigo-500/20 dark:text-indigo-300"
+                          : "border border-line bg-surface text-ink-secondary hover:border-line-strong hover:text-ink"
                       }`}
                     >
-                      <PhoneCall className="h-3 w-3" />
-                      <span>
-                        {lang === "ms" ? "Kecemasan" : "Helplines"} ({emergencyCount})
-                      </span>
+                      {CATEGORY_LABELS[cat][lang]} ({count})
                     </button>
-                  )}
+                  );
+                })}
 
-                  {availableCategories.map((cat) => {
-                    const active = selectedCategory === cat;
-                    return (
-                      <button
-                        key={cat}
-                        type="button"
-                        onClick={() => setSelectedCategory(cat)}
-                        className={`shrink-0 rounded-full px-3.5 py-1.5 text-xs font-semibold transition cursor-pointer ${
-                          active
-                            ? "bg-ink text-canvas shadow-xs"
-                            : "border border-line bg-surface text-ink-secondary hover:border-line-strong hover:text-ink"
-                        }`}
-                      >
-                        {CATEGORY_LABELS[cat][lang]}
-                      </button>
-                    );
-                  })}
-                </div>
-              ) : (
-                <p className="text-xs font-medium text-ink-muted">
-                  {lang === "ms"
-                    ? "Bantuan yang disimpan kekal pada pelayar anda walaupun tanpa log masuk."
-                    : "Saved benefits stay in your browser with no account required."}
-                </p>
-              )}
-
-              {/* Inline Filter + Sort */}
-              <div className="flex shrink-0 items-center gap-2">
-                <div className="relative flex-1 sm:w-56">
-                  <Search className="pointer-events-none absolute left-3 top-1/2 h-3.5 w-3.5 -translate-y-1/2 text-ink-muted" />
-                  <input
-                    type="search"
-                    value={searchQuery}
-                    onChange={(e) => setSearchQuery(e.target.value)}
-                    placeholder={
-                      lang === "ms" ? "Tapis senarai..." : "Filter results..."
-                    }
-                    className="w-full rounded-full border border-line bg-surface py-1.5 pl-8 pr-3 text-xs text-ink placeholder:text-ink-muted focus:border-emerald-500 focus:outline-none"
-                  />
-                </div>
-
-                <select
-                  aria-label="Sort benefits"
-                  value={sortMode}
-                  onChange={(e) => setSortMode(e.target.value as SortMode)}
-                  className="rounded-full border border-line bg-surface px-3 py-1.5 text-xs font-medium text-ink-secondary focus:border-emerald-500 focus:outline-none"
-                >
-                  <option value="relevance">
-                    {lang === "ms" ? "Susunan: Terbaik" : "Sort: Best Match"}
-                  </option>
-                  <option value="value">
-                    {lang === "ms" ? "Nilai Tertinggi" : "Highest RM Value"}
-                  </option>
-                  <option value="az">A → Z</option>
-                </select>
+                {emergencyCount > 0 && (
+                  <button
+                    type="button"
+                    onClick={() => setSelectedCategory("EMERGENCY")}
+                    className={`inline-flex shrink-0 items-center gap-1 rounded-full px-3.5 py-1.5 text-xs font-semibold transition cursor-pointer ${
+                      selectedCategory === "EMERGENCY"
+                        ? "bg-rose-600 text-white shadow-xs"
+                        : "border border-rose-500/25 bg-rose-500/8 text-rose-700 hover:bg-rose-500/15 dark:text-rose-300"
+                    }`}
+                  >
+                    <PhoneCall className="h-3 w-3" />
+                    <span>
+                      {lang === "ms" ? "Kecemasan" : "Emergency Aid"} ({emergencyCount})
+                    </span>
+                  </button>
+                )}
               </div>
-            </div>
+            ) : (
+              <p className="text-xs font-medium text-ink-muted">
+                {lang === "ms"
+                  ? "Bantuan yang disimpan kekal pada pelayar anda walaupun tanpa log masuk."
+                  : "Saved benefits stay in your browser with no account required."}
+              </p>
+            )}
 
             {/* Error State */}
             {error && (
@@ -751,18 +898,24 @@ export default function BenefitsHubClient() {
               </div>
             )}
 
-            {/* Loading / Empty / Flagship Cards Grid */}
+            {/* Loading / Empty / 4-Column Crisp Benefit Cards Grid */}
             {loading ? (
-              <div className="grid grid-cols-1 gap-4 sm:grid-cols-2 lg:grid-cols-3">
-                {Array.from({ length: 6 }).map((_, idx) => (
+              <div className="grid grid-cols-1 gap-4 sm:grid-cols-2 lg:grid-cols-4">
+                {Array.from({ length: 8 }).map((_, idx) => (
                   <div
                     key={idx}
-                    className="h-52 animate-pulse rounded-2xl border border-line bg-surface p-5"
+                    className="h-56 animate-pulse rounded-2xl border border-line bg-surface p-5"
                   >
-                    <div className="h-4 w-28 rounded-full bg-elevated" />
-                    <div className="mt-4 h-7 w-40 rounded-lg bg-elevated" />
-                    <div className="mt-3 h-4 w-full rounded bg-elevated" />
-                    <div className="mt-2 h-4 w-2/3 rounded bg-elevated" />
+                    <div className="flex items-center gap-2.5">
+                      <div className="h-9 w-9 rounded-full bg-elevated" />
+                      <div className="space-y-1.5">
+                        <div className="h-3.5 w-24 rounded bg-elevated" />
+                        <div className="h-3 w-32 rounded bg-elevated" />
+                      </div>
+                    </div>
+                    <div className="mt-5 h-6 w-36 rounded bg-elevated" />
+                    <div className="mt-3 h-4 w-24 rounded-full bg-elevated" />
+                    <div className="mt-5 h-9 w-full rounded-xl bg-elevated" />
                   </div>
                 ))}
               </div>
@@ -792,7 +945,7 @@ export default function BenefitsHubClient() {
                     <button
                       type="button"
                       onClick={() => setActiveView("matches")}
-                      className="rounded-full bg-emerald-600 px-4 py-2 text-xs font-semibold text-white hover:bg-emerald-500 cursor-pointer"
+                      className="rounded-full bg-indigo-600 px-4 py-2 text-xs font-semibold text-white hover:bg-indigo-500 cursor-pointer"
                     >
                       {lang === "ms" ? "Teroka Padanan" : "Explore Matches"}
                     </button>
@@ -811,7 +964,7 @@ export default function BenefitsHubClient() {
                       <button
                         type="button"
                         onClick={() => setProfileDrawerOpen(true)}
-                        className="inline-flex items-center gap-1.5 rounded-full bg-emerald-600 px-4 py-2 text-xs font-semibold text-white hover:bg-emerald-500 cursor-pointer"
+                        className="inline-flex items-center gap-1.5 rounded-full bg-indigo-600 px-4 py-2 text-xs font-semibold text-white hover:bg-indigo-500 cursor-pointer"
                       >
                         <SlidersHorizontal className="h-3.5 w-3.5" />
                         <span>{lang === "ms" ? "Ubah Profil" : "Edit Profile"}</span>
@@ -821,39 +974,44 @@ export default function BenefitsHubClient() {
                 </div>
               </div>
             ) : (
-              <div className="grid grid-cols-1 gap-4 sm:grid-cols-2 lg:grid-cols-3">
+              <div className="grid grid-cols-1 gap-4 sm:grid-cols-2 lg:grid-cols-4">
                 {visibleBenefits.map((benefit) => {
                   const title =
                     lang === "ms" ? benefit.title_ms : benefit.title_en;
-                  const summary =
-                    lang === "ms" ? benefit.summary_ms : benefit.summary_en;
+                  const highlight = localizeValueHighlight(benefit, lang);
                   const isSaved = savedSet.has(benefit.slug);
                   const href = safeHref(benefit.official_url);
+                  const { Icon, bg } = getAgencyEmblem(benefit);
+                  const windowBadge = isClosingOrUpcoming(benefit, nowMs);
+                  const shortProvider = getShortProviderName(benefit.provider_name);
 
                   return (
                     <motion.article
                       key={benefit.id}
                       layout
-                      initial={{ opacity: 0, y: 10 }}
+                      initial={{ opacity: 0, y: 8 }}
                       animate={{ opacity: 1, y: 0 }}
-                      transition={{ duration: 0.22 }}
+                      transition={{ duration: 0.2 }}
                       onClick={() => setSelectedBenefit(benefit)}
-                      className="group relative flex cursor-pointer flex-col justify-between rounded-2xl border border-line bg-surface p-5 shadow-xs transition hover:-translate-y-0.5 hover:border-emerald-500/40 hover:shadow-md"
+                      className="group flex cursor-pointer flex-col justify-between rounded-2xl border border-line bg-surface p-4 shadow-xs transition hover:-translate-y-0.5 hover:border-indigo-500/40 hover:shadow-md"
                     >
                       <div>
-                        {/* Card Meta Header */}
+                        {/* Agency Emblem + Title Header */}
                         <div className="flex items-start justify-between gap-2">
-                          <div className="flex flex-wrap items-center gap-1.5">
+                          <div className="flex min-w-0 items-start gap-2.5">
                             <span
-                              className={`rounded-full px-2.5 py-0.5 font-mono text-[10px] font-bold uppercase tracking-wide ${
-                                PROVIDER_ACCENT[benefit.provider_type]
-                              }`}
+                              className={`flex h-9 w-9 shrink-0 items-center justify-center rounded-full ${bg}`}
                             >
-                              {getProviderTypeLabel(benefit.provider_type, lang)}
+                              <Icon className="h-4 w-4" />
                             </span>
-                            <span className="truncate text-[11px] font-medium text-ink-muted">
-                              {benefit.provider_name}
-                            </span>
+                            <div className="min-w-0">
+                              <p className="truncate text-xs font-bold text-ink">
+                                {shortProvider}
+                              </p>
+                              <h3 className="line-clamp-2 text-[11px] leading-snug text-ink-muted">
+                                {title}
+                              </h3>
+                            </div>
                           </div>
 
                           <button
@@ -866,10 +1024,10 @@ export default function BenefitsHubClient() {
                             aria-label={
                               isSaved ? "Remove bookmark" : "Save benefit"
                             }
-                            className={`inline-flex h-7 w-7 shrink-0 items-center justify-center rounded-full border transition cursor-pointer ${
+                            className={`inline-flex h-7 w-7 shrink-0 items-center justify-center rounded-full transition cursor-pointer ${
                               isSaved
-                                ? "border-emerald-500/40 bg-emerald-500/12 text-emerald-600 dark:text-emerald-400"
-                                : "border-transparent text-ink-muted hover:border-line hover:bg-elevated hover:text-ink"
+                                ? "bg-indigo-500/12 text-indigo-600 dark:text-indigo-400"
+                                : "text-ink-muted hover:bg-elevated hover:text-ink"
                             }`}
                           >
                             <Bookmark
@@ -880,51 +1038,58 @@ export default function BenefitsHubClient() {
                           </button>
                         </div>
 
-                        {/* Oversized Value Highlight */}
-                        <p className="mt-3 font-mono text-xl font-bold tracking-tight text-ink sm:text-2xl">
-                          {localizeValueHighlight(benefit, lang)}
+                        {/* Clean Sans-Serif Bold Value Highlight */}
+                        <p className="mt-3.5 line-clamp-2 text-lg font-bold leading-snug tracking-tight text-ink">
+                          {highlight}
                         </p>
 
-                        {/* Title + Summary */}
-                        <h3 className="mt-1.5 line-clamp-2 text-sm font-bold leading-snug text-ink group-hover:text-emerald-600 dark:group-hover:text-emerald-400">
-                          {title}
-                        </h3>
-                        <p className="mt-1.5 line-clamp-2 text-xs leading-relaxed text-ink-secondary">
-                          {summary}
-                        </p>
+                        {/* Verified + Deadline Badges */}
+                        <div className="mt-3 flex flex-wrap items-center gap-1.5">
+                          <span className="inline-flex items-center gap-1 rounded-full bg-emerald-500/12 px-2 py-0.5 text-[10px] font-semibold text-emerald-700 dark:text-emerald-300">
+                            <ShieldCheck className="h-3 w-3" />
+                            <span>
+                              {benefit.status === "ACTIVE"
+                                ? lang === "ms"
+                                  ? "Rasmi Disahkan"
+                                  : "Verified Official"
+                                : getStatusLabel(benefit.status, lang)}
+                            </span>
+                          </span>
+
+                          {windowBadge.match && (
+                            <span className="inline-flex items-center gap-1 rounded-full bg-amber-500/14 px-2 py-0.5 text-[10px] font-semibold text-amber-700 dark:text-amber-300">
+                              <CalendarClock className="h-3 w-3" />
+                              <span>
+                                {lang === "ms"
+                                  ? windowBadge.labelMs
+                                  : windowBadge.labelEn}
+                              </span>
+                            </span>
+                          )}
+                        </div>
                       </div>
 
-                      {/* Card Footer */}
-                      <div className="mt-4 flex items-center justify-between gap-2 border-t border-line pt-3">
-                        <span className="inline-flex items-center gap-1 text-[11px] font-medium text-emerald-700 dark:text-emerald-400">
-                          <ShieldCheck className="h-3.5 w-3.5" />
-                          <span>
-                            {getStatusLabel(benefit.status, lang)}
-                          </span>
+                      {/* Full-Width Bottom Button matching mockup */}
+                      <div className="mt-4 flex items-center gap-1.5 pt-1">
+                        <span className="flex-1 rounded-xl border border-line bg-elevated/55 py-2 text-center text-xs font-semibold text-ink transition group-hover:border-indigo-500/40 group-hover:bg-indigo-600 group-hover:text-white">
+                          {lang === "ms" ? "Lihat & Mohon" : "View & Apply"}
                         </span>
-
-                        <div className="flex items-center gap-1.5">
-                          {href && (
-                            <a
-                              href={href}
-                              target="_blank"
-                              rel="noopener noreferrer"
-                              onClick={(e) => e.stopPropagation()}
-                              title={
-                                lang === "ms"
-                                  ? "Buka portal rasmi"
-                                  : "Open official portal"
-                              }
-                              className="inline-flex h-7 w-7 items-center justify-center rounded-full border border-line bg-elevated/70 text-ink-secondary transition hover:border-emerald-500/40 hover:text-emerald-600 dark:hover:text-emerald-400"
-                            >
-                              <ExternalLink className="h-3.5 w-3.5" />
-                            </a>
-                          )}
-                          <span className="inline-flex items-center gap-1 rounded-full bg-elevated px-3 py-1 text-[11px] font-semibold text-ink transition group-hover:bg-emerald-600 group-hover:text-white">
-                            <span>{lang === "ms" ? "Butiran" : "Details"}</span>
-                            <ArrowUpRight className="h-3 w-3" />
-                          </span>
-                        </div>
+                        {href && (
+                          <a
+                            href={href}
+                            target="_blank"
+                            rel="noopener noreferrer"
+                            onClick={(e) => e.stopPropagation()}
+                            title={
+                              lang === "ms"
+                                ? "Buka portal rasmi"
+                                : "Open official portal"
+                            }
+                            className="inline-flex h-8 w-8 shrink-0 items-center justify-center rounded-xl border border-line bg-elevated/55 text-ink-secondary transition hover:border-indigo-500/40 hover:text-indigo-600 dark:hover:text-indigo-400"
+                          >
+                            <ExternalLink className="h-3.5 w-3.5" />
+                          </a>
+                        )}
                       </div>
                     </motion.article>
                   );
@@ -935,7 +1100,7 @@ export default function BenefitsHubClient() {
         )}
 
         {/* Footer */}
-        <footer className="flex flex-wrap items-center justify-between gap-3 border-t border-line pt-6 text-[11px] text-ink-muted">
+        <footer className="mt-10 flex flex-wrap items-center justify-between gap-3 border-t border-line pt-6 text-[11px] text-ink-muted">
           <div className="flex items-center gap-2">
             <span className="h-1.5 w-1.5 rounded-full bg-emerald-500" />
             <span>
@@ -1020,10 +1185,9 @@ export default function BenefitsHubClient() {
         lang={lang}
       />
 
-      {/* Subtle loading indicator when re-matching profile */}
       {loading && benefits.length > 0 && (
         <div className="fixed bottom-20 right-4 z-30 inline-flex items-center gap-2 rounded-full border border-line bg-surface/95 px-3 py-1.5 text-xs font-medium text-ink shadow-lg backdrop-blur-xs md:bottom-5">
-          <Loader2 className="h-3.5 w-3.5 animate-spin text-emerald-500" />
+          <Loader2 className="h-3.5 w-3.5 animate-spin text-indigo-500" />
           <span>{lang === "ms" ? "Mengemas kini..." : "Updating matches..."}</span>
         </div>
       )}
