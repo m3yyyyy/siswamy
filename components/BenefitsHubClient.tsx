@@ -1,5 +1,6 @@
 "use client";
 
+import Link from "next/link";
 import { useEffect, useMemo, useState } from "react";
 import {
   AlertTriangle,
@@ -11,6 +12,7 @@ import {
   GraduationCap,
   Languages,
   Loader2,
+  PhoneCall,
   Search,
   ShieldCheck,
   Sparkles,
@@ -207,7 +209,7 @@ export default function BenefitsHubClient() {
   }, [benefits, selectedCategory, searchQuery]);
 
   return (
-    <div className="min-h-screen bg-slate-50 text-slate-900">
+    <div className="flex min-h-screen flex-col bg-slate-50 text-slate-900">
       {/* Header */}
       <header className="sticky top-0 z-30 border-b border-slate-200 bg-white/95 backdrop-blur-xs">
         <div className="mx-auto flex max-w-6xl items-center justify-between gap-3 px-4 py-3 sm:px-6">
@@ -232,6 +234,15 @@ export default function BenefitsHubClient() {
               {totalCatalog > 0 ? `${totalCatalog} Catalog` : "Local JSON"} &middot;{" "}
               {dataSource}
             </span>
+            <Link
+              href="/offline"
+              className="inline-flex items-center gap-1.5 rounded-lg border border-red-200 bg-red-50 px-2.5 py-1.5 text-xs font-semibold text-red-700 hover:bg-red-100"
+            >
+              <PhoneCall className="size-3.5" />
+              <span className="hidden sm:inline">
+                {lang === "en" ? "HEAL / NSRC" : "Kecemasan"}
+              </span>
+            </Link>
             <button
               type="button"
               onClick={() => setLang((prev) => (prev === "en" ? "ms" : "en"))}
@@ -244,7 +255,7 @@ export default function BenefitsHubClient() {
         </div>
       </header>
 
-      <main className="mx-auto max-w-6xl px-4 py-6 sm:px-6">
+      <main className="mx-auto w-full max-w-6xl flex-1 px-4 py-6 sm:px-6">
         {/* Sample Persona Quick Bar */}
         <section className="mb-5 rounded-2xl border border-slate-200 bg-white p-4 shadow-xs">
           <div className="flex flex-wrap items-center gap-2">
@@ -618,7 +629,12 @@ export default function BenefitsHubClient() {
                             {b.provider_name}
                           </p>
                           <h3 className="mt-0.5 text-base font-bold text-slate-900">
-                            {lang === "en" ? b.title_en : b.title_ms}
+                            <Link
+                              href={`/benefits/${b.slug}`}
+                              className="hover:text-emerald-700 hover:underline"
+                            >
+                              {lang === "en" ? b.title_en : b.title_ms}
+                            </Link>
                           </h3>
 
                           <div className="mt-2 inline-block rounded-lg bg-emerald-50 px-2.5 py-1 text-xs font-bold text-emerald-800">
@@ -698,6 +714,12 @@ export default function BenefitsHubClient() {
                                   <ChevronDown className="size-3.5" />
                                 )}
                               </button>
+                              <Link
+                                href={`/benefits/${b.slug}`}
+                                className="inline-flex items-center gap-1 rounded-xl border border-emerald-200 bg-emerald-50 px-3 py-2 text-xs font-semibold text-emerald-800 hover:bg-emerald-100"
+                              >
+                                {lang === "en" ? "Details" : "Butiran"}
+                              </Link>
                             </div>
 
                             <button
@@ -732,6 +754,33 @@ export default function BenefitsHubClient() {
           onClose={() => setReportTarget(null)}
         />
       )}
+
+      <footer className="mt-10 border-t border-slate-200 bg-white">
+        <div className="mx-auto flex max-w-6xl flex-col gap-3 px-4 py-6 text-xs text-slate-600 sm:flex-row sm:items-center sm:justify-between sm:px-6">
+          <div className="flex flex-wrap items-center gap-x-3 gap-y-1.5">
+            <span className="font-bold text-slate-800">
+              {lang === "en" ? "Browse categories:" : "Kategori:"}
+            </span>
+            {(Object.keys(CATEGORY_LABELS) as BenefitCategory[]).map((cat) => (
+              <Link
+                key={cat}
+                href={`/categories/${cat.toLowerCase().replace(/_/g, "-")}`}
+                className="hover:text-emerald-700 hover:underline"
+              >
+                {lang === "en"
+                  ? CATEGORY_LABELS[cat].en
+                  : CATEGORY_LABELS[cat].ms}
+              </Link>
+            ))}
+          </div>
+          <Link
+            href="/offline"
+            className="shrink-0 font-semibold text-red-700 hover:underline"
+          >
+            HEAL 15555 &middot; NSRC 997 (Offline Card)
+          </Link>
+        </div>
+      </footer>
     </div>
   );
 }
