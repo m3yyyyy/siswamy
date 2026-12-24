@@ -155,7 +155,7 @@ export default function QuickSummaryCard({
                 : "Eligible Benefits Matched"}
             </p>
             <p className="font-mono text-xs font-semibold text-emerald-600 dark:text-emerald-400">
-              +RM<AnimatedRm value={estimatedTotalRm} />+{" "}
+              RM<AnimatedRm value={estimatedTotalRm} />+{" "}
               <span className="font-sans font-normal text-ink-muted">
                 {lang === "ms" ? "anggaran nilai" : "Est. value"}
               </span>

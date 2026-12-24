@@ -660,7 +660,7 @@ export default function BenefitsHubClient() {
         </section>
 
         {/* Centered Floating Spotlight Search Bar (bridges Hero & Categories) */}
-        <div className="relative z-20 mx-auto mt-4 max-w-2xl lg:-mt-5">
+        <div className="relative z-20 mx-auto mt-5 max-w-2xl">
           <div className="rounded-2xl border border-line-strong bg-surface/95 p-3 shadow-lg backdrop-blur-md">
             <div className="flex items-center gap-2.5 px-1">
               <Search className="h-4 w-4 shrink-0 text-ink-muted" />
@@ -791,7 +791,7 @@ export default function BenefitsHubClient() {
                 aria-label="Sort benefits"
                 value={sortMode}
                 onChange={(e) => setSortMode(e.target.value as SortMode)}
-                className="rounded-full border border-line bg-surface px-3 py-1.5 text-xs font-semibold text-ink-secondary focus:border-indigo-500 focus:outline-none"
+                className="rounded-full border border-line bg-surface pl-3.5 pr-4 py-1.5 text-xs font-semibold text-ink-secondary focus:border-indigo-500 focus:outline-none"
               >
                 <option value="relevance">
                   {lang === "ms" ? "Susunan: Terbaik" : "Sort: Best Match"}
