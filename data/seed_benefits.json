@@ -323,7 +323,7 @@
         "Household Income Proof",
         "Bank Statement"
       ],
-      "official_url": "https://hpipt.selangor.gov.my/",
+      "official_url": "https://danapendidikan.selangor.gov.my/syarat-syarat-hpipt",
       "verification_method": "OFFER_LETTER",
       "warnings_en": "Strictly for Selangor home-state residents (studying in Selangor or elsewhere in Malaysia). Confirm current income ceiling (historically <=RM5,000) and batch dates on the portal.",
       "warnings_ms": "Terhad kepada anak/pemastautin Selangor sahaja. Sahkan had pendapatan semasa (lazimnya <=RM5,000) dan tarikh sesi di portal rasmi.",
@@ -2679,7 +2679,7 @@
         "MyKad",
         "MySejahtera App"
       ],
-      "official_url": "https://mysejahtera.moh.gov.my/",
+      "official_url": "https://www.malaysia.gov.my/my/my-initiative/pendigitalan-norma-baharu-pasca-pandemik/pendigitalan-norma-baharu-pasca-pandemik/mysejahtera",
       "verification_method": "MYKAD",
       "warnings_en": "Standard RM1/RM2 fees apply to Malaysian citizens; specialist referrals or non-standard procedures may carry higher nominal charges.",
       "warnings_ms": "Kadar RM1/RM2 terpakai kepada warganegara Malaysia; rujukan pakar mungkin mempunyai caj tambahan kecil.",

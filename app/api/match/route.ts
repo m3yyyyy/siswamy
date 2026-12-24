@@ -53,6 +53,8 @@ export async function POST(req: Request) {
         p_is_str_household: profile.is_str_household,
         p_is_working_student: profile.is_working_student,
         p_has_edu_email: profile.has_edu_email,
+        p_household_income_rm: profile.household_income_rm ?? null,
+        p_include_expired: profile.include_expired ?? false,
       });
 
       if (!error && Array.isArray(data) && data.length > 0) {
