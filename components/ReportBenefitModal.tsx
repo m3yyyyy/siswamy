@@ -1,6 +1,7 @@
 "use client";
 
-import { useState, type FormEvent } from "react";
+import { useEffect, useState, type FormEvent } from "react";
+import { motion } from "motion/react";
 import { CheckCircle2, Flag, Loader2, X } from "lucide-react";
 
 type ReportType =
@@ -44,6 +45,14 @@ export default function ReportBenefitModal({
   const [doneMsg, setDoneMsg] = useState<string | null>(null);
 
   const needsDetails = reportType !== "STILL_WORKS";
+
+  useEffect(() => {
+    const onKey = (e: KeyboardEvent) => {
+      if (e.key === "Escape") onClose();
+    };
+    window.addEventListener("keydown", onKey);
+    return () => window.removeEventListener("keydown", onKey);
+  }, [onClose]);
 
   async function handleSubmit(e: FormEvent) {
     e.preventDefault();
@@ -92,24 +101,45 @@ export default function ReportBenefitModal({
     }
   }
 
+  const fieldClass =
+    "w-full rounded-xl border border-line bg-elevated/70 px-3 py-2 text-xs text-ink placeholder:text-ink-muted focus:border-emerald-500 focus:outline-none";
+
   return (
     <div
-      className="fixed inset-0 z-50 flex items-center justify-center bg-slate-900/50 p-4 backdrop-blur-xs"
+      className="fixed inset-0 z-50 flex items-center justify-center p-4"
       role="dialog"
       aria-modal="true"
       aria-labelledby="report-modal-title"
     >
-      <div className="w-full max-w-md rounded-2xl border border-slate-200 bg-white p-5 shadow-xl">
+      <motion.div
+        initial={{ opacity: 0 }}
+        animate={{ opacity: 1 }}
+        onClick={onClose}
+        className="fixed inset-0 bg-slate-950/60 backdrop-blur-xs"
+      />
+
+      <motion.div
+        initial={{ opacity: 0, scale: 0.96, y: 8 }}
+        animate={{ opacity: 1, scale: 1, y: 0 }}
+        transition={{ type: "spring", stiffness: 420, damping: 32 }}
+        className="relative z-10 w-full max-w-md rounded-2xl border border-line-strong bg-surface p-5 shadow-2xl"
+      >
         <div className="flex items-start justify-between gap-3">
-          <div>
+          <div className="min-w-0">
             <h2
               id="report-modal-title"
-              className="flex items-center gap-1.5 text-sm font-bold text-slate-900"
+              className="flex items-center gap-2 text-sm font-bold text-ink"
             >
-              <Flag className="size-4 text-emerald-600" />
-              {lang === "en" ? "Flag or Verify Benefit" : "Lapor atau Sahkan Bantuan"}
+              <span className="flex h-7 w-7 shrink-0 items-center justify-center rounded-lg bg-emerald-500/12 text-emerald-600 dark:text-emerald-400">
+                <Flag className="h-3.5 w-3.5" />
+              </span>
+              <span>
+                {lang === "en"
+                  ? "Flag or Verify Benefit"
+                  : "Lapor atau Sahkan Bantuan"}
+              </span>
             </h2>
-            <p className="mt-0.5 text-xs text-slate-500">
+            <p className="mt-1 truncate text-xs text-ink-muted">
               {lang === "en" ? benefit.title_en : benefit.title_ms}
             </p>
           </div>
@@ -117,22 +147,22 @@ export default function ReportBenefitModal({
             type="button"
             onClick={onClose}
             aria-label="Close modal"
-            className="rounded-lg p-1 text-slate-400 hover:bg-slate-100 hover:text-slate-700"
+            className="inline-flex h-8 w-8 shrink-0 items-center justify-center rounded-full border border-line bg-elevated/70 text-ink-muted transition hover:text-ink cursor-pointer"
           >
-            <X className="size-4" />
+            <X className="h-4 w-4" />
           </button>
         </div>
 
         {doneMsg ? (
           <div className="mt-5 space-y-4">
-            <div className="flex items-start gap-2.5 rounded-xl border border-emerald-200 bg-emerald-50 p-3.5 text-xs text-emerald-900">
-              <CheckCircle2 className="mt-0.5 size-4 shrink-0 text-emerald-600" />
+            <div className="flex items-start gap-2.5 rounded-xl border border-emerald-500/30 bg-emerald-500/10 p-3.5 text-xs text-emerald-800 dark:text-emerald-200">
+              <CheckCircle2 className="mt-0.5 h-4 w-4 shrink-0 text-emerald-500" />
               <p>{doneMsg}</p>
             </div>
             <button
               type="button"
               onClick={onClose}
-              className="w-full rounded-xl bg-slate-900 py-2.5 text-xs font-semibold text-white hover:bg-slate-800"
+              className="w-full rounded-full bg-ink py-2.5 text-xs font-semibold text-canvas transition hover:opacity-90 cursor-pointer"
             >
               {lang === "en" ? "Done" : "Selesai"}
             </button>
@@ -142,7 +172,7 @@ export default function ReportBenefitModal({
             <div>
               <label
                 htmlFor="report-type"
-                className="mb-1 block text-xs font-semibold text-slate-700"
+                className="mb-1 block text-xs font-semibold text-ink-secondary"
               >
                 {lang === "en" ? "Update type" : "Jenis maklum balas"}
               </label>
@@ -150,7 +180,7 @@ export default function ReportBenefitModal({
                 id="report-type"
                 value={reportType}
                 onChange={(e) => setReportType(e.target.value as ReportType)}
-                className="w-full rounded-xl border border-slate-300 bg-white px-3 py-2 text-xs text-slate-900 focus:border-emerald-600 focus:outline-none"
+                className={fieldClass}
               >
                 {REPORT_OPTIONS.map((opt) => (
                   <option key={opt.value} value={opt.value}>
@@ -163,7 +193,7 @@ export default function ReportBenefitModal({
             <div>
               <label
                 htmlFor="report-details"
-                className="mb-1 block text-xs font-semibold text-slate-700"
+                className="mb-1 block text-xs font-semibold text-ink-secondary"
               >
                 {lang === "en"
                   ? needsDetails
@@ -183,14 +213,14 @@ export default function ReportBenefitModal({
                     ? "e.g., Portal moved to a new URL or 2027 intake reopened..."
                     : "cth., Pautan portal bertukar atau tarikh tutup baharu..."
                 }
-                className="w-full rounded-xl border border-slate-300 px-3 py-2 text-xs text-slate-900 focus:border-emerald-600 focus:outline-none"
+                className={fieldClass}
               />
             </div>
 
             <div>
               <label
                 htmlFor="report-email"
-                className="mb-1 block text-xs font-semibold text-slate-700"
+                className="mb-1 block text-xs font-semibold text-ink-secondary"
               >
                 {lang === "en"
                   ? "Email (optional, for follow-up)"
@@ -202,12 +232,12 @@ export default function ReportBenefitModal({
                 value={email}
                 onChange={(e) => setEmail(e.target.value)}
                 placeholder="you@student.edu.my"
-                className="w-full rounded-xl border border-slate-300 px-3 py-2 text-xs text-slate-900 focus:border-emerald-600 focus:outline-none"
+                className={fieldClass}
               />
             </div>
 
             {error && (
-              <p className="rounded-lg bg-red-50 px-3 py-2 text-xs font-medium text-red-700">
+              <p className="rounded-xl border border-rose-500/30 bg-rose-500/10 px-3 py-2 text-xs font-medium text-rose-700 dark:text-rose-300">
                 {error}
               </p>
             )}
@@ -216,22 +246,22 @@ export default function ReportBenefitModal({
               <button
                 type="button"
                 onClick={onClose}
-                className="rounded-xl border border-slate-300 px-4 py-2 text-xs font-semibold text-slate-700 hover:bg-slate-50"
+                className="rounded-full border border-line bg-elevated/70 px-4 py-2 text-xs font-semibold text-ink-secondary transition hover:border-line-strong hover:text-ink cursor-pointer"
               >
                 {lang === "en" ? "Cancel" : "Batal"}
               </button>
               <button
                 type="submit"
                 disabled={submitting}
-                className="inline-flex items-center gap-1.5 rounded-xl bg-emerald-600 px-4 py-2 text-xs font-semibold text-white hover:bg-emerald-700 disabled:opacity-60"
+                className="inline-flex items-center gap-1.5 rounded-full bg-emerald-600 px-4 py-2 text-xs font-semibold text-white shadow-xs transition hover:bg-emerald-500 disabled:opacity-60 cursor-pointer"
               >
-                {submitting && <Loader2 className="size-3.5 animate-spin" />}
+                {submitting && <Loader2 className="h-3.5 w-3.5 animate-spin" />}
                 {lang === "en" ? "Submit Report" : "Hantar Laporan"}
               </button>
             </div>
           </form>
         )}
-      </div>
+      </motion.div>
     </div>
   );
 }

@@ -8,90 +8,90 @@ import {
   Siren,
   WifiOff,
 } from "lucide-react";
+import { ThemeToggle } from "@/components/ThemeProvider";
 
 export const metadata: Metadata = {
   title: "Offline Crisis Card — HEAL 15555 & NSRC 997 | SiswaMY",
   description:
-    "Quick offline Malaysian student emergency contacts: Talian HEAL 15555, NSRC 997 anti-scam hotline, and 999.",
+    "Quick offline Malaysian student emergency contacts: Talian HEAL 15555, NSRC 997 anti-scam hotline and 999.",
 };
 
 export default function OfflineCrisisCardPage() {
   return (
-    <div className="min-h-screen bg-slate-900 px-4 py-8 text-slate-50 sm:px-6">
+    <div className="min-h-screen px-4 py-8 sm:px-6">
       <main className="mx-auto max-w-xl space-y-5">
-        <div className="flex items-center justify-between gap-3">
-          <div className="inline-flex items-center gap-2 rounded-full bg-amber-500/15 px-3 py-1 text-xs font-semibold text-amber-300 ring-1 ring-amber-400/30">
-            <WifiOff className="size-3.5" />
-            Offline Ready &middot; Kad Kecemasan
+        <div className="flex flex-wrap items-center justify-between gap-3">
+          <div className="inline-flex items-center gap-2 rounded-full border border-amber-500/30 bg-amber-500/12 px-3 py-1 text-xs font-semibold text-amber-700 dark:text-amber-300">
+            <WifiOff className="h-3.5 w-3.5" />
+            <span>Offline Ready &middot; Kad Kecemasan</span>
           </div>
-          <Link
-            href="/"
-            className="inline-flex items-center gap-1 rounded-lg bg-slate-800 px-3 py-1.5 text-xs font-semibold text-slate-200 hover:bg-slate-700"
-          >
-            <ArrowLeft className="size-3.5" />
-            Retry Home
-          </Link>
+          <div className="flex items-center gap-2">
+            <ThemeToggle compact />
+            <Link
+              href="/"
+              className="inline-flex items-center gap-1 rounded-full border border-line bg-surface px-3 py-1.5 text-xs font-semibold text-ink-secondary transition hover:border-line-strong hover:text-ink"
+            >
+              <ArrowLeft className="h-3.5 w-3.5" />
+              <span>Retry Home</span>
+            </Link>
+          </div>
         </div>
 
         <header className="space-y-1.5">
-          <h1 className="text-2xl font-bold tracking-tight text-white">
+          <h1 className="text-2xl font-bold tracking-tight text-ink">
             Need help right now?
           </h1>
-          <p className="text-sm text-slate-300">
+          <p className="text-sm text-ink-secondary">
             Even without mobile data, these free Malaysian national helplines
             work over standard phone calls.
           </p>
-          <p className="text-xs text-slate-400">
+          <p className="text-xs text-ink-muted">
             Walaupun tanpa data internet, talian bantuan rasmi ini boleh
             dihubungi melalui panggilan biasa.
           </p>
         </header>
 
         {/* Talian HEAL 15555 */}
-        <section className="rounded-2xl border border-emerald-500/30 bg-slate-800/90 p-5 shadow-lg">
-          <div className="flex items-start justify-between gap-3">
-            <div className="space-y-1">
-              <div className="inline-flex items-center gap-1.5 text-xs font-bold uppercase tracking-wide text-emerald-400">
-                <HeartHandshake className="size-4" />
-                Mental Health Support / Kesihatan Mental
-              </div>
-              <h2 className="text-xl font-bold text-white">
-                Talian HEAL 15555
-              </h2>
-              <p className="text-xs leading-relaxed text-slate-300">
-                Confidential emotional support with Ministry of Health (KKM)
-                counseling psychology officers. Daily, 8:00 AM – 12:00 AM.
-              </p>
-              <p className="text-[11px] text-slate-400">
-                Sokongan emosi sulit bersama Pegawai Psikologi Kaunseling KKM.
-                Setiap hari, 8:00 pagi – 12:00 tengah malam.
-              </p>
+        <section className="rounded-2xl border border-emerald-500/30 bg-surface p-5 shadow-sm">
+          <div className="space-y-1">
+            <div className="inline-flex items-center gap-1.5 text-xs font-bold uppercase tracking-wide text-emerald-600 dark:text-emerald-400">
+              <HeartHandshake className="h-4 w-4" />
+              <span>Mental Health Support / Kesihatan Mental</span>
             </div>
+            <h2 className="text-xl font-bold text-ink">Talian HEAL 15555</h2>
+            <p className="text-xs leading-relaxed text-ink-secondary">
+              Confidential emotional support with Ministry of Health (KKM)
+              counseling psychology officers. Daily, 8:00 AM – 12:00 AM.
+            </p>
+            <p className="text-[11px] text-ink-muted">
+              Sokongan emosi sulit bersama Pegawai Psikologi Kaunseling KKM.
+              Setiap hari, 8:00 pagi – 12:00 tengah malam.
+            </p>
           </div>
 
           <a
             href="tel:15555"
-            className="mt-4 inline-flex w-full items-center justify-center gap-2 rounded-xl bg-emerald-600 py-3 text-sm font-bold text-white transition hover:bg-emerald-500"
+            className="mt-4 inline-flex w-full items-center justify-center gap-2 rounded-full bg-emerald-600 py-3 text-sm font-bold text-white shadow-xs transition hover:bg-emerald-500"
           >
-            <PhoneCall className="size-4" />
-            Call 15555 Now
+            <PhoneCall className="h-4 w-4" />
+            <span>Call 15555 Now</span>
           </a>
         </section>
 
         {/* NSRC 997 */}
-        <section className="rounded-2xl border border-amber-500/30 bg-slate-800/90 p-5 shadow-lg">
+        <section className="rounded-2xl border border-amber-500/30 bg-surface p-5 shadow-sm">
           <div className="space-y-1">
-            <div className="inline-flex items-center gap-1.5 text-xs font-bold uppercase tracking-wide text-amber-400">
-              <ShieldAlert className="size-4" />
-              Scam Rapid Response / Anti-Scam
+            <div className="inline-flex items-center gap-1.5 text-xs font-bold uppercase tracking-wide text-amber-600 dark:text-amber-400">
+              <ShieldAlert className="h-4 w-4" />
+              <span>Scam Rapid Response / Anti-Scam</span>
             </div>
-            <h2 className="text-xl font-bold text-white">NSRC 997</h2>
-            <p className="text-xs leading-relaxed text-slate-300">
-              Hit by a fake job, loan, parcel, or phishing transfer? Call within{" "}
-              <strong className="text-white">24 hours</strong> to help freeze
+            <h2 className="text-xl font-bold text-ink">NSRC 997</h2>
+            <p className="text-xs leading-relaxed text-ink-secondary">
+              Hit by a fake job, loan, parcel or phishing transfer? Call within{" "}
+              <strong className="text-ink">24 hours</strong> to help freeze
               outgoing money flow, then lodge a police report.
             </p>
-            <p className="text-[11px] text-slate-400">
+            <p className="text-[11px] text-ink-muted">
               Hubungi dalam tempoh 24 jam jika terlibat penipuan perbankan dalam
               talian untuk membantu menyekat aliran wang keluar.
             </p>
@@ -99,39 +99,39 @@ export default function OfflineCrisisCardPage() {
 
           <a
             href="tel:997"
-            className="mt-4 inline-flex w-full items-center justify-center gap-2 rounded-xl bg-amber-500 py-3 text-sm font-bold text-slate-950 transition hover:bg-amber-400"
+            className="mt-4 inline-flex w-full items-center justify-center gap-2 rounded-full bg-amber-500 py-3 text-sm font-bold text-slate-950 shadow-xs transition hover:bg-amber-400"
           >
-            <PhoneCall className="size-4" />
-            Call 997 Now
+            <PhoneCall className="h-4 w-4" />
+            <span>Call 997 Now</span>
           </a>
         </section>
 
         {/* Life-Threatening Emergency 999 */}
-        <section className="rounded-2xl border border-red-500/30 bg-slate-800/90 p-5 shadow-lg">
+        <section className="rounded-2xl border border-rose-500/30 bg-surface p-5 shadow-sm">
           <div className="flex flex-wrap items-center justify-between gap-3">
             <div className="space-y-0.5">
-              <div className="inline-flex items-center gap-1.5 text-xs font-bold uppercase tracking-wide text-red-400">
-                <Siren className="size-4" />
-                Immediate Danger / Kecemasan Nyawa
+              <div className="inline-flex items-center gap-1.5 text-xs font-bold uppercase tracking-wide text-rose-600 dark:text-rose-400">
+                <Siren className="h-4 w-4" />
+                <span>Immediate Danger / Kecemasan Nyawa</span>
               </div>
-              <h2 className="text-lg font-bold text-white">
+              <h2 className="text-lg font-bold text-ink">
                 Police, Ambulance & Fire (999)
               </h2>
             </div>
 
             <a
               href="tel:999"
-              className="inline-flex items-center gap-1.5 rounded-xl bg-red-600 px-5 py-2.5 text-sm font-bold text-white transition hover:bg-red-500"
+              className="inline-flex items-center gap-1.5 rounded-full bg-rose-600 px-5 py-2.5 text-sm font-bold text-white shadow-xs transition hover:bg-rose-500"
             >
-              <PhoneCall className="size-4" />
-              Dial 999
+              <PhoneCall className="h-4 w-4" />
+              <span>Dial 999</span>
             </a>
           </div>
         </section>
 
-        <footer className="rounded-xl border border-slate-700/80 bg-slate-800/50 p-4 text-[11px] leading-relaxed text-slate-400">
-          <strong className="text-slate-200">Tips:</strong> You can also save
-          your campus security hotline and Student Affairs (HEP) counseling unit
+        <footer className="rounded-2xl border border-line bg-elevated/60 p-4 text-[11px] leading-relaxed text-ink-muted">
+          <strong className="text-ink">Tips:</strong> You can also save your
+          campus security hotline and Student Affairs (HEP) counseling unit
           number in your phone contacts. This page stays cached on your device
           after visiting SiswaMY online once.
         </footer>

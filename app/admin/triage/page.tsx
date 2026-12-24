@@ -1,5 +1,6 @@
 import type { Metadata } from "next";
 import { Suspense } from "react";
+import { Loader2 } from "lucide-react";
 import AdminTriageClient from "@/components/AdminTriageClient";
 import { isAdminAuthConfigured, isAdminAuthenticated } from "@/lib/admin/auth";
 
@@ -26,8 +27,9 @@ export default function AdminTriagePage() {
   return (
     <Suspense
       fallback={
-        <div className="flex min-h-screen items-center justify-center bg-slate-50 text-sm text-slate-500">
-          Loading admin triage...
+        <div className="flex min-h-screen items-center justify-center gap-2 bg-canvas text-sm text-ink-muted">
+          <Loader2 className="h-4 w-4 animate-spin text-emerald-500" />
+          <span>Loading admin triage...</span>
         </div>
       }
     >
