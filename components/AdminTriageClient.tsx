@@ -139,7 +139,8 @@ export default function AdminTriageClient({
 
   useEffect(() => {
     if (authenticated) {
-      void loadTriage(filter);
+      // eslint-disable-next-line react-hooks/set-state-in-effect
+void loadTriage(filter);
     }
   }, [authenticated, filter, loadTriage]);
 

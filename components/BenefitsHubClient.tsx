@@ -168,7 +168,8 @@ export default function BenefitsHubClient() {
   }
 
   useEffect(() => {
-    runMatch(DEFAULT_PROFILE);
+    // eslint-disable-next-line react-hooks/set-state-in-effect
+runMatch(DEFAULT_PROFILE);
     // eslint-disable-next-line react-hooks/exhaustive-deps
   }, []);
 

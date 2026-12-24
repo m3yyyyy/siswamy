@@ -1,0 +1,62 @@
+name: SiswaMY Scheduled Reminders
+
+on:
+  schedule:
+    # 01:17 UTC = 09:17 MYT (Asia/Kuala_Lumpur) daily
+    - cron: "17 1 * * *"
+  workflow_dispatch:
+    inputs:
+      dry_run:
+        description: "Run deadline reminders in dry-run mode"
+        type: boolean
+        default: true
+      run_link_check:
+        description: "Also run check-links.mjs (may hit WAF/403 on .gov.my from non-MY IPs)"
+        type: boolean
+        default: false
+
+permissions:
+  contents: read
+
+concurrency:
+  group: siswamy-cron
+  cancel-in-progress: false
+
+jobs:
+  reminders:
+    runs-on: ubuntu-latest
+    timeout-minutes: 5
+
+    steps:
+      - name: Checkout repository
+        uses: actions/checkout@v4
+
+      - name: Setup Node.js
+        uses: actions/setup-node@v4
+        with:
+          node-version: "24"
+          cache: "npm"
+
+      - name: Install dependencies
+        run: npm ci
+
+      - name: Run deadline reminders
+        env:
+          NEXT_PUBLIC_SUPABASE_URL: ${{ secrets.NEXT_PUBLIC_SUPABASE_URL }}
+          SUPABASE_SECRET_KEY: ${{ secrets.SUPABASE_SECRET_KEY }}
+          TELEGRAM_BOT_TOKEN: ${{ secrets.TELEGRAM_BOT_TOKEN }}
+          EVENT_NAME: ${{ github.event_name }}
+          DRY_RUN: ${{ inputs.dry_run }}
+        run: |
+          if [ "$EVENT_NAME" = "workflow_dispatch" ] && [ "$DRY_RUN" = "true" ]; then
+            node scripts/send-deadline-reminders.mjs --dry-run
+          else
+            node scripts/send-deadline-reminders.mjs
+          fi
+
+      - name: Run optional link check
+        if: ${{ github.event_name == 'workflow_dispatch' && inputs.run_link_check }}
+        env:
+          NEXT_PUBLIC_SUPABASE_URL: ${{ secrets.NEXT_PUBLIC_SUPABASE_URL }}
+          SUPABASE_SECRET_KEY: ${{ secrets.SUPABASE_SECRET_KEY }}
+        run: node scripts/check-links.mjs

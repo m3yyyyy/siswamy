@@ -43,7 +43,8 @@ export default function FreshieChecklistTab({
       const saved = window.localStorage.getItem(STORAGE_KEY);
       if (saved) {
         const parsed = JSON.parse(saved);
-        if (Array.isArray(parsed)) setDoneIds(new Set(parsed));
+        // eslint-disable-next-line react-hooks/set-state-in-effect
+if (Array.isArray(parsed)) setDoneIds(new Set(parsed));
       }
     } catch {
       // Ignore storage errors

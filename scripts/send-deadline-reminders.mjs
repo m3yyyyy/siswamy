@@ -288,7 +288,7 @@ async function main() {
     }));
     const { error: logErr } = await supabase.from("reminder_logs").insert(logRows);
     if (logErr) {
-      console.warn(`Failed logging reminders for chat_id=${sub.chat_id}: ${logErr.message}`);
+      console.warn(`Failed logging reminders for a subscriber: ${logErr.message}`);
     }
     sent += 1;
   }
