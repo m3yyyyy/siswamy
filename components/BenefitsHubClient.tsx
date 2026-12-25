@@ -1,48 +1,52 @@
 "use client";
 
 import Link from "next/link";
-import {
-  useEffect,
-  useMemo,
-  useRef,
-  useState,
-  useSyncExternalStore } from "react";
+import { useEffect, useMemo, useRef, useState, useSyncExternalStore } from "react";
 import { motion } from "motion/react";
 import {
   AlertTriangle,
+  ArrowLeft,
   Bookmark,
   CalendarClock,
-  ExternalLink,
+  Coins,
   GraduationCap,
+  Laptop,
   Loader2,
+  MapPin,
   PhoneCall,
   Search,
   Send,
   ShieldCheck,
   SlidersHorizontal,
   Sparkles,
+  TrainFront,
+  UserRound,
   X,
 } from "lucide-react";
 import AgencyLogo from "@/components/AgencyLogo";
 import BenefitDetailDrawer from "@/components/BenefitDetailDrawer";
 import FreshieChecklistTab from "@/components/FreshieChecklistTab";
-import FreshieHeroCard from "@/components/FreshieHeroCard";
+import FreshieHeroCard, {
+  useFreshieChecklistData,
+} from "@/components/FreshieHeroCard";
 import MalaysiaCorridorMap from "@/components/MalaysiaCorridorMap";
 import MobileBottomNav, { type MobileNavTab } from "@/components/MobileBottomNav";
 import ProfileDrawer from "@/components/ProfileDrawer";
 import QuickSummaryCard, {
+  calculateStackableSummary,
   isClosingOrUpcoming,
 } from "@/components/QuickSummaryCard";
 import ReportBenefitModal from "@/components/ReportBenefitModal";
 import SpotlightSearchModal from "@/components/SpotlightSearchModal";
 import { ThemeToggle } from "@/components/ThemeProvider";
 import {
+  getEducationLabel,
+  getInstitutionLabel,
   getStatusLabel,
   localizeValueHighlight,
 } from "@/lib/benefits/i18n";
 import {
-  CATEGORY_LABELS,
-  type BenefitCategory,
+  STATE_OPTIONS,
   type MalaysianState,
   type MatchedBenefit,
   type StudentProfile,
@@ -130,9 +134,171 @@ const PERSONAS: Array<{
   },
 ];
 
-const QUICK_SEARCH_TAGS = ["PTPTN", "FlySiswa", "MyRapid", "Zakat", "GitHub"];
+type CategoryGroup =
+  | "ALL"
+  | "CASH_ZAKAT"
+  | "TRANSIT"
+  | "SCHOLARSHIPS"
+  | "TECH_LEARNING"
+  | "EMERGENCY"
+  | "CLOSING";
 
-/* Hydration-safe client timestamp for card deadline badges */
+type SortMode = "relevance" | "value" | "az";
+
+const QUICK_SEARCH_CHIPS: Array<{
+  label: string;
+  query?: string;
+  group?: CategoryGroup;
+}> = [
+  { label: "PTPTN", query: "PTPTN" },
+  { label: "FlySiswa", query: "FlySiswa" },
+  { label: "MyRapid", query: "Rapid" },
+  { label: "MAIK Kelantan", query: "MAIK" },
+  { label: "Tech Perks", group: "TECH_LEARNING" },
+];
+
+const EAST_MALAYSIA = new Set<MalaysianState>(["SBH", "SWK", "WPLB"]);
+const KLANG_VALLEY = new Set<MalaysianState>(["SGR", "WPKL", "WPPJ"]);
+
+function matchesCategoryGroup(
+  b: MatchedBenefit,
+  group: CategoryGroup,
+  nowMs: number | null
+): boolean {
+  switch (group) {
+    case "ALL":
+      return true;
+    case "CASH_ZAKAT":
+      return (
+        b.category === "STATE_GRANTS_ZAKAT" ||
+        b.category === "FEDERAL_EDUCATION_AID" ||
+        b.category === "BANKING_INSURANCE_WELFARE"
+      );
+    case "TRANSIT":
+      return b.category === "TRANSPORT_FLIGHTS_LICENSE";
+    case "SCHOLARSHIPS":
+      return (
+        b.category === "FINANCING_SCHOLARSHIPS_TAX" ||
+        b.category === "INTERNSHIP_LABOUR_ACADEMIC"
+      );
+    case "TECH_LEARNING":
+      return (
+        b.category === "TECH_CLOUD_AI_PERKS" ||
+        b.category === "DEVICES_CONNECTIVITY" ||
+        b.category === "RETAIL_STREAMING_LEISURE"
+      );
+    case "EMERGENCY":
+      return (
+        b.is_emergency_resource || b.category === "HEALTH_MENTAL_SCAM_SAFETY"
+      );
+    case "CLOSING":
+      return isClosingOrUpcoming(b, nowMs).match;
+  }
+}
+
+function getStateName(code: MalaysianState): string {
+  return STATE_OPTIONS.find((s) => s.code === code)?.label ?? code;
+}
+
+function getMatchReasonTags(
+  benefit: MatchedBenefit,
+  profile: StudentProfile,
+  lang: "en" | "ms"
+): string[] {
+  const tags: string[] = [];
+  const slug = benefit.slug.toLowerCase();
+
+  if (
+    slug.includes("flysiswa") &&
+    EAST_MALAYSIA.has(profile.home_state) !==
+      EAST_MALAYSIA.has(profile.campus_state)
+  ) {
+    tags.push(lang === "ms" ? "Laluan Timur ⇄ Barat" : "East ⇄ West Route");
+  } else if (
+    slug.includes("rapid") &&
+    KLANG_VALLEY.has(profile.campus_state)
+  ) {
+    tags.push(lang === "ms" ? "Kampus Lembah Klang" : "Klang Valley Campus");
+  } else if (benefit.category === "STATE_GRANTS_ZAKAT") {
+    const homeLabel = getStateName(profile.home_state);
+    tags.push(lang === "ms" ? `Anak ${homeLabel}` : `${homeLabel} Native`);
+  }
+
+  if (slug.includes("oku") && profile.is_oku) {
+    tags.push(lang === "ms" ? "Bantuan OKU" : "OKU Support");
+  } else if (
+    profile.income_tier === "B40" &&
+    (slug.includes("ptptn") ||
+      slug.includes("sara") ||
+      slug.includes("b40") ||
+      slug.includes("bka") ||
+      slug.includes("rahmah") ||
+      benefit.category === "FEDERAL_EDUCATION_AID")
+  ) {
+    tags.push(lang === "ms" ? "Keutamaan B40" : "B40 Priority");
+  } else if (
+    benefit.category === "TECH_CLOUD_AI_PERKS" &&
+    profile.has_edu_email
+  ) {
+    tags.push(lang === "ms" ? "Emel .edu.my" : ".edu.my Perk");
+  } else if (benefit.category === "TRANSPORT_FLIGHTS_LICENSE" && tags.length === 0) {
+    tags.push(lang === "ms" ? "Konsesi Pelajar" : "Student Concession");
+  } else if (
+    benefit.category === "FINANCING_SCHOLARSHIPS_TAX" &&
+    tags.length === 0
+  ) {
+    tags.push(
+      lang === "ms"
+        ? `Layak ${profile.institution_type}`
+        : `${profile.institution_type} Eligible`
+    );
+  }
+
+  return tags.slice(0, 2);
+}
+
+function getCardCtaLabel(benefit: MatchedBenefit, lang: "en" | "ms"): string {
+  const slug = benefit.slug.toLowerCase();
+  if (slug.includes("ptptn")) {
+    return lang === "ms" ? "Mohon via PTPTN" : "Apply via PTPTN";
+  }
+  if (slug.includes("flysiswa") || slug.includes("baucar")) {
+    return lang === "ms" ? "Tebus Baucar" : "Claim Voucher";
+  }
+  if (
+    slug.includes("rapid") ||
+    slug.includes("ktmb") ||
+    slug.includes("bas-my") ||
+    slug.includes("mylesen")
+  ) {
+    return lang === "ms" ? "Mohon Pas" : "Apply Pass";
+  }
+  if (benefit.is_emergency_resource) {
+    return lang === "ms" ? "Lihat Talian" : "View Helpline";
+  }
+  if (benefit.category === "STATE_GRANTS_ZAKAT") {
+    return lang === "ms" ? "Mohon Geran" : "Apply for Grant";
+  }
+  if (
+    benefit.category === "TECH_CLOUD_AI_PERKS" ||
+    benefit.category === "DEVICES_CONNECTIVITY" ||
+    benefit.category === "RETAIL_STREAMING_LEISURE"
+  ) {
+    return lang === "ms" ? "Tebus Manfaat" : "Claim Perk";
+  }
+  if (benefit.category === "FINANCING_SCHOLARSHIPS_TAX") {
+    return lang === "ms" ? "Semak Biasiswa" : "Check Scholarship";
+  }
+  return lang === "ms" ? "Lihat & Mohon" : "View & Apply";
+}
+
+function getShortProviderName(raw: string): string {
+  const match = raw.match(/\(([^)]{2,12})\)/);
+  if (match) return match[1];
+  return raw.length > 26 ? `${raw.slice(0, 24)}…` : raw;
+}
+
+/* Hydration-safe client timestamp */
 let cachedCardNowMs: number | null = null;
 function subscribeNowNoop() {
   return () => {};
@@ -219,23 +385,6 @@ function useSavedSlugs() {
   return { savedSlugs: slugs, toggleSlug };
 }
 
-function safeHref(raw: string): string | null {
-  try {
-    const u = new URL(raw);
-    return u.protocol === "http:" || u.protocol === "https:" ? u.href : null;
-  } catch {
-    return null;
-  }
-}
-
-function getShortProviderName(raw: string): string {
-  const match = raw.match(/\(([^)]{2,12})\)/);
-  if (match) return match[1];
-  return raw.length > 26 ? `${raw.slice(0, 24)}…` : raw;
-}
-
-type SortMode = "relevance" | "value" | "az";
-
 export default function BenefitsHubClient() {
   const [lang, setLang] = useState<"en" | "ms">("en");
   const [activeView, setActiveView] = useState<"matches" | "checklist" | "saved">(
@@ -247,11 +396,10 @@ export default function BenefitsHubClient() {
   const [loading, setLoading] = useState(true);
   const [error, setError] = useState<string | null>(null);
 
-  const [selectedCategory, setSelectedCategory] = useState<
-    BenefitCategory | "ALL" | "EMERGENCY" | "CLOSING"
-  >("ALL");
+  const [selectedGroup, setSelectedGroup] = useState<CategoryGroup>("ALL");
   const [searchQuery, setSearchQuery] = useState("");
   const [sortMode, setSortMode] = useState<SortMode>("relevance");
+  const [mobileMapOpen, setMobileMapOpen] = useState(false);
 
   const [spotlightOpen, setSpotlightOpen] = useState(false);
   const [profileDrawerOpen, setProfileDrawerOpen] = useState(false);
@@ -268,6 +416,17 @@ export default function BenefitsHubClient() {
     subscribeNowNoop,
     getClientCardNowMs,
     getServerCardNowMs
+  );
+
+  const checklist = useFreshieChecklistData(
+    profile.home_state,
+    profile.campus_state,
+    profile.is_muslim
+  );
+
+  const stackableSummary = useMemo(
+    () => calculateStackableSummary(benefits),
+    [benefits]
   );
 
   async function runMatch(nextProfile: StudentProfile) {
@@ -350,7 +509,7 @@ export default function BenefitsHubClient() {
 
   function applyPersona(nextProfile: StudentProfile) {
     setProfile(nextProfile);
-    setSelectedCategory("ALL");
+    setSelectedGroup("ALL");
     void runMatch(nextProfile);
   }
 
@@ -367,10 +526,17 @@ export default function BenefitsHubClient() {
   function handleMobileNav(tab: MobileNavTab) {
     if (tab === "explore") {
       setActiveView("matches");
+      setMobileMapOpen(false);
       window.scrollTo({ top: 0, behavior: "smooth" });
     } else if (tab === "map") {
       setActiveView("matches");
-      mapSectionRef.current?.scrollIntoView({ behavior: "smooth", block: "start" });
+      setMobileMapOpen(true);
+      setTimeout(() => {
+        mapSectionRef.current?.scrollIntoView({
+          behavior: "smooth",
+          block: "start",
+        });
+      }, 40);
     } else if (tab === "roadmap") {
       setActiveView("checklist");
       window.scrollTo({ top: 0, behavior: "smooth" });
@@ -385,48 +551,48 @@ export default function BenefitsHubClient() {
       ? "roadmap"
       : activeView === "saved"
         ? "saved"
-        : "explore";
+        : mobileMapOpen
+          ? "map"
+          : "explore";
 
-  const categoryCounts = useMemo(() => {
-    const map = new Map<BenefitCategory, number>();
+  const groupCounts = useMemo(() => {
+    const groups: CategoryGroup[] = [
+      "ALL",
+      "CASH_ZAKAT",
+      "TRANSIT",
+      "SCHOLARSHIPS",
+      "TECH_LEARNING",
+      "EMERGENCY",
+      "CLOSING",
+    ];
+    const counts: Record<CategoryGroup, number> = {
+      ALL: benefits.length,
+      CASH_ZAKAT: 0,
+      TRANSIT: 0,
+      SCHOLARSHIPS: 0,
+      TECH_LEARNING: 0,
+      EMERGENCY: 0,
+      CLOSING: 0,
+    };
     for (const b of benefits) {
-      map.set(b.category, (map.get(b.category) ?? 0) + 1);
+      for (const g of groups) {
+        if (g !== "ALL" && matchesCategoryGroup(b, g, nowMs)) {
+          counts[g] += 1;
+        }
+      }
     }
-    return map;
-  }, [benefits]);
-
-  const availableCategories = useMemo(
-    () => [...categoryCounts.keys()],
-    [categoryCounts]
-  );
-
-  const emergencyCount = useMemo(
-    () => benefits.filter((b) => b.is_emergency_resource).length,
-    [benefits]
-  );
+    return counts;
+  }, [benefits, nowMs]);
 
   const visibleBenefits = useMemo(() => {
     const q = searchQuery.trim().toLowerCase();
     const base = benefits.filter((b) => {
       if (activeView === "saved" && !savedSet.has(b.slug)) return false;
-      if (activeView === "matches") {
-        if (selectedCategory === "EMERGENCY" && !b.is_emergency_resource) {
-          return false;
-        }
-        if (
-          selectedCategory === "CLOSING" &&
-          !isClosingOrUpcoming(b, nowMs).match
-        ) {
-          return false;
-        }
-        if (
-          selectedCategory !== "ALL" &&
-          selectedCategory !== "EMERGENCY" &&
-          selectedCategory !== "CLOSING" &&
-          b.category !== selectedCategory
-        ) {
-          return false;
-        }
+      if (
+        activeView === "matches" &&
+        !matchesCategoryGroup(b, selectedGroup, nowMs)
+      ) {
+        return false;
       }
       if (!q) return true;
       const haystack = [
@@ -461,25 +627,33 @@ export default function BenefitsHubClient() {
     benefits,
     activeView,
     savedSet,
-    selectedCategory,
+    selectedGroup,
     searchQuery,
     sortMode,
     lang,
     nowMs,
   ]);
 
+  const shortEdu = getEducationLabel(profile.education_level, lang).split(" ")[0];
+  const shortInst = getInstitutionLabel(profile.institution_type, lang).split(" ")[0];
+
+  // Mobile mini-ring geometry
+  const miniRadius = 15;
+  const miniCirc = 2 * Math.PI * miniRadius;
+  const miniOffset = miniCirc - (checklist.pct / 100) * miniCirc;
+
   return (
     <div className="flex min-h-screen flex-col pb-24 md:pb-12">
-      {/* Clean Flagship Header matching mockup */}
+      {/* #1 Flagship Navbar with Live Profile Summary Pill */}
       <header className="glass-panel sticky top-0 z-30 border-x-0 border-t-0">
-        <div className="mx-auto flex max-w-7xl items-center justify-between gap-3 px-4 py-3 sm:px-6">
-          {/* Brand + Verified Schemes pill */}
-          <div className="flex min-w-0 items-center gap-3">
-            <div className="flex h-9 w-9 shrink-0 items-center justify-center rounded-xl bg-gradient-to-br from-indigo-600 to-blue-700 text-white shadow-sm dark:from-emerald-500 dark:to-teal-600">
+        <div className="mx-auto flex max-w-7xl items-center justify-between gap-2 px-4 py-3 sm:px-6">
+          {/* Brand + Verified Schemes */}
+          <div className="flex min-w-0 items-center gap-2.5">
+            <div className="flex h-9 w-9 shrink-0 items-center justify-center rounded-xl bg-indigo-600 bg-linear-to-br from-indigo-600 to-blue-700 text-white shadow-sm dark:from-emerald-500 dark:to-teal-600">
               <GraduationCap className="h-5 w-5" />
             </div>
             <div className="min-w-0">
-              <div className="flex items-center gap-2.5">
+              <div className="flex items-center gap-2">
                 <span className="text-base font-bold tracking-tight text-ink">
                   SiswaMY
                 </span>
@@ -488,7 +662,7 @@ export default function BenefitsHubClient() {
                   {lang === "ms" ? "Skim Disahkan" : "Verified Schemes"}
                 </span>
               </div>
-              <p className="hidden truncate text-[11px] text-ink-muted md:block">
+              <p className="hidden truncate text-[11px] text-ink-muted lg:block">
                 {lang === "ms"
                   ? "Hab Bantuan Negeri, Zakat dan Manfaat Pelajar Malaysia"
                   : "Malaysian Student Benefits Hub"}
@@ -496,9 +670,9 @@ export default function BenefitsHubClient() {
             </div>
           </div>
 
-          {/* Right Controls: EN/BM segmented pill, ThemeToggle, Profile, Telegram */}
+          {/* Right Controls */}
           <div className="flex shrink-0 items-center gap-2">
-            {/* Segmented EN | BM Toggle */}
+            {/* Segmented EN | BM */}
             <div
               role="group"
               aria-label="Language"
@@ -530,35 +704,144 @@ export default function BenefitsHubClient() {
 
             <ThemeToggle compact />
 
-            <button
-              type="button"
-              onClick={() => setProfileDrawerOpen(true)}
-              className="inline-flex items-center gap-1.5 rounded-full border border-line bg-surface px-3 py-1.5 text-xs font-semibold text-ink transition hover:border-indigo-500/40 cursor-pointer"
-            >
-              <SlidersHorizontal className="h-3.5 w-3.5 text-indigo-600 dark:text-indigo-400" />
-              <span className="hidden sm:inline">
-                {lang === "ms" ? "Profil" : "Profile"}
-              </span>
-            </button>
-
             <a
               href="https://t.me/siswamy_reminders_bot"
               target="_blank"
               rel="noopener noreferrer"
-              className="hidden items-center gap-1.5 rounded-full border border-sky-500/25 bg-sky-500/10 px-3 py-1.5 text-xs font-semibold text-sky-700 transition hover:bg-sky-500/18 dark:text-sky-300 lg:inline-flex"
+              className="hidden items-center gap-1.5 rounded-full border border-line bg-surface px-3 py-1.5 text-xs font-medium text-ink-secondary transition hover:border-sky-500/40 hover:text-ink xl:inline-flex"
             >
               <Send className="h-3.5 w-3.5 text-sky-500" />
               <span>@siswamy_reminders_bot</span>
             </a>
+
+            {/* Live Profile Summary Pill */}
+            <button
+              type="button"
+              onClick={() => setProfileDrawerOpen(true)}
+              className="inline-flex items-center gap-1.5 rounded-full border border-line-strong bg-surface px-3 py-1.5 text-xs font-semibold text-ink shadow-2xs transition hover:border-indigo-500/50 cursor-pointer"
+            >
+              <UserRound className="h-3.5 w-3.5 text-indigo-600 dark:text-indigo-400" />
+              <span className="hidden md:inline">
+                {shortEdu} · {shortInst} · {profile.income_tier} ·{" "}
+                {profile.home_state} ⇄ {profile.campus_state}
+              </span>
+              <span className="md:hidden">
+                {profile.home_state} ⇄ {profile.campus_state}
+              </span>
+            </button>
           </div>
         </div>
       </header>
 
-      <main className="mx-auto w-full max-w-7xl flex-1 px-4 pt-5 sm:px-6 sm:pt-6">
-        {/* 3-Column Equal Hero Bento Grid matching mockup */}
+      <main className="mx-auto w-full max-w-7xl flex-1 px-4 pt-4 sm:px-6 sm:pt-6">
+        {/* #7 Mobile Compact Above-the-Fold Summary Strip (< md) */}
+        <section className="space-y-3 md:hidden">
+          <div className="flex items-center justify-between gap-2 text-xs">
+            <button
+              type="button"
+              onClick={() => setProfileDrawerOpen(true)}
+              className="font-bold text-ink cursor-pointer"
+            >
+              {lang === "ms" ? "Asal:" : "Home:"}{" "}
+              <span className="text-indigo-600 dark:text-indigo-400">
+                {profile.home_state}
+              </span>{" "}
+              ⇄ {lang === "ms" ? "Kampus:" : "Campus:"}{" "}
+              <span className="text-indigo-600 dark:text-indigo-400">
+                {profile.campus_state}
+              </span>
+            </button>
+            <span className="font-medium text-ink-muted">
+              {loading ? "—" : benefits.length}{" "}
+              {lang === "ms" ? "Padanan" : "Eligible Matches"}
+            </span>
+          </div>
+
+          <div className="flex items-center justify-between gap-3 rounded-2xl border border-line bg-surface px-4 py-3 shadow-xs">
+            {/* Mini Ring + Cash Headline */}
+            <div className="flex items-center gap-3">
+              <button
+                type="button"
+                onClick={() => setActiveView("checklist")}
+                aria-label="Open Freshie Roadmap"
+                className="relative flex h-11 w-11 shrink-0 items-center justify-center cursor-pointer"
+              >
+                <svg className="h-11 w-11 -rotate-90" viewBox="0 0 38 38">
+                  <circle
+                    cx="19"
+                    cy="19"
+                    r={miniRadius}
+                    fill="none"
+                    strokeWidth="3.5"
+                    className="stroke-slate-200 dark:stroke-slate-800"
+                  />
+                  <circle
+                    cx="19"
+                    cy="19"
+                    r={miniRadius}
+                    fill="none"
+                    strokeWidth="3.5"
+                    strokeLinecap="round"
+                    stroke="#10b981"
+                    strokeDasharray={miniCirc}
+                    strokeDashoffset={miniOffset}
+                  />
+                </svg>
+                <span className="absolute font-mono text-[10px] font-bold text-ink">
+                  {checklist.completedCount}/{checklist.totalCount}
+                </span>
+              </button>
+
+              <div>
+                <p className="font-mono text-lg font-bold leading-tight text-emerald-600 dark:text-emerald-400">
+                  {loading
+                    ? "RM—"
+                    : `RM${Math.round(stackableSummary.stackableRm).toLocaleString("en-MY")}+`}
+                </p>
+                <p className="text-[11px] text-ink-muted">
+                  {lang === "ms"
+                    ? "Tunai & Bantuan Boleh Digabung"
+                    : "Stackable Cash & Aid"}
+                </p>
+              </div>
+            </div>
+
+            <button
+              type="button"
+              onClick={() => setMobileMapOpen((prev) => !prev)}
+              className={`inline-flex items-center gap-1 rounded-full border px-2.5 py-1.5 text-[11px] font-semibold transition cursor-pointer ${
+                mobileMapOpen
+                  ? "border-indigo-500/40 bg-indigo-500/12 text-indigo-700 dark:text-indigo-300"
+                  : "border-line bg-elevated/70 text-ink-secondary"
+              }`}
+            >
+              <MapPin className="h-3.5 w-3.5" />
+              <span>{lang === "ms" ? "Peta" : "Map"}</span>
+            </button>
+          </div>
+
+          {mobileMapOpen && (
+            <div ref={mapSectionRef}>
+              <MalaysiaCorridorMap
+                profile={profile}
+                onChangeHome={(state: MalaysianState) =>
+                  updateField("home_state", state)
+                }
+                onChangeCampus={(state: MalaysianState) =>
+                  updateField("campus_state", state)
+                }
+                onSwapStates={swapStates}
+                onOpenProfile={() => setProfileDrawerOpen(true)}
+                lang={lang}
+              />
+            </div>
+          )}
+        </section>
+
+        {/* Desktop 3-Column Equal Hero Bento Grid (md+) */}
         <section
           ref={mapSectionRef}
-          className="grid grid-cols-1 gap-4 lg:grid-cols-3"
+          className="hidden md:grid md:grid-cols-3 md:gap-4"
         >
           <MalaysiaCorridorMap
             profile={profile}
@@ -574,257 +857,258 @@ export default function BenefitsHubClient() {
           />
 
           <FreshieHeroCard
-            homeState={profile.home_state}
-            campusState={profile.campus_state}
-            isMuslim={profile.is_muslim}
+            checklist={checklist}
             lang={lang}
             onOpenRoadmap={() => setActiveView("checklist")}
           />
 
           <QuickSummaryCard
             benefits={benefits}
-            totalCatalog={totalCatalog}
             loading={loading}
             lang={lang}
-            closingSoonActive={selectedCategory === "CLOSING"}
+            closingSoonActive={selectedGroup === "CLOSING"}
             onToggleClosingSoon={() => {
               setActiveView("matches");
-              setSelectedCategory((prev) =>
-                prev === "CLOSING" ? "ALL" : "CLOSING"
-              );
+              setSelectedGroup((prev) => (prev === "CLOSING" ? "ALL" : "CLOSING"));
             }}
           />
         </section>
 
-        {/* Centered Floating Spotlight Search Bar (bridges Hero & Categories) */}
-        <div className="relative z-20 mx-auto mt-5 max-w-2xl">
-          <div className="rounded-2xl border border-line-strong bg-surface/95 p-3 shadow-lg backdrop-blur-md">
-            <div className="flex items-center gap-2.5 px-1">
-              <Search className="h-4 w-4 shrink-0 text-ink-muted" />
-              <input
-                type="search"
-                value={searchQuery}
-                onChange={(e) => {
-                  setSearchQuery(e.target.value);
-                  if (activeView === "checklist") setActiveView("matches");
-                }}
-                placeholder={
-                  lang === "ms"
-                    ? `Cari ${totalCatalog || 57} bantuan, geran, zakat atau subsidi...`
-                    : `Search ${totalCatalog || 57} benefits, grants, Zakat or subsidies...`
-                }
-                className="w-full bg-transparent text-sm text-ink placeholder:text-ink-muted focus:outline-none"
-              />
-              {searchQuery && (
-                <button
-                  type="button"
-                  onClick={() => setSearchQuery("")}
-                  aria-label="Clear search"
-                  className="rounded-full p-1 text-ink-muted hover:bg-elevated hover:text-ink cursor-pointer"
-                >
-                  <X className="h-3.5 w-3.5" />
-                </button>
-              )}
+        {/* #4 Clean Breathing-Room Floating Search Bar + Quick-Fill Chips */}
+        <section className="mx-auto mt-5 max-w-2xl">
+          <div className="flex items-center gap-2.5 rounded-2xl border border-line-strong bg-surface px-4 py-2.5 shadow-sm transition focus-within:border-indigo-500/50 focus-within:ring-2 focus-within:ring-indigo-500/15">
+            <Search className="h-4 w-4 shrink-0 text-ink-muted" />
+            <input
+              type="search"
+              value={searchQuery}
+              onChange={(e) => {
+                setSearchQuery(e.target.value);
+                if (activeView === "checklist") setActiveView("matches");
+              }}
+              placeholder={
+                lang === "ms"
+                  ? `Cari ${totalCatalog || 57} bantuan, geran, zakat atau subsidi...`
+                  : `Search ${totalCatalog || 57} benefits, grants, subsidies...`
+              }
+              className="w-full bg-transparent text-sm text-ink placeholder:text-ink-muted focus:outline-none"
+            />
+            {searchQuery && (
               <button
                 type="button"
-                onClick={() => setSpotlightOpen(true)}
-                title="Open command spotlight"
-                className="hidden shrink-0 items-center rounded-lg border border-line bg-elevated/80 px-2 py-1 font-mono text-[11px] font-semibold text-ink-muted transition hover:border-line-strong hover:text-ink sm:inline-flex cursor-pointer"
+                onClick={() => setSearchQuery("")}
+                aria-label="Clear search"
+                className="rounded-full p-1 text-ink-muted hover:bg-elevated hover:text-ink cursor-pointer"
               >
-                ⌘K
+                <X className="h-3.5 w-3.5" />
               </button>
-            </div>
-
-            <div className="mt-2 flex flex-wrap items-center gap-1.5 border-t border-line/70 pt-2 text-[11px]">
-              {QUICK_SEARCH_TAGS.map((tag, idx) => (
-                <span key={tag} className="inline-flex items-center gap-1.5">
-                  <button
-                    type="button"
-                    onClick={() => {
-                      setSearchQuery(tag);
-                      if (activeView === "checklist") setActiveView("matches");
-                    }}
-                    className="font-medium text-ink-muted transition hover:text-indigo-600 dark:hover:text-indigo-400 cursor-pointer"
-                  >
-                    {tag}
-                  </button>
-                  {idx < QUICK_SEARCH_TAGS.length - 1 && (
-                    <span className="text-line-strong">·</span>
-                  )}
-                </span>
-              ))}
-            </div>
-          </div>
-        </div>
-
-        {/* Workspace Switcher + Personas + Sort */}
-        <section className="mt-6 flex flex-wrap items-center justify-between gap-3">
-          <div className="inline-flex rounded-full border border-line bg-surface p-1 shadow-xs">
-            {(
-              [
-                {
-                  id: "matches",
-                  label:
-                    lang === "ms"
-                      ? `Padanan (${benefits.length})`
-                      : `Matches (${benefits.length})`,
-                },
-                {
-                  id: "checklist",
-                  label: lang === "ms" ? "Pelan Baharu" : "Freshie Roadmap",
-                },
-                {
-                  id: "saved",
-                  label:
-                    lang === "ms"
-                      ? `Disimpan (${savedSlugs.length})`
-                      : `Saved (${savedSlugs.length})`,
-                },
-              ] as const
-            ).map((tab) => {
-              const active = activeView === tab.id;
-              return (
-                <button
-                  key={tab.id}
-                  type="button"
-                  onClick={() => setActiveView(tab.id)}
-                  className={`relative rounded-full px-3.5 py-1.5 text-xs font-semibold transition cursor-pointer ${
-                    active ? "text-canvas" : "text-ink-secondary hover:text-ink"
-                  }`}
-                >
-                  {active && (
-                    <motion.span
-                      layoutId="siswamy-desktop-tab"
-                      transition={{ type: "spring", stiffness: 420, damping: 32 }}
-                      className="absolute inset-0 rounded-full bg-ink"
-                    />
-                  )}
-                  <span className="relative">{tab.label}</span>
-                </button>
-              );
-            })}
-          </div>
-
-          <div className="flex flex-wrap items-center gap-2">
-            <div className="hidden items-center gap-1.5 xl:flex">
-              <span className="inline-flex items-center gap-1 text-[11px] font-medium text-ink-muted">
-                <Sparkles className="h-3 w-3 text-indigo-500" />
-                {lang === "ms" ? "Cuba:" : "Try:"}
-              </span>
-              {PERSONAS.map((persona) => (
-                <button
-                  key={persona.id}
-                  type="button"
-                  onClick={() => applyPersona(persona.profile)}
-                  className="rounded-full border border-line bg-surface px-2.5 py-1 text-[11px] font-medium text-ink-secondary transition hover:border-indigo-500/40 hover:text-ink cursor-pointer"
-                >
-                  {lang === "ms" ? persona.label_ms : persona.label_en}
-                </button>
-              ))}
-            </div>
-
-            {activeView !== "checklist" && (
-              <select
-                aria-label="Sort benefits"
-                value={sortMode}
-                onChange={(e) => setSortMode(e.target.value as SortMode)}
-                className="rounded-full border border-line bg-surface pl-3.5 pr-4 py-1.5 text-xs font-semibold text-ink-secondary focus:border-indigo-500 focus:outline-none"
-              >
-                <option value="relevance">
-                  {lang === "ms" ? "Susunan: Terbaik" : "Sort: Best Match"}
-                </option>
-                <option value="value">
-                  {lang === "ms" ? "Nilai Tertinggi" : "Highest RM Value"}
-                </option>
-                <option value="az">A → Z</option>
-              </select>
             )}
+            <button
+              type="button"
+              onClick={() => setSpotlightOpen(true)}
+              title="Open command spotlight"
+              className="hidden shrink-0 items-center rounded-lg border border-line bg-elevated/80 px-2 py-1 font-mono text-[11px] font-semibold text-ink-muted transition hover:border-line-strong hover:text-ink sm:inline-flex cursor-pointer"
+            >
+              ⌘K
+            </button>
+          </div>
+
+          <div className="mt-2.5 flex flex-wrap items-center justify-center gap-1.5">
+            {QUICK_SEARCH_CHIPS.map((chip) => (
+              <button
+                key={chip.label}
+                type="button"
+                onClick={() => {
+                  setActiveView("matches");
+                  if (chip.group) {
+                    setSearchQuery("");
+                    setSelectedGroup(chip.group);
+                  } else if (chip.query) {
+                    setSelectedGroup("ALL");
+                    setSearchQuery(chip.query);
+                  }
+                }}
+                className="rounded-full border border-line bg-surface px-2.5 py-0.5 text-[11px] font-medium text-ink-secondary transition hover:border-indigo-500/40 hover:text-indigo-600 dark:hover:text-indigo-400 cursor-pointer"
+              >
+                {chip.label}
+              </button>
+            ))}
           </div>
         </section>
 
         {/* Active View Content */}
         {activeView === "checklist" ? (
-          <div className="mt-5">
+          <section className="mt-6 space-y-4">
+            <div className="flex items-center justify-between gap-2">
+              <button
+                type="button"
+                onClick={() => setActiveView("matches")}
+                className="inline-flex items-center gap-1.5 rounded-full border border-line bg-surface px-3.5 py-1.5 text-xs font-semibold text-ink transition hover:border-indigo-500/40 cursor-pointer"
+              >
+                <ArrowLeft className="h-3.5 w-3.5" />
+                <span>
+                  {lang === "ms" ? "Kembali ke Semua Padanan" : "Back to All Benefits"}
+                </span>
+              </button>
+            </div>
             <FreshieChecklistTab
               homeState={profile.home_state}
               campusState={profile.campus_state}
               isMuslim={profile.is_muslim}
               lang={lang}
             />
-          </div>
+          </section>
         ) : (
-          <section className="mt-4 space-y-5">
-            {/* Full-Width Unclipped Category Pills (wraps cleanly on desktop) */}
-            {activeView === "matches" ? (
-              <div className="flex items-center gap-2 overflow-x-auto pb-1 no-scrollbar md:flex-wrap md:overflow-visible md:pb-0">
-                <button
-                  type="button"
-                  onClick={() => setSelectedCategory("ALL")}
-                  className={`shrink-0 rounded-full px-3.5 py-1.5 text-xs font-semibold transition cursor-pointer ${
-                    selectedCategory === "ALL"
-                      ? "bg-indigo-500/15 text-indigo-700 ring-1 ring-indigo-500/35 dark:bg-indigo-500/20 dark:text-indigo-300"
-                      : "border border-line bg-surface text-ink-secondary hover:border-line-strong hover:text-ink"
-                  }`}
-                >
-                  {lang === "ms" ? "Semua Padanan" : "All Matches"} ({benefits.length})
-                </button>
-
-                {selectedCategory === "CLOSING" && (
+          <section className="mt-6 space-y-5">
+            {/* #5 Single-Row 6 Grouped Category Pills + Compact Saved & Sort Controls */}
+            {activeView === "saved" ? (
+              <div className="flex flex-wrap items-center justify-between gap-3">
+                <div className="flex items-center gap-2.5">
                   <button
                     type="button"
-                    onClick={() => setSelectedCategory("ALL")}
-                    className="inline-flex shrink-0 items-center gap-1 rounded-full bg-amber-500/15 px-3.5 py-1.5 text-xs font-semibold text-amber-700 ring-1 ring-amber-500/35 dark:text-amber-300 cursor-pointer"
+                    onClick={() => setActiveView("matches")}
+                    className="inline-flex items-center gap-1.5 rounded-full border border-line bg-surface px-3.5 py-1.5 text-xs font-semibold text-ink transition hover:border-indigo-500/40 cursor-pointer"
                   >
-                    <CalendarClock className="h-3.5 w-3.5" />
-                    <span>
-                      {lang === "ms" ? "Tarikh Terdekat" : "Closing & Opening"}
-                    </span>
-                    <X className="h-3 w-3" />
+                    <ArrowLeft className="h-3.5 w-3.5" />
+                    <span>{lang === "ms" ? "Semua Bantuan" : "All Benefits"}</span>
                   </button>
-                )}
-
-                {availableCategories.map((cat) => {
-                  const active = selectedCategory === cat;
-                  const count = categoryCounts.get(cat) ?? 0;
-                  return (
-                    <button
-                      key={cat}
-                      type="button"
-                      onClick={() => setSelectedCategory(cat)}
-                      className={`shrink-0 rounded-full px-3.5 py-1.5 text-xs font-semibold transition cursor-pointer ${
-                        active
-                          ? "bg-indigo-500/15 text-indigo-700 ring-1 ring-indigo-500/35 dark:bg-indigo-500/20 dark:text-indigo-300"
-                          : "border border-line bg-surface text-ink-secondary hover:border-line-strong hover:text-ink"
-                      }`}
-                    >
-                      {CATEGORY_LABELS[cat][lang]} ({count})
-                    </button>
-                  );
-                })}
-
-                {emergencyCount > 0 && (
-                  <button
-                    type="button"
-                    onClick={() => setSelectedCategory("EMERGENCY")}
-                    className={`inline-flex shrink-0 items-center gap-1 rounded-full px-3.5 py-1.5 text-xs font-semibold transition cursor-pointer ${
-                      selectedCategory === "EMERGENCY"
-                        ? "bg-rose-600 text-white shadow-xs"
-                        : "border border-rose-500/25 bg-rose-500/8 text-rose-700 hover:bg-rose-500/15 dark:text-rose-300"
-                    }`}
-                  >
-                    <PhoneCall className="h-3 w-3" />
-                    <span>
-                      {lang === "ms" ? "Kecemasan" : "Emergency Aid"} ({emergencyCount})
-                    </span>
-                  </button>
-                )}
+                  <span className="text-xs font-medium text-ink-muted">
+                    {lang === "ms"
+                      ? `${savedSlugs.length} bantuan disimpan pada pelayar anda`
+                      : `${savedSlugs.length} saved benefits on this device`}
+                  </span>
+                </div>
               </div>
             ) : (
-              <p className="text-xs font-medium text-ink-muted">
-                {lang === "ms"
-                  ? "Bantuan yang disimpan kekal pada pelayar anda walaupun tanpa log masuk."
-                  : "Saved benefits stay in your browser with no account required."}
-              </p>
+              <div className="flex flex-col gap-3 lg:flex-row lg:items-center lg:justify-between">
+                <div className="flex items-center gap-2 overflow-x-auto pb-1 no-scrollbar lg:flex-wrap lg:overflow-visible lg:pb-0">
+                  <button
+                    type="button"
+                    onClick={() => setSelectedGroup("ALL")}
+                    className={`shrink-0 rounded-full px-3.5 py-1.5 text-xs font-semibold transition cursor-pointer ${
+                      selectedGroup === "ALL"
+                        ? "bg-indigo-600 text-white shadow-xs dark:bg-indigo-500"
+                        : "border border-line bg-surface text-ink-secondary hover:border-line-strong hover:text-ink"
+                    }`}
+                  >
+                    {lang === "ms" ? "Semua Bantuan" : "All Benefits"} ({groupCounts.ALL})
+                  </button>
+
+                  {selectedGroup === "CLOSING" && (
+                    <button
+                      type="button"
+                      onClick={() => setSelectedGroup("ALL")}
+                      className="inline-flex shrink-0 items-center gap-1 rounded-full bg-amber-500/15 px-3.5 py-1.5 text-xs font-semibold text-amber-700 ring-1 ring-amber-500/35 dark:text-amber-300 cursor-pointer"
+                    >
+                      <CalendarClock className="h-3.5 w-3.5" />
+                      <span>
+                        {lang === "ms" ? "Tarikh Terdekat" : "Closing Soon"} (
+                        {groupCounts.CLOSING})
+                      </span>
+                      <X className="h-3 w-3" />
+                    </button>
+                  )}
+
+                  {(
+                    [
+                      {
+                        id: "CASH_ZAKAT",
+                        label: lang === "ms" ? "Tunai & Zakat" : "Cash & Zakat",
+                        Icon: Coins,
+                      },
+                      {
+                        id: "TRANSIT",
+                        label:
+                          lang === "ms" ? "Pengangkutan" : "Transit & Flights",
+                        Icon: TrainFront,
+                      },
+                      {
+                        id: "SCHOLARSHIPS",
+                        label:
+                          lang === "ms"
+                            ? "Biasiswa & Pinjaman"
+                            : "Scholarships & Loans",
+                        Icon: GraduationCap,
+                      },
+                      {
+                        id: "TECH_LEARNING",
+                        label:
+                          lang === "ms"
+                            ? "Teknologi & Ilmu"
+                            : "Tech & Learning",
+                        Icon: Laptop,
+                      },
+                    ] as const
+                  ).map(({ id, label, Icon }) => {
+                    const count = groupCounts[id];
+                    if (count === 0) return null;
+                    const active = selectedGroup === id;
+                    return (
+                      <button
+                        key={id}
+                        type="button"
+                        onClick={() => setSelectedGroup(id)}
+                        className={`inline-flex shrink-0 items-center gap-1.5 rounded-full px-3.5 py-1.5 text-xs font-semibold transition cursor-pointer ${
+                          active
+                            ? "bg-indigo-600 text-white shadow-xs dark:bg-indigo-500"
+                            : "border border-line bg-surface text-ink-secondary hover:border-line-strong hover:text-ink"
+                        }`}
+                      >
+                        <Icon className="h-3.5 w-3.5 opacity-80" />
+                        <span>
+                          {label} ({count})
+                        </span>
+                      </button>
+                    );
+                  })}
+
+                  {groupCounts.EMERGENCY > 0 && (
+                    <button
+                      type="button"
+                      onClick={() => setSelectedGroup("EMERGENCY")}
+                      className={`inline-flex shrink-0 items-center gap-1.5 rounded-full px-3.5 py-1.5 text-xs font-semibold transition cursor-pointer ${
+                        selectedGroup === "EMERGENCY"
+                          ? "bg-rose-600 text-white shadow-xs"
+                          : "border border-rose-500/25 bg-rose-500/8 text-rose-700 hover:bg-rose-500/15 dark:text-rose-300"
+                      }`}
+                    >
+                      <PhoneCall className="h-3.5 w-3.5" />
+                      <span>
+                        {lang === "ms" ? "Kecemasan" : "Emergency Aid"} (
+                        {groupCounts.EMERGENCY})
+                      </span>
+                    </button>
+                  )}
+                </div>
+
+                {/* Compact Saved + Sort Controls */}
+                <div className="flex shrink-0 items-center gap-2 self-end lg:self-auto">
+                  <button
+                    type="button"
+                    onClick={() => setActiveView("saved")}
+                    className="hidden items-center gap-1.5 rounded-full border border-line bg-surface px-3 py-1.5 text-xs font-semibold text-ink-secondary transition hover:border-indigo-500/40 hover:text-ink md:inline-flex cursor-pointer"
+                  >
+                    <Bookmark className="h-3.5 w-3.5" />
+                    <span>
+                      {lang === "ms" ? "Disimpan" : "Saved"} ({savedSlugs.length})
+                    </span>
+                  </button>
+
+                  <select
+                    aria-label="Sort benefits"
+                    value={sortMode}
+                    onChange={(e) => setSortMode(e.target.value as SortMode)}
+                    className="rounded-full border border-line bg-surface py-1.5 pl-3.5 pr-4 text-xs font-semibold text-ink-secondary focus:border-indigo-500 focus:outline-none"
+                  >
+                    <option value="relevance">
+                      {lang === "ms" ? "Susunan: Terbaik" : "Sort: Best Match"}
+                    </option>
+                    <option value="value">
+                      {lang === "ms" ? "Nilai Tertinggi" : "Highest RM Value"}
+                    </option>
+                    <option value="az">A → Z</option>
+                  </select>
+                </div>
+              </div>
             )}
 
             {/* Error State */}
@@ -835,13 +1119,13 @@ export default function BenefitsHubClient() {
               </div>
             )}
 
-            {/* Loading / Empty / 4-Column Crisp Benefit Cards Grid */}
+            {/* #6 Crisp 4-Column Benefit Cards with Match-Reason Chips, Smart CTAs & Bottom Bookmark */}
             {loading ? (
               <div className="grid grid-cols-1 gap-4 sm:grid-cols-2 lg:grid-cols-4">
                 {Array.from({ length: 8 }).map((_, idx) => (
                   <div
                     key={idx}
-                    className="h-56 animate-pulse rounded-2xl border border-line bg-surface p-5"
+                    className="h-60 animate-pulse rounded-2xl border border-line bg-surface p-5"
                   >
                     <div className="flex items-center gap-2.5">
                       <div className="h-9 w-9 rounded-full bg-elevated" />
@@ -851,8 +1135,8 @@ export default function BenefitsHubClient() {
                       </div>
                     </div>
                     <div className="mt-5 h-6 w-36 rounded bg-elevated" />
-                    <div className="mt-3 h-4 w-24 rounded-full bg-elevated" />
-                    <div className="mt-5 h-9 w-full rounded-xl bg-elevated" />
+                    <div className="mt-3 h-4 w-28 rounded-full bg-elevated" />
+                    <div className="mt-6 h-9 w-full rounded-xl bg-elevated" />
                   </div>
                 ))}
               </div>
@@ -872,7 +1156,7 @@ export default function BenefitsHubClient() {
                   {activeView === "saved"
                     ? lang === "ms"
                       ? "Tekan ikon penanda buku pada mana-mana kad untuk menyimpannya di sini."
-                      : "Tap the bookmark icon on any benefit card to keep it handy here."
+                      : "Tap the bookmark button on any benefit card to keep it handy here."
                     : lang === "ms"
                       ? "Cuba kosongkan carian atau ubah profil kelayakan anda."
                       : "Try clearing your search filter or adjusting your eligibility profile."}
@@ -891,7 +1175,7 @@ export default function BenefitsHubClient() {
                       <button
                         type="button"
                         onClick={() => {
-                          setSelectedCategory("ALL");
+                          setSelectedGroup("ALL");
                           setSearchQuery("");
                         }}
                         className="rounded-full border border-line bg-elevated px-4 py-2 text-xs font-semibold text-ink cursor-pointer"
@@ -917,9 +1201,12 @@ export default function BenefitsHubClient() {
                     lang === "ms" ? benefit.title_ms : benefit.title_en;
                   const highlight = localizeValueHighlight(benefit, lang);
                   const isSaved = savedSet.has(benefit.slug);
-                  const href = safeHref(benefit.official_url);
                   const windowBadge = isClosingOrUpcoming(benefit, nowMs);
-                  const shortProvider = getShortProviderName(benefit.provider_name);
+                  const shortProvider = getShortProviderName(
+                    benefit.provider_name
+                  );
+                  const reasonTags = getMatchReasonTags(benefit, profile, lang);
+                  const ctaLabel = getCardCtaLabel(benefit, lang);
 
                   return (
                     <motion.article
@@ -932,52 +1219,30 @@ export default function BenefitsHubClient() {
                       className="group flex cursor-pointer flex-col justify-between rounded-2xl border border-line bg-surface p-4 shadow-xs transition hover:-translate-y-0.5 hover:border-indigo-500/40 hover:shadow-md"
                     >
                       <div>
-                        {/* Agency Emblem + Title Header */}
-                        <div className="flex items-start justify-between gap-2">
-                          <div className="flex min-w-0 items-start gap-2.5">
-                            <AgencyLogo slug={benefit.slug} providerName={benefit.provider_name} />
-                            <div className="min-w-0">
-                              <p className="truncate text-xs font-bold text-ink">
-                                {shortProvider}
-                              </p>
-                              <h3 className="line-clamp-2 text-[11px] leading-snug text-ink-muted">
-                                {title}
-                              </h3>
-                            </div>
+                        {/* Agency Official Logo + Provider + Title */}
+                        <div className="flex items-start gap-2.5">
+                          <AgencyLogo
+                            slug={benefit.slug}
+                            providerName={benefit.provider_name}
+                          />
+                          <div className="min-w-0">
+                            <p className="truncate text-xs font-bold text-ink">
+                              {shortProvider}
+                            </p>
+                            <h3 className="line-clamp-2 text-[11px] leading-snug text-ink-muted">
+                              {title}
+                            </h3>
                           </div>
-
-                          <button
-                            type="button"
-                            onClick={(e) => {
-                              e.stopPropagation();
-                              toggleSlug(benefit.slug);
-                            }}
-                            aria-pressed={isSaved}
-                            aria-label={
-                              isSaved ? "Remove bookmark" : "Save benefit"
-                            }
-                            className={`inline-flex h-7 w-7 shrink-0 items-center justify-center rounded-full transition cursor-pointer ${
-                              isSaved
-                                ? "bg-indigo-500/12 text-indigo-600 dark:text-indigo-400"
-                                : "text-ink-muted hover:bg-elevated hover:text-ink"
-                            }`}
-                          >
-                            <Bookmark
-                              className={`h-3.5 w-3.5 ${
-                                isSaved ? "fill-current" : ""
-                              }`}
-                            />
-                          </button>
                         </div>
 
-                        {/* Clean Sans-Serif Bold Value Highlight */}
-                        <p className="mt-3.5 line-clamp-2 text-lg font-bold leading-snug tracking-tight text-ink">
+                        {/* Bold Value Highlight */}
+                        <p className="mt-3.5 line-clamp-2 text-[17px] font-bold leading-snug tracking-tight text-ink">
                           {highlight}
                         </p>
 
-                        {/* Verified + Deadline Badges */}
+                        {/* Verified + Match-Reason Chips + Deadline */}
                         <div className="mt-3 flex flex-wrap items-center gap-1.5">
-                          <span className="inline-flex items-center gap-1 rounded-full bg-emerald-500/12 px-2 py-0.5 text-[10px] font-semibold text-emerald-700 dark:text-emerald-300">
+                          <span className="inline-flex items-center gap-1 rounded-md bg-emerald-500/12 px-2 py-0.5 text-[10px] font-semibold text-emerald-700 dark:text-emerald-300">
                             <ShieldCheck className="h-3 w-3" />
                             <span>
                               {benefit.status === "ACTIVE"
@@ -988,8 +1253,17 @@ export default function BenefitsHubClient() {
                             </span>
                           </span>
 
+                          {reasonTags.map((tag) => (
+                            <span
+                              key={tag}
+                              className="inline-flex items-center rounded-md border border-line bg-elevated/75 px-2 py-0.5 text-[10px] font-medium text-ink-secondary"
+                            >
+                              {tag}
+                            </span>
+                          ))}
+
                           {windowBadge.match && (
-                            <span className="inline-flex items-center gap-1 rounded-full bg-amber-500/14 px-2 py-0.5 text-[10px] font-semibold text-amber-700 dark:text-amber-300">
+                            <span className="inline-flex items-center gap-1 rounded-md bg-amber-100 px-2 py-0.5 text-[10px] font-semibold text-amber-800 dark:bg-amber-500/15 dark:text-amber-300">
                               <CalendarClock className="h-3 w-3" />
                               <span>
                                 {lang === "ms"
@@ -1001,27 +1275,33 @@ export default function BenefitsHubClient() {
                         </div>
                       </div>
 
-                      {/* Full-Width Bottom Button matching mockup */}
-                      <div className="mt-4 flex items-center gap-1.5 pt-1">
+                      {/* Bottom Contextual CTA + Bookmark Button */}
+                      <div className="mt-4 flex items-center gap-2 pt-1">
                         <span className="flex-1 rounded-xl border border-line bg-elevated/55 py-2 text-center text-xs font-semibold text-ink transition group-hover:border-indigo-500/40 group-hover:bg-indigo-600 group-hover:text-white">
-                          {lang === "ms" ? "Lihat & Mohon" : "View & Apply"}
+                          {ctaLabel}
                         </span>
-                        {href && (
-                          <a
-                            href={href}
-                            target="_blank"
-                            rel="noopener noreferrer"
-                            onClick={(e) => e.stopPropagation()}
-                            title={
-                              lang === "ms"
-                                ? "Buka portal rasmi"
-                                : "Open official portal"
-                            }
-                            className="inline-flex h-8 w-8 shrink-0 items-center justify-center rounded-xl border border-line bg-elevated/55 text-ink-secondary transition hover:border-indigo-500/40 hover:text-indigo-600 dark:hover:text-indigo-400"
-                          >
-                            <ExternalLink className="h-3.5 w-3.5" />
-                          </a>
-                        )}
+                        <button
+                          type="button"
+                          onClick={(e) => {
+                            e.stopPropagation();
+                            toggleSlug(benefit.slug);
+                          }}
+                          aria-pressed={isSaved}
+                          aria-label={
+                            isSaved ? "Remove bookmark" : "Save benefit"
+                          }
+                          className={`inline-flex h-8 w-8 shrink-0 items-center justify-center rounded-xl border transition cursor-pointer ${
+                            isSaved
+                              ? "border-indigo-500/40 bg-indigo-500/12 text-indigo-600 dark:text-indigo-400"
+                              : "border-line bg-elevated/55 text-ink-secondary hover:border-line-strong hover:text-ink"
+                          }`}
+                        >
+                          <Bookmark
+                            className={`h-3.5 w-3.5 ${
+                              isSaved ? "fill-current" : ""
+                            }`}
+                          />
+                        </button>
                       </div>
                     </motion.article>
                   );

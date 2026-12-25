@@ -2,16 +2,69 @@
 
 import { useEffect, useMemo, useRef, useSyncExternalStore } from "react";
 import { animate } from "motion/react";
-import { ArrowUpRight, Send } from "lucide-react";
+import { AlertTriangle, ArrowUpRight, Send } from "lucide-react";
 import type { MatchedBenefit } from "@/lib/benefits/types";
 
 interface QuickSummaryCardProps {
   benefits: MatchedBenefit[];
-  totalCatalog: number;
   loading: boolean;
   lang: "en" | "ms";
   closingSoonActive: boolean;
   onToggleClosingSoon: () => void;
+}
+
+export interface StackableSummary {
+  stackableRm: number;
+  majorAidCount: number;
+  matchedCount: number;
+}
+
+const MAJOR_EXCLUSIVE_SLUGS = new Set([
+  "mara-ytp-foundation",
+  "mara-tesp-degree",
+  "jpa-pkl-overseas",
+  "jpa-pidn-degree",
+  "jpa-jkpj-overseas",
+  "jpa-db40-tvet-diploma",
+  "petronas-pesp-scholarship",
+  "yayasan-uem-global-spm",
+  "yayasan-uem-wira-ipta",
+  "ybr-ppbu-convertible-loan",
+  "kpt-mybrain-2-postgrad",
+  "ptpk-skill-training-loan",
+]);
+
+export function calculateStackableSummary(
+  benefits: MatchedBenefit[]
+): StackableSummary {
+  let stackableRm = 0;
+  let majorAidCount = 0;
+
+  for (const b of benefits) {
+    if (b.slug === "ptptn-wpp-first-class") {
+      // Count RM1,500 WPP cash advance toward stackable aid; loan counts as major aid
+      stackableRm += 1500;
+      majorAidCount += 1;
+      continue;
+    }
+
+    const isMajorExclusive =
+      MAJOR_EXCLUSIVE_SLUGS.has(b.slug) ||
+      (b.category === "FINANCING_SCHOLARSHIPS_TAX" &&
+        (b.estimated_value_rm || 0) >= 5000);
+
+    if (isMajorExclusive) {
+      majorAidCount += 1;
+    } else {
+      stackableRm += b.estimated_value_rm || 0;
+    }
+  }
+
+  return {
+    stackableRm,
+    majorAidCount,
+    matchedCount: benefits.length,
+  };
 }
 
 let cachedNowMs: number | null = null;
@@ -109,7 +162,6 @@ export function isClosingOrUpcoming(
 
 export default function QuickSummaryCard({
   benefits,
-  totalCatalog,
   loading,
   lang,
   closingSoonActive,
@@ -121,10 +173,7 @@ export default function QuickSummaryCard({
     getServerNowMs
   );
 
-  const estimatedTotalRm = useMemo(
-    () => benefits.reduce((acc, item) => acc + (item.estimated_value_rm || 0), 0),
-    [benefits]
-  );
+  const summary = useMemo(() => calculateStackableSummary(benefits), [benefits]);
 
   const closingSoonCount = useMemo(
     () => benefits.filter((b) => isClosingOrUpcoming(b, nowMs).match).length,
@@ -133,97 +182,76 @@ export default function QuickSummaryCard({
 
   return (
     <div className="flex h-full flex-col justify-between rounded-2xl border border-line bg-surface p-5 shadow-xs">
-      <div className="space-y-4">
+      <div className="space-y-3.5">
         <div className="flex items-center justify-between gap-2">
           <h2 className="text-sm font-bold tracking-tight text-ink sm:text-[15px]">
             {lang === "ms" ? "Ringkasan Pantas" : "Quick Summary"}
           </h2>
-          <span className="font-mono text-[11px] text-ink-muted">
-            {totalCatalog || 57} {lang === "ms" ? "skim" : "total"}
+          <span className="rounded-full bg-emerald-500/12 px-2 py-0.5 font-mono text-[11px] font-semibold text-emerald-700 dark:text-emerald-300">
+            {loading ? "—" : summary.matchedCount}{" "}
+            {lang === "ms" ? "padanan" : "matched"}
           </span>
         </div>
 
-        {/* Stat Row 1: Matched Count & Value */}
-        <div className="flex items-baseline gap-3">
-          <span className="font-mono text-3xl font-bold tracking-tight text-emerald-600 dark:text-emerald-400 tabular-nums">
-            {loading ? "—" : benefits.length}
-          </span>
-          <div className="min-w-0">
-            <p className="text-sm font-bold text-ink">
+        {/* Realistic Stackable Cash & Aid Figure */}
+        <div>
+          <p className="font-mono text-3xl font-bold tracking-tight text-emerald-600 dark:text-emerald-400">
+            {loading ? "RM—" : <>RM<AnimatedRm value={summary.stackableRm} />+</>}
+          </p>
+          <p className="mt-1 text-xs font-medium text-ink-secondary">
+            {lang === "ms"
+              ? "Tunai & Bantuan Boleh Digabung · Anggaran"
+              : "Stackable Cash & Aid · Estimated total"}
+          </p>
+          {summary.majorAidCount > 0 && (
+            <p className="mt-0.5 text-[11px] text-ink-muted">
               {lang === "ms"
-                ? "Bantuan Layak Dipadankan"
-                : "Eligible Benefits Matched"}
+                ? `+ ${summary.majorAidCount} biasiswa / pinjaman penuh turut layak`
+                : `+ ${summary.majorAidCount} major scholarships / loans also eligible`}
             </p>
-            <p className="font-mono text-xs font-semibold text-emerald-600 dark:text-emerald-400">
-              RM<AnimatedRm value={estimatedTotalRm} />+{" "}
-              <span className="font-sans font-normal text-ink-muted">
-                {lang === "ms" ? "anggaran nilai" : "Est. value"}
-              </span>
-            </p>
-          </div>
+          )}
         </div>
 
-        {/* Stat Row 2: Closing Soon / Upcoming (Clickable Filter) */}
+        {/* Clickable Amber Closing Soon Pill */}
         <button
           type="button"
           onClick={onToggleClosingSoon}
-          className={`flex w-full items-center justify-between gap-3 rounded-xl border px-3 py-2 text-left transition cursor-pointer ${
+          className={`flex w-full items-center justify-between gap-2 rounded-xl border px-3 py-2 text-left transition cursor-pointer ${
             closingSoonActive
-              ? "border-amber-500/40 bg-amber-500/12"
-              : "border-transparent bg-elevated/50 hover:border-line hover:bg-elevated"
+              ? "border-amber-500/50 bg-amber-500/18 text-amber-800 dark:text-amber-200"
+              : "border-amber-500/20 bg-amber-500/10 text-amber-800 hover:border-amber-500/40 dark:text-amber-300"
           }`}
         >
-          <div className="flex items-baseline gap-3">
-            <span className="font-mono text-2xl font-bold text-amber-600 dark:text-amber-400 tabular-nums">
-              {loading ? "—" : closingSoonCount}
+          <span className="flex min-w-0 items-center gap-2 text-xs font-semibold">
+            <AlertTriangle className="h-3.5 w-3.5 shrink-0 text-amber-600 dark:text-amber-400" />
+            <span className="truncate">
+              {loading ? "—" : closingSoonCount}{" "}
+              {lang === "ms"
+                ? "Tutup / Dibuka Terdekat"
+                : "Closing Soon & Opening"}
             </span>
-            <div>
-              <p className="text-xs font-bold text-ink">
-                {lang === "ms"
-                  ? "Tutup / Dibuka Terdekat"
-                  : "Closing Soon & Opening"}
-              </p>
-              <p className="text-[11px] text-ink-muted">
-                {closingSoonActive
-                  ? lang === "ms"
-                    ? "Tapisan aktif — klik untuk batal"
-                    : "Filter active — click to clear"
-                  : lang === "ms"
-                    ? "Klik untuk tapis tarikh terdekat"
-                    : "Click to filter urgent windows"}
-              </p>
-            </div>
-          </div>
-          <ArrowUpRight className="h-4 w-4 shrink-0 text-amber-600 dark:text-amber-400" />
+          </span>
+          <ArrowUpRight className="h-3.5 w-3.5 shrink-0 opacity-75" />
         </button>
       </div>
 
-      {/* Bottom Telegram Bot Row */}
+      {/* Calm Bottom Telegram Status Link */}
       <a
         href="https://t.me/siswamy_reminders_bot"
         target="_blank"
         rel="noopener noreferrer"
-        className="mt-4 flex items-center justify-between gap-2.5 border-t border-line pt-3.5 transition hover:opacity-85"
+        className="mt-4 flex items-center justify-between gap-2 border-t border-line pt-3 text-xs text-ink-secondary transition hover:text-ink"
       >
-        <div className="flex min-w-0 items-center gap-2.5">
-          <span className="flex h-8 w-8 shrink-0 items-center justify-center rounded-full bg-sky-500 text-white shadow-xs">
-            <Send className="h-3.5 w-3.5" />
+        <span className="flex min-w-0 items-center gap-2">
+          <Send className="h-3.5 w-3.5 shrink-0 text-sky-500" />
+          <span className="truncate font-medium">
+            @siswamy_reminders_bot ·{" "}
+            <span className="text-ink-muted">
+              {lang === "ms" ? "Peringatan 9 pagi" : "9 AM alerts"}
+            </span>
           </span>
-          <div className="min-w-0">
-            <p className="truncate text-xs font-bold text-ink">
-              @siswamy_reminders_bot
-            </p>
-            <p className="truncate text-[11px] text-ink-muted">
-              {lang === "ms"
-                ? "Peringatan harian 9 pagi MYT"
-                : "Daily 9 AM MYT deadline alerts"}
-            </p>
-          </div>
-        </div>
-        <span className="inline-flex shrink-0 items-center gap-1 rounded-full bg-sky-500/12 px-2.5 py-1 text-[11px] font-semibold text-sky-700 dark:text-sky-300">
-          <span>{lang === "ms" ? "Aktifkan" : "Connect"}</span>
-          <ArrowUpRight className="h-3 w-3" />
         </span>
+        <ArrowUpRight className="h-3.5 w-3.5 shrink-0 text-ink-muted" />
       </a>
     </div>
   );

@@ -1,7 +1,7 @@
 "use client";
 
 import { useEffect, useState } from "react";
-import { ArrowUpRight, Check, Circle, Loader2 } from "lucide-react";
+import { ArrowRight, Check, Circle, Loader2 } from "lucide-react";
 import { useFreshieDoneIds } from "@/components/FreshieChecklistTab";
 import type {
   ChecklistItemResponse,
@@ -9,25 +9,24 @@ import type {
   MalaysianState,
 } from "@/lib/benefits/types";
 
-interface FreshieHeroCardProps {
-  homeState: MalaysianState;
-  campusState: MalaysianState;
-  isMuslim: boolean;
-  lang: "en" | "ms";
-  onOpenRoadmap: () => void;
+export interface FreshieChecklistState {
+  items: ChecklistItemResponse[];
+  loading: boolean;
+  doneIds: string[];
+  toggleId: (id: string) => void;
+  completedCount: number;
+  totalCount: number;
+  pct: number;
 }
 
-export default function FreshieHeroCard({
-  homeState,
-  campusState,
-  isMuslim,
-  lang,
-  onOpenRoadmap,
-}: FreshieHeroCardProps) {
+export function useFreshieChecklistData(
+  homeState: MalaysianState,
+  campusState: MalaysianState,
+  isMuslim: boolean
+): FreshieChecklistState {
   const [items, setItems] = useState<ChecklistItemResponse[]>([]);
   const [loading, setLoading] = useState(true);
   const { doneIds, toggleId } = useFreshieDoneIds();
-  const doneSet = new Set(doneIds);
 
   useEffect(() => {
     let cancelled = false;
@@ -47,7 +46,7 @@ export default function FreshieHeroCard({
           setItems(flattened);
         }
       } catch {
-        // Silent fallback to existing state
+        // Silent fallback
       } finally {
         if (!cancelled) setLoading(false);
       }
@@ -58,9 +57,36 @@ export default function FreshieHeroCard({
     };
   }, [homeState, campusState, isMuslim]);
 
+  const doneSet = new Set(doneIds);
   const totalCount = items.length || 7;
   const completedCount = items.filter((i) => doneSet.has(i.id)).length;
   const pct = totalCount > 0 ? Math.round((completedCount / totalCount) * 100) : 0;
+
+  return {
+    items,
+    loading,
+    doneIds,
+    toggleId,
+    completedCount,
+    totalCount,
+    pct,
+  };
+}
+
+interface FreshieHeroCardProps {
+  checklist: FreshieChecklistState;
+  lang: "en" | "ms";
+  onOpenRoadmap: () => void;
+}
+
+export default function FreshieHeroCard({
+  checklist,
+  lang,
+  onOpenRoadmap,
+}: FreshieHeroCardProps) {
+  const { items, loading, doneIds, toggleId, completedCount, totalCount, pct } =
+    checklist;
+  const doneSet = new Set(doneIds);
 
   const radius = 44;
   const circumference = 2 * Math.PI * radius;
@@ -70,23 +96,12 @@ export default function FreshieHeroCard({
 
   return (
     <div className="flex h-full flex-col justify-between rounded-2xl border border-line bg-surface p-5 shadow-xs">
-      <div className="flex items-center justify-between gap-2">
-        <h2 className="text-sm font-bold tracking-tight text-ink sm:text-[15px]">
-          {lang === "ms" ? "Pelan Kesediaan Baharu" : "Freshie Readiness Roadmap"}
-        </h2>
-        <button
-          type="button"
-          onClick={onOpenRoadmap}
-          className="inline-flex items-center gap-0.5 text-xs font-semibold text-indigo-600 transition hover:underline dark:text-indigo-400 cursor-pointer"
-        >
-          <span>{lang === "ms" ? "Semua" : "Full View"}</span>
-          <ArrowUpRight className="h-3.5 w-3.5" />
-        </button>
-      </div>
+      <h2 className="text-sm font-bold tracking-tight text-ink sm:text-[15px]">
+        {lang === "ms" ? "Pelan Kesediaan Baharu" : "Freshie Readiness Roadmap"}
+      </h2>
 
-      {/* Ring + Live Checklist Preview */}
+      {/* Ring + Interactive Checklist */}
       <div className="my-3 flex flex-col items-center gap-4 sm:flex-row sm:items-center">
-        {/* Circular Progress Ring */}
         <button
           type="button"
           onClick={onOpenRoadmap}
@@ -102,9 +117,8 @@ export default function FreshieHeroCard({
                 x2="100%"
                 y2="100%"
               >
-                <stop offset="0%" stopColor="#3b82f6" />
-                <stop offset="55%" stopColor="#6366f1" />
-                <stop offset="100%" stopColor="#8b5cf6" />
+                <stop offset="0%" stopColor="#10b981" />
+                <stop offset="100%" stopColor="#0d9488" />
               </linearGradient>
             </defs>
             <circle
@@ -132,20 +146,16 @@ export default function FreshieHeroCard({
             <span className="font-mono text-xl font-bold tracking-tight text-ink tabular-nums">
               {completedCount}/{totalCount}
             </span>
-            <span className="text-[10px] font-semibold text-ink-muted">
-              {lang === "ms" ? "Sedia" : "Freshie Ready"}
-            </span>
-            <span className="font-mono text-[10px] font-semibold text-indigo-600 dark:text-indigo-400">
-              {pct}%
+            <span className="text-[10px] font-medium text-ink-muted">
+              {lang === "ms" ? `Tugasan · ${pct}%` : `Tasks · ${pct}%`}
             </span>
           </div>
         </button>
 
-        {/* Interactive Checklist Items */}
         <div className="w-full min-w-0 flex-1">
           {loading && previewItems.length === 0 ? (
             <div className="flex items-center gap-2 py-4 text-xs text-ink-muted">
-              <Loader2 className="h-3.5 w-3.5 animate-spin text-indigo-500" />
+              <Loader2 className="h-3.5 w-3.5 animate-spin text-emerald-500" />
               <span>{lang === "ms" ? "Memuatkan..." : "Loading tasks..."}</span>
             </div>
           ) : (
@@ -165,7 +175,7 @@ export default function FreshieHeroCard({
                           <Check className="h-2.5 w-2.5 stroke-[3]" />
                         </span>
                       ) : (
-                        <Circle className="h-3.5 w-3.5 shrink-0 text-indigo-400/75 group-hover:text-indigo-500" />
+                        <Circle className="h-3.5 w-3.5 shrink-0 text-slate-400 group-hover:text-emerald-500" />
                       )}
                       <span
                         className={`truncate font-medium transition ${
@@ -185,12 +195,17 @@ export default function FreshieHeroCard({
         </div>
       </div>
 
-      {/* Footer note */}
-      <p className="text-[11px] text-ink-muted">
-        {lang === "ms"
-          ? "Tandakan tugasan di atas — disimpan automatik pada peranti anda"
-          : "Tick tasks directly above — progress saves automatically"}
-      </p>
+      {/* Clean Footer CTA */}
+      <div className="flex justify-end">
+        <button
+          type="button"
+          onClick={onOpenRoadmap}
+          className="inline-flex items-center gap-1 text-xs font-semibold text-indigo-600 transition hover:underline dark:text-indigo-400 cursor-pointer"
+        >
+          <span>{lang === "ms" ? "Lihat Pelan Penuh" : "Full Roadmap"}</span>
+          <ArrowRight className="h-3.5 w-3.5" />
+        </button>
+      </div>
     </div>
   );
 }
