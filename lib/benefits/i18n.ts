@@ -136,8 +136,24 @@ export function getInstitutionLabel(
 }
 
 export function getDeadlineTypeLabel(type: string, lang: "en" | "ms"): string {
-  const key = type.toUpperCase();
-  return DEADLINE_TYPE_LABELS[key]?.[lang] ?? type;
+  const key = type.trim().toUpperCase();
+  const map: Record<string, { en: string; ms: string }> = {
+    ROLLING: { en: "Open Year-Round", ms: "Dibuka Sepanjang Tahun" },
+    FIXED: { en: "Fixed Window", ms: "Tempoh Tetap" },
+    FIXED_WINDOW: { en: "Fixed Window", ms: "Tempoh Tetap" },
+    ANNUAL: { en: "Annual Cycle", ms: "Kitaran Tahunan" },
+    RECURRING_ANNUAL: { en: "Annual Cycle", ms: "Kitaran Tahunan" },
+    RECURRING_SEMESTER: { en: "Every Semester", ms: "Setiap Semester" },
+    RECURRING_MONTHLY: { en: "Monthly Cycle", ms: "Kitaran Bulanan" },
+    SEASONAL: { en: "Seasonal Intake", ms: "Pengambilan Bermusim" },
+    INTAKE_BASED: { en: "By University Intake", ms: "Ikut Kemasukan Universiti" },
+    ANNOUNCED: { en: "Announced Periodically", ms: "Diumumkan Secara Berkala" },
+  };
+  if (map[key]) return map[key][lang];
+  return key
+    .split("_")
+    .map((w) => w.charAt(0) + w.slice(1).toLowerCase())
+    .join(" ");
 }
 
 export function localizeHighlightText(text: string, lang: "en" | "ms"): string {
