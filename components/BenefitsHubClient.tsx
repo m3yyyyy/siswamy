@@ -652,9 +652,9 @@ export default function BenefitsHubClient() {
             <div className="flex h-9 w-9 shrink-0 items-center justify-center rounded-xl bg-indigo-600 bg-linear-to-br from-indigo-600 to-blue-700 text-white shadow-sm dark:from-emerald-500 dark:to-teal-600">
               <GraduationCap className="h-5 w-5" />
             </div>
-            <div className="min-w-0">
+            <div className="min-w-0 overflow-hidden">
               <div className="flex items-center gap-2">
-                <span className="text-base font-bold tracking-tight text-ink">
+                <span className="truncate text-base font-bold tracking-tight text-ink">
                   SiswaMY
                 </span>
                 <span className="hidden rounded-full bg-emerald-500/12 px-2.5 py-0.5 text-[11px] font-semibold text-emerald-700 dark:text-emerald-300 sm:inline-block">
@@ -672,11 +672,21 @@ export default function BenefitsHubClient() {
 
           {/* Right Controls */}
           <div className="flex shrink-0 items-center gap-2">
-            {/* Segmented EN | BM */}
+            {/* Compact single-tap EN/BM on mobile */}
+            <button
+              type="button"
+              onClick={() => setLang((prev) => (prev === "en" ? "ms" : "en"))}
+              aria-label="Switch language"
+              className="inline-flex h-8 items-center justify-center rounded-full border border-line bg-surface px-2.5 text-xs font-bold text-ink shadow-2xs sm:hidden cursor-pointer"
+            >
+              {lang.toUpperCase()}
+            </button>
+
+            {/* Segmented EN | BM on sm+ */}
             <div
               role="group"
               aria-label="Language"
-              className="inline-flex items-center rounded-full border border-line bg-elevated/80 p-0.5 text-xs font-semibold"
+              className="hidden items-center rounded-full border border-line bg-elevated/80 p-0.5 text-xs font-semibold sm:inline-flex"
             >
               <button
                 type="button"
@@ -718,14 +728,12 @@ export default function BenefitsHubClient() {
             <button
               type="button"
               onClick={() => setProfileDrawerOpen(true)}
-              className="inline-flex items-center gap-1.5 rounded-full border border-line-strong bg-surface px-3 py-1.5 text-xs font-semibold text-ink shadow-2xs transition hover:border-indigo-500/50 cursor-pointer"
+              aria-label="Edit student profile"
+              className="inline-flex h-8 w-8 items-center justify-center rounded-full border border-line-strong bg-surface text-xs font-semibold text-ink shadow-2xs transition hover:border-indigo-500/50 md:h-auto md:w-auto md:gap-1.5 md:px-3 md:py-1.5 cursor-pointer"
             >
               <UserRound className="h-3.5 w-3.5 text-indigo-600 dark:text-indigo-400" />
               <span className="hidden md:inline">
                 {shortEdu} · {shortInst} · {profile.income_tier} ·{" "}
-                {profile.home_state} ⇄ {profile.campus_state}
-              </span>
-              <span className="md:hidden">
                 {profile.home_state} ⇄ {profile.campus_state}
               </span>
             </button>
@@ -912,7 +920,7 @@ export default function BenefitsHubClient() {
             </button>
           </div>
 
-          <div className="mt-2.5 flex flex-wrap items-center justify-center gap-1.5">
+          <div className="mt-2.5 flex flex-nowrap items-center gap-1.5 overflow-x-auto pb-0.5 no-scrollbar sm:flex-wrap sm:justify-center sm:overflow-visible sm:pb-0">
             {QUICK_SEARCH_CHIPS.map((chip) => (
               <button
                 key={chip.label}
@@ -927,7 +935,7 @@ export default function BenefitsHubClient() {
                     setSearchQuery(chip.query);
                   }
                 }}
-                className="rounded-full border border-line bg-surface px-2.5 py-0.5 text-[11px] font-medium text-ink-secondary transition hover:border-indigo-500/40 hover:text-indigo-600 dark:hover:text-indigo-400 cursor-pointer"
+                className="shrink-0 rounded-full border border-line bg-surface px-2.5 py-0.5 text-[11px] font-medium text-ink-secondary transition hover:border-indigo-500/40 hover:text-indigo-600 dark:hover:text-indigo-400 cursor-pointer"
               >
                 {chip.label}
               </button>
@@ -1081,7 +1089,11 @@ export default function BenefitsHubClient() {
                 </div>
 
                 {/* Compact Saved + Sort Controls */}
-                <div className="flex shrink-0 items-center gap-2 self-end lg:self-auto">
+                <div className="flex w-full shrink-0 items-center justify-between gap-2 lg:w-auto lg:justify-end">
+                  <span className="text-xs font-medium text-ink-muted lg:hidden">
+                    {loading ? "—" : visibleBenefits.length}{" "}
+                    {lang === "ms" ? "padanan" : "matches"}
+                  </span>
                   <button
                     type="button"
                     onClick={() => setActiveView("saved")}
