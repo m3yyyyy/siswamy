@@ -22,8 +22,10 @@ import {
 } from "@/lib/benefits/i18n";
 import {
   EAST_MALAYSIA_SET,
+  MALAYSIA_CITY_PINS,
   MALAYSIA_STATE_GEOMETRIES,
   MAP_VIEWBOX,
+  NEIGHBOR_LAND_PATHS,
   STATE_GEOMETRY_MAP,
   type MapZoomMode,
 } from "@/lib/benefits/malaysiaMapPaths";
@@ -357,6 +359,19 @@ export default function MalaysiaCorridorMap({
             South China Sea
           </text>
 
+          {/* Subtle Neighboring Landmasses (Thailand, Sumatra, Kalimantan, Brunei, SG) */}
+          <g className="pointer-events-none">
+            {NEIGHBOR_LAND_PATHS.map((d, idx) => (
+              <path
+                key={`nbr-${idx}`}
+                d={d}
+                className="fill-slate-200/55 stroke-slate-300/60 dark:fill-slate-900/55 dark:stroke-slate-800/70"
+                strokeWidth="0.7"
+                strokeLinejoin="round"
+              />
+            ))}
+          </g>
+
           {/* Render Base States First (non-enclaves) */}
           {MALAYSIA_STATE_GEOMETRIES.filter((g) => !g.isEnclave).map((geo) => {
             const isHome = geo.code === homeState;
@@ -574,6 +589,30 @@ export default function MalaysiaCorridorMap({
                 </text>
               );
             })}
+          {/* Key Malaysian City Pins in Full Map View */}
+          {isFull && (
+            <g className="pointer-events-none">
+              {MALAYSIA_CITY_PINS.map((city) => (
+                <g key={city.name}>
+                  <circle
+                    cx={city.x}
+                    cy={city.y}
+                    r={2.1}
+                    className="fill-slate-500 stroke-white dark:fill-slate-300 dark:stroke-slate-950"
+                    strokeWidth="0.9"
+                  />
+                  <text
+                    x={city.align === "right" ? city.x + 5 : city.x - 5}
+                    y={city.y + 3}
+                    textAnchor={city.align === "right" ? "start" : "end"}
+                    className="fill-slate-500 font-sans text-[7.5px] font-medium dark:fill-slate-400"
+                  >
+                    {city.name}
+                  </text>
+                </g>
+              ))}
+            </g>
+          )}
         </svg>
 
         {/* Docked Frosted State Benefit Preview Card */}
