@@ -93,3 +93,37 @@ body {
   -ms-overflow-style: none;
   scrollbar-width: none;
 }
+
+/* SiswaMY Corridor Map & Motion Micro-Interactions */
+@keyframes corridorFlow {
+  from {
+    stroke-dashoffset: 44;
+  }
+  to {
+    stroke-dashoffset: 0;
+  }
+}
+
+@keyframes flightDash {
+  from {
+    stroke-dashoffset: 28;
+  }
+  to {
+    stroke-dashoffset: 0;
+  }
+}
+
+.animate-corridor-flow {
+  animation: corridorFlow 2.2s linear infinite;
+}
+
+.animate-flight-dash {
+  animation: flightDash 3.6s linear infinite;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .animate-corridor-flow,
+  .animate-flight-dash {
+    animation: none;
+  }
+}

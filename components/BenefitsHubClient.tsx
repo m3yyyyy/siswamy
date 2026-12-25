@@ -2,7 +2,7 @@
 
 import Link from "next/link";
 import { useEffect, useMemo, useRef, useState, useSyncExternalStore } from "react";
-import { motion } from "motion/react";
+import { AnimatePresence, motion } from "motion/react";
 import {
   AlertTriangle,
   ArrowLeft,
@@ -23,7 +23,7 @@ import {
   UserRound,
   X,
 } from "lucide-react";
-import AgencyLogo from "@/components/AgencyLogo";
+import AgencyLogo, { AgencyLogoWatermark } from "@/components/AgencyLogo";
 import BenefitDetailDrawer from "@/components/BenefitDetailDrawer";
 import FreshieChecklistTab from "@/components/FreshieChecklistTab";
 import FreshieHeroCard, {
@@ -828,22 +828,32 @@ export default function BenefitsHubClient() {
             </button>
           </div>
 
-          {mobileMapOpen && (
-            <div ref={mapSectionRef}>
-              <MalaysiaCorridorMap
-                profile={profile}
-                onChangeHome={(state: MalaysianState) =>
-                  updateField("home_state", state)
-                }
-                onChangeCampus={(state: MalaysianState) =>
-                  updateField("campus_state", state)
-                }
-                onSwapStates={swapStates}
-                onOpenProfile={() => setProfileDrawerOpen(true)}
-                lang={lang}
-              />
-            </div>
-          )}
+          <AnimatePresence initial={false}>
+            {mobileMapOpen && (
+              <motion.div
+                ref={mapSectionRef}
+                initial={{ opacity: 0, y: -8 }}
+                animate={{ opacity: 1, y: 0 }}
+                exit={{ opacity: 0, y: -8 }}
+                transition={{ duration: 0.2, ease: [0.16, 1, 0.3, 1] }}
+              >
+                <MalaysiaCorridorMap
+                  profile={profile}
+                  onChangeHome={(state: MalaysianState) =>
+                    updateField("home_state", state)
+                  }
+                  onChangeCampus={(state: MalaysianState) =>
+                    updateField("campus_state", state)
+                  }
+                  onSwapStates={swapStates}
+                  onOpenProfile={() => setProfileDrawerOpen(true)}
+                  lang={lang}
+                  benefits={benefits}
+                  onSelectBenefit={setSelectedBenefit}
+                />
+              </motion.div>
+            )}
+          </AnimatePresence>
         </section>
 
         {/* Desktop 3-Column Equal Hero Bento Grid (md+) */}
@@ -862,6 +872,8 @@ export default function BenefitsHubClient() {
             onSwapStates={swapStates}
             onOpenProfile={() => setProfileDrawerOpen(true)}
             lang={lang}
+            benefits={benefits}
+            onSelectBenefit={setSelectedBenefit}
           />
 
           <FreshieHeroCard
@@ -1208,7 +1220,7 @@ export default function BenefitsHubClient() {
               </div>
             ) : (
               <div className="grid grid-cols-1 gap-4 sm:grid-cols-2 lg:grid-cols-4">
-                {visibleBenefits.map((benefit) => {
+                {visibleBenefits.map((benefit, index) => {
                   const title =
                     lang === "ms" ? benefit.title_ms : benefit.title_en;
                   const highlight = localizeValueHighlight(benefit, lang);
@@ -1224,37 +1236,42 @@ export default function BenefitsHubClient() {
                     <motion.article
                       key={benefit.id}
                       layout
-                      initial={{ opacity: 0, y: 8 }}
+                      initial={{ opacity: 0, y: 6 }}
                       animate={{ opacity: 1, y: 0 }}
-                      transition={{ duration: 0.2 }}
+                      whileTap={{ scale: 0.99 }}
+                      transition={{
+                        duration: 0.22,
+                        delay: Math.min(index * 0.025, 0.25),
+                        ease: [0.16, 1, 0.3, 1],
+                      }}
                       onClick={() => setSelectedBenefit(benefit)}
-                      className="group flex cursor-pointer flex-col justify-between rounded-2xl border border-line bg-surface p-4 shadow-xs transition hover:-translate-y-0.5 hover:border-indigo-500/40 hover:shadow-md"
+                      className="group relative flex cursor-pointer flex-col justify-between overflow-hidden rounded-2xl border border-line bg-surface p-4 shadow-xs transition hover:-translate-y-0.5 hover:border-indigo-500/40 hover:shadow-md"
                     >
-                      <div>
-                        {/* Agency Official Logo + Provider + Title */}
-                        <div className="flex items-start gap-2.5">
-                          <AgencyLogo
-                            slug={benefit.slug}
-                            providerName={benefit.provider_name}
-                          />
-                          <div className="min-w-0">
-                            <p className="truncate text-xs font-bold text-ink">
-                              {shortProvider}
-                            </p>
-                            <h3 className="line-clamp-2 text-[11px] leading-snug text-ink-muted">
-                              {title}
-                            </h3>
-                          </div>
+                      {/* Bottom-Right Blurred Agency Watermark */}
+                      <AgencyLogoWatermark
+                        slug={benefit.slug}
+                        providerName={benefit.provider_name}
+                      />
+
+                      <div className="relative z-10">
+                        {/* Flush-Left Provider + Title */}
+                        <div className="min-w-0">
+                          <p className="truncate text-xs font-bold tracking-tight text-ink">
+                            {shortProvider}
+                          </p>
+                          <h3 className="mt-0.5 line-clamp-2 text-[11px] leading-snug text-ink-muted">
+                            {title}
+                          </h3>
                         </div>
 
                         {/* Bold Value Highlight */}
-                        <p className="mt-3.5 line-clamp-2 text-[17px] font-bold leading-snug tracking-tight text-ink">
+                        <p className="mt-3 line-clamp-2 text-[17px] font-bold leading-snug tracking-tight text-ink">
                           {highlight}
                         </p>
 
                         {/* Verified + Match-Reason Chips + Deadline */}
                         <div className="mt-3 flex flex-wrap items-center gap-1.5">
-                          <span className="inline-flex items-center gap-1 rounded-md bg-emerald-500/12 px-2 py-0.5 text-[10px] font-semibold text-emerald-700 dark:text-emerald-300">
+                          <span className="inline-flex items-center gap-1 rounded-md bg-emerald-500/12 px-2 py-0.5 text-[10px] font-semibold text-emerald-700 backdrop-blur-[2px] dark:text-emerald-300">
                             <ShieldCheck className="h-3 w-3" />
                             <span>
                               {benefit.status === "ACTIVE"
@@ -1268,14 +1285,14 @@ export default function BenefitsHubClient() {
                           {reasonTags.map((tag) => (
                             <span
                               key={tag}
-                              className="inline-flex items-center rounded-md border border-line bg-elevated/75 px-2 py-0.5 text-[10px] font-medium text-ink-secondary"
+                              className="inline-flex items-center rounded-md border border-line bg-elevated/80 px-2 py-0.5 text-[10px] font-medium text-ink-secondary backdrop-blur-[2px]"
                             >
                               {tag}
                             </span>
                           ))}
 
                           {windowBadge.match && (
-                            <span className="inline-flex items-center gap-1 rounded-md bg-amber-100 px-2 py-0.5 text-[10px] font-semibold text-amber-800 dark:bg-amber-500/15 dark:text-amber-300">
+                            <span className="inline-flex items-center gap-1 rounded-md bg-amber-100/95 px-2 py-0.5 text-[10px] font-semibold text-amber-800 backdrop-blur-[2px] dark:bg-amber-500/20 dark:text-amber-300">
                               <CalendarClock className="h-3 w-3" />
                               <span>
                                 {lang === "ms"
@@ -1288,12 +1305,13 @@ export default function BenefitsHubClient() {
                       </div>
 
                       {/* Bottom Contextual CTA + Bookmark Button */}
-                      <div className="mt-4 flex items-center gap-2 pt-1">
-                        <span className="flex-1 rounded-xl border border-line bg-elevated/55 py-2 text-center text-xs font-semibold text-ink transition group-hover:border-indigo-500/40 group-hover:bg-indigo-600 group-hover:text-white">
+                      <div className="relative z-10 mt-4 flex items-center gap-2 pt-1">
+                        <span className="flex-1 rounded-xl border border-line bg-surface/85 py-2 text-center text-xs font-semibold text-ink backdrop-blur-xs transition group-hover:border-indigo-500/40 group-hover:bg-indigo-600 group-hover:text-white dark:bg-elevated/75">
                           {ctaLabel}
                         </span>
-                        <button
+                        <motion.button
                           type="button"
+                          whileTap={{ scale: 0.84 }}
                           onClick={(e) => {
                             e.stopPropagation();
                             toggleSlug(benefit.slug);
@@ -1302,18 +1320,26 @@ export default function BenefitsHubClient() {
                           aria-label={
                             isSaved ? "Remove bookmark" : "Save benefit"
                           }
-                          className={`inline-flex h-8 w-8 shrink-0 items-center justify-center rounded-xl border transition cursor-pointer ${
+                          className={`inline-flex h-8 w-8 shrink-0 items-center justify-center rounded-xl border backdrop-blur-xs transition cursor-pointer ${
                             isSaved
-                              ? "border-indigo-500/40 bg-indigo-500/12 text-indigo-600 dark:text-indigo-400"
-                              : "border-line bg-elevated/55 text-ink-secondary hover:border-line-strong hover:text-ink"
+                              ? "border-indigo-500/40 bg-indigo-500/15 text-indigo-600 dark:text-indigo-400"
+                              : "border-line bg-surface/85 text-ink-secondary hover:border-line-strong hover:text-ink dark:bg-elevated/75"
                           }`}
                         >
-                          <Bookmark
-                            className={`h-3.5 w-3.5 ${
-                              isSaved ? "fill-current" : ""
-                            }`}
-                          />
-                        </button>
+                          <motion.span
+                            key={isSaved ? "saved" : "unsaved"}
+                            initial={{ scale: 0.75 }}
+                            animate={{ scale: 1 }}
+                            transition={{ type: "spring", stiffness: 520, damping: 20 }}
+                            className="flex items-center justify-center"
+                          >
+                            <Bookmark
+                              className={`h-3.5 w-3.5 ${
+                                isSaved ? "fill-current" : ""
+                              }`}
+                            />
+                          </motion.span>
+                        </motion.button>
                       </div>
                     </motion.article>
                   );

@@ -7,6 +7,12 @@ interface AgencyLogoProps {
   providerName: string;
 }
 
+interface AgencyLogoWatermarkProps {
+  slug: string;
+  providerName?: string;
+  className?: string;
+}
+
 function getInitials(name: string): string {
   const paren = name.match(/\(([^)]{2,6})\)/);
   if (paren) return paren[1].toUpperCase();
@@ -20,7 +26,12 @@ function getInitials(name: string): string {
 }
 
 export default function AgencyLogo({ slug, providerName }: AgencyLogoProps) {
-  const [stage, setStage] = useState<"png" | "svg" | "initials">("png");
+  const [state, setState] = useState<{ slug: string; stage: "png" | "svg" | "initials" }>({
+    slug,
+    stage: "png",
+  });
+
+  const stage = state.slug === slug ? state.stage : "png";
 
   if (stage === "initials") {
     return (
@@ -42,10 +53,57 @@ export default function AgencyLogo({ slug, providerName }: AgencyLogoProps) {
         height={28}
         loading="lazy"
         onError={() =>
-          setStage((prev) => (prev === "png" ? "svg" : "initials"))
+          setState({
+            slug,
+            stage: stage === "png" ? "svg" : "initials",
+          })
         }
         className="h-full w-full object-contain"
       />
     </span>
+  );
+}
+
+export function AgencyLogoWatermark({
+  slug,
+  className = "",
+}: AgencyLogoWatermarkProps) {
+  const [state, setState] = useState<{ slug: string; stage: "png" | "svg" | "none" }>({
+    slug,
+    stage: "png",
+  });
+
+  const stage = state.slug === slug ? state.stage : "png";
+  if (stage === "none") return null;
+
+  const ext = stage === "png" ? "png" : "svg";
+
+  return (
+    <div
+      aria-hidden="true"
+      className={`pointer-events-none absolute -bottom-5 -right-5 z-0 h-32 w-32 select-none sm:h-36 sm:w-36 ${className}`}
+      style={{
+        maskImage:
+          "radial-gradient(circle at 74% 74%, rgba(0,0,0,1) 42%, rgba(0,0,0,0.55) 72%, rgba(0,0,0,0) 100%)",
+        WebkitMaskImage:
+          "radial-gradient(circle at 74% 74%, rgba(0,0,0,1) 42%, rgba(0,0,0,0.55) 72%, rgba(0,0,0,0) 100%)",
+      }}
+    >
+      {/* eslint-disable-next-line @next/next/no-img-element */}
+      <img
+        src={`/logos/${slug}.${ext}`}
+        alt=""
+        width={144}
+        height={144}
+        loading="lazy"
+        onError={() =>
+          setState({
+            slug,
+            stage: stage === "png" ? "svg" : "none",
+          })
+        }
+        className="h-full w-full object-contain opacity-[0.17] blur-[1px] saturate-110 transition-all duration-300 ease-out group-hover:scale-[1.08] group-hover:opacity-[0.25] group-hover:blur-[0.4px] dark:opacity-[0.25] dark:blur-[1.3px] dark:saturate-125 dark:group-hover:opacity-[0.35] dark:group-hover:blur-[0.6px]"
+      />
+    </div>
   );
 }
