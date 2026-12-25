@@ -52,14 +52,6 @@ export const INSTITUTION_TYPE_LABELS: Record<
   OVERSEAS: { en: "Overseas University", ms: "Universiti Luar Negara" },
 };
 
-const DEADLINE_TYPE_LABELS: Record<string, { en: string; ms: string }> = {
-  FIXED: { en: "Fixed Deadline", ms: "Tarikh Tutup Tetap" },
-  RECURRING: { en: "Recurring Cycle", ms: "Kitaran Berkala" },
-  ROLLING: { en: "Open Year-Round", ms: "Dibuka Sepanjang Tahun" },
-  RELATIVE: { en: "Time-Sensitive", ms: "Mengikut Tempoh Pendaftaran" },
-  ALWAYS_OPEN: { en: "Always Open", ms: "Sentiasa Dibuka" },
-};
-
 const HIGHLIGHT_MS_REPLACEMENTS: Array<[RegExp, string]> = [
   [/\bUp to\b/gi, "Sehingga"],
   [/\bTuition\b/gi, "Yuran Pengajian"],
@@ -138,7 +130,9 @@ export function getInstitutionLabel(
 export function getDeadlineTypeLabel(type: string, lang: "en" | "ms"): string {
   const key = type.trim().toUpperCase();
   const map: Record<string, { en: string; ms: string }> = {
+    ALWAYS_OPEN: { en: "Always Open", ms: "Sentiasa Dibuka" },
     ROLLING: { en: "Open Year-Round", ms: "Dibuka Sepanjang Tahun" },
+    FIXED_DATE: { en: "Fixed Date", ms: "Tarikh Tetap" },
     FIXED: { en: "Fixed Window", ms: "Tempoh Tetap" },
     FIXED_WINDOW: { en: "Fixed Window", ms: "Tempoh Tetap" },
     ANNUAL: { en: "Annual Cycle", ms: "Kitaran Tahunan" },

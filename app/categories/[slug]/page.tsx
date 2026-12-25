@@ -1,3 +1,4 @@
+import { getStatusLabel } from "@/lib/benefits/i18n";
 import type { Metadata } from "next";
 import Link from "next/link";
 import { notFound } from "next/navigation";
@@ -162,7 +163,7 @@ export default async function CategoryPage({
                 <span className="inline-flex items-center gap-1 text-[11px] font-medium text-emerald-700 dark:text-emerald-400">
                   <ShieldCheck className="h-3.5 w-3.5" />
                   <span>
-                    {b.status === "ACTIVE" ? "Verified · Open" : b.status}
+                    {getStatusLabel(b.status, "en")}
                   </span>
                 </span>
                 <span className="inline-flex items-center gap-1 rounded-full bg-elevated px-3 py-1 text-[11px] font-semibold text-ink transition group-hover:bg-emerald-600 group-hover:text-white">

@@ -1,4 +1,5 @@
 import type { Metadata } from "next";
+import { getStatusLabel } from "@/lib/benefits/i18n";
 import Link from "next/link";
 import { notFound } from "next/navigation";
 import {
@@ -232,7 +233,7 @@ export default async function BenefitDetailPage({
                         : "bg-elevated text-ink-muted"
                   }`}
                 >
-                  {benefit.status}
+                  {getStatusLabel(benefit.status, "en")}
                 </span>
                 {benefit.is_emergency_resource && (
                   <span className="rounded-full bg-rose-500/15 px-2.5 py-1 text-[11px] font-bold text-rose-700 dark:text-rose-300">

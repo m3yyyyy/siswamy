@@ -442,7 +442,7 @@ void loadTriage(filter);
                     <div>
                       <div className="flex flex-wrap items-center gap-2">
                         <span className="rounded-full bg-amber-100 px-2.5 py-0.5 text-xs font-semibold text-amber-800">
-                          {report.report_type}
+                          {report.report_type.replace(/_/g, " ").toLowerCase().replace(/\b\w/g, (c) => c.toUpperCase())}
                         </span>
                         <span className="rounded-full bg-slate-200 px-2.5 py-0.5 text-xs font-semibold text-slate-700">
                           {report.status}
