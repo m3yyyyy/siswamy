@@ -26,7 +26,10 @@ function getInitials(name: string): string {
 }
 
 export default function AgencyLogo({ slug, providerName }: AgencyLogoProps) {
-  const [state, setState] = useState<{ slug: string; stage: "png" | "svg" | "initials" }>({
+  const [state, setState] = useState<{
+    slug: string;
+    stage: "png" | "svg" | "initials";
+  }>({
     slug,
     stage: "png",
   });
@@ -68,41 +71,68 @@ export function AgencyLogoWatermark({
   slug,
   className = "",
 }: AgencyLogoWatermarkProps) {
-  const [state, setState] = useState<{ slug: string; stage: "png" | "svg" | "none" }>({
+  const [state, setState] = useState<{
+    slug: string;
+    stage: "png" | "svg" | "none";
+    isWide: boolean;
+  }>({
     slug,
     stage: "png",
+    isWide: false,
   });
 
   const stage = state.slug === slug ? state.stage : "png";
+  const isWide = state.slug === slug ? state.isWide : false;
   if (stage === "none") return null;
 
   const ext = stage === "png" ? "png" : "svg";
+  const invertInDark = /github/i.test(slug);
+
+  const boxPosition = isWide
+    ? "bottom-1.5 right-2 h-22 w-38 sm:bottom-2 sm:right-2.5 sm:h-24 sm:w-42"
+    : "-bottom-4 -right-4 h-32 w-32 sm:h-36 sm:w-36";
+
+  const maskGradient = isWide
+    ? "radial-gradient(ellipse at 68% 64%, rgba(0,0,0,1) 52%, rgba(0,0,0,0.68) 78%, rgba(0,0,0,0) 100%)"
+    : "radial-gradient(circle at 72% 72%, rgba(0,0,0,1) 46%, rgba(0,0,0,0.58) 74%, rgba(0,0,0,0) 100%)";
 
   return (
     <div
       aria-hidden="true"
-      className={`pointer-events-none absolute -bottom-5 -right-5 z-0 h-32 w-32 select-none sm:h-36 sm:w-36 ${className}`}
+      className={`pointer-events-none absolute z-0 select-none ${boxPosition} ${className}`}
       style={{
-        maskImage:
-          "radial-gradient(circle at 74% 74%, rgba(0,0,0,1) 42%, rgba(0,0,0,0.55) 72%, rgba(0,0,0,0) 100%)",
-        WebkitMaskImage:
-          "radial-gradient(circle at 74% 74%, rgba(0,0,0,1) 42%, rgba(0,0,0,0.55) 72%, rgba(0,0,0,0) 100%)",
+        maskImage: maskGradient,
+        WebkitMaskImage: maskGradient,
       }}
     >
       {/* eslint-disable-next-line @next/next/no-img-element */}
       <img
         src={`/logos/${slug}.${ext}`}
         alt=""
-        width={144}
+        width={168}
         height={144}
         loading="lazy"
+        onLoad={(e) => {
+          const { naturalWidth, naturalHeight } = e.currentTarget;
+          if (naturalHeight > 0) {
+            const wide = naturalWidth / naturalHeight > 1.35;
+            if (wide !== isWide || state.slug !== slug) {
+              setState({ slug, stage, isWide: wide });
+            }
+          }
+        }}
         onError={() =>
           setState({
             slug,
             stage: stage === "png" ? "svg" : "none",
+            isWide: false,
           })
         }
-        className="h-full w-full object-contain opacity-[0.17] blur-[1px] saturate-110 transition-all duration-300 ease-out group-hover:scale-[1.08] group-hover:opacity-[0.25] group-hover:blur-[0.4px] dark:opacity-[0.25] dark:blur-[1.3px] dark:saturate-125 dark:group-hover:opacity-[0.35] dark:group-hover:blur-[0.6px]"
+        className={`h-full w-full object-contain ${
+          isWide ? "object-right-bottom" : "object-center"
+        } opacity-[0.18] blur-[0.8px] saturate-115 transition-all duration-300 ease-out group-hover:scale-[1.07] group-hover:opacity-[0.26] group-hover:blur-[0.3px] dark:opacity-[0.26] dark:blur-[1px] dark:saturate-130 dark:group-hover:opacity-[0.36] dark:group-hover:blur-[0.4px] ${
+          invertInDark ? "dark:invert dark:brightness-125 dark:opacity-[0.28]" : ""
+        }`}
       />
     </div>
   );
