@@ -74,32 +74,47 @@ export function AgencyLogoWatermark({
   const [state, setState] = useState<{
     slug: string;
     stage: "png" | "svg" | "none";
-    isWide: boolean;
+    darkFailed: boolean;
   }>({
     slug,
     stage: "png",
-    isWide: false,
+    darkFailed: false,
   });
 
-  const stage = state.slug === slug ? state.stage : "png";
-  const isWide = state.slug === slug ? state.isWide : false;
+  const isSame = state.slug === slug;
+  const stage = isSame ? state.stage : "png";
+  const darkFailed = isSame ? state.darkFailed : false;
   if (stage === "none") return null;
 
   const ext = stage === "png" ? "png" : "svg";
+  const hasDarkVariant = /ktm/i.test(slug) && stage === "png" && !darkFailed;
   const invertInDark = /github/i.test(slug);
+  const boostDarkNavy = /mysiswa|sara|mykasih|mcmc/i.test(slug);
 
-  const boxPosition = isWide
-    ? "bottom-1.5 right-2 h-22 w-38 sm:bottom-2 sm:right-2.5 sm:h-24 sm:w-42"
-    : "-bottom-4 -right-4 h-32 w-32 sm:h-36 sm:w-36";
+  const isCustomPositioned = Boolean(className.trim());
+  const wrapperClass = isCustomPositioned
+    ? className
+    : "inset-x-4 top-3 bottom-12 flex items-center justify-center";
 
-  const maskGradient = isWide
-    ? "radial-gradient(ellipse at 68% 64%, rgba(0,0,0,1) 52%, rgba(0,0,0,0.68) 78%, rgba(0,0,0,0) 100%)"
-    : "radial-gradient(circle at 72% 72%, rgba(0,0,0,1) 46%, rgba(0,0,0,0.58) 74%, rgba(0,0,0,0) 100%)";
+  const maskGradient =
+    "radial-gradient(ellipse at center, rgba(0,0,0,1) 60%, rgba(0,0,0,0.72) 84%, rgba(0,0,0,0) 100%)";
+
+  const darkToneClass = invertInDark
+    ? "dark:invert dark:brightness-125 dark:opacity-[0.18] dark:group-hover:opacity-[0.26]"
+    : boostDarkNavy
+      ? "dark:brightness-145 dark:contrast-110 dark:saturate-140 dark:opacity-[0.24] dark:group-hover:opacity-[0.34] dark:drop-shadow-[0_0_8px_rgba(255,255,255,0.18)]"
+      : "dark:opacity-[0.18] dark:saturate-125 dark:group-hover:opacity-[0.28]";
+
+  const imgSizeClass = isCustomPositioned
+    ? "h-full w-full"
+    : "max-h-[78%] max-w-[76%] h-auto w-auto";
+
+  const sharedImgClass = `${imgSizeClass} object-contain object-center opacity-[0.13] blur-[0.3px] saturate-110 transition-all duration-300 ease-out group-hover:scale-[1.06] group-hover:opacity-[0.22] group-hover:blur-0 dark:blur-[0.4px] dark:group-hover:blur-0`;
 
   return (
     <div
       aria-hidden="true"
-      className={`pointer-events-none absolute z-0 select-none ${boxPosition} ${className}`}
+      className={`pointer-events-none absolute z-0 select-none ${wrapperClass}`}
       style={{
         maskImage: maskGradient,
         WebkitMaskImage: maskGradient,
@@ -109,31 +124,36 @@ export function AgencyLogoWatermark({
       <img
         src={`/logos/${slug}.${ext}`}
         alt=""
-        width={168}
-        height={144}
+        width={180}
+        height={140}
         loading="lazy"
-        onLoad={(e) => {
-          const { naturalWidth, naturalHeight } = e.currentTarget;
-          if (naturalHeight > 0) {
-            const wide = naturalWidth / naturalHeight > 1.35;
-            if (wide !== isWide || state.slug !== slug) {
-              setState({ slug, stage, isWide: wide });
-            }
-          }
-        }}
         onError={() =>
           setState({
             slug,
             stage: stage === "png" ? "svg" : "none",
-            isWide: false,
+            darkFailed,
           })
         }
-        className={`h-full w-full object-contain ${
-          isWide ? "object-right-bottom" : "object-center"
-        } opacity-[0.18] blur-[0.8px] saturate-115 transition-all duration-300 ease-out group-hover:scale-[1.07] group-hover:opacity-[0.26] group-hover:blur-[0.3px] dark:opacity-[0.26] dark:blur-[1px] dark:saturate-130 dark:group-hover:opacity-[0.36] dark:group-hover:blur-[0.4px] ${
-          invertInDark ? "dark:invert dark:brightness-125 dark:opacity-[0.28]" : ""
+        className={`${sharedImgClass} ${
+          hasDarkVariant ? "dark:hidden" : darkToneClass
         }`}
       />
+      {hasDarkVariant && (
+        <>
+          {/* eslint-disable-next-line @next/next/no-img-element */}
+          <img
+            src={`/logos/${slug}-dark.png`}
+            alt=""
+            width={180}
+            height={140}
+            loading="lazy"
+            onError={() =>
+              setState({ slug, stage, darkFailed: true })
+            }
+            className={`${sharedImgClass} hidden dark:block dark:opacity-[0.22] dark:saturate-125 dark:group-hover:opacity-[0.32]`}
+          />
+        </>
+      )}
     </div>
   );
 }
