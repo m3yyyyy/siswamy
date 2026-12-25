@@ -16,8 +16,8 @@ import {
   ShieldCheck,
   X,
 } from "lucide-react";
+import DeadlineCard from "@/components/DeadlineCard";
 import {
-  getDeadlineTypeLabel,
   getEducationLabel,
   getInstitutionLabel,
   localizeRequiredDocuments,
@@ -259,26 +259,9 @@ export default function BenefitDetailDrawer({
                     <CalendarClock className="h-3.5 w-3.5 text-amber-500" />
                     <span>{lang === "ms" ? "Tarikh & Kitaran" : "Deadlines & Windows"}</span>
                   </h3>
-                  <div className="mt-2 space-y-2">
+                  <div className="mt-2.5 space-y-2.5">
                     {benefit.deadlines.map((dl, i) => (
-                      <div
-                        key={i}
-                        className="rounded-xl border border-line bg-elevated/50 px-3.5 py-2.5 text-xs"
-                      >
-                        <div className="flex flex-wrap items-center justify-between gap-2">
-                          <span className="font-mono text-[11px] font-semibold uppercase text-ink">
-                            {getDeadlineTypeLabel(dl.type, lang)}
-                          </span>
-                          {(dl.open_date || dl.close_date) && (
-                            <span className="font-mono text-[11px] text-amber-700 dark:text-amber-300">
-                              {dl.open_date ?? (lang === "ms" ? "Dibuka" : "Open")} → {dl.close_date ?? (lang === "ms" ? "Berterusan" : "Ongoing")}
-                            </span>
-                          )}
-                        </div>
-                        <p className="mt-1 text-ink-secondary">
-                          {lang === "ms" ? dl.notes_ms : dl.notes_en}
-                        </p>
-                      </div>
+                      <DeadlineCard key={i} deadline={dl} lang={lang} />
                     ))}
                   </div>
                 </div>

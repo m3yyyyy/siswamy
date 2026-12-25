@@ -1,3 +1,4 @@
+import DeadlineCard from "@/components/DeadlineCard";
 import type { Metadata } from "next";
 import { getStatusLabel } from "@/lib/benefits/i18n";
 import Link from "next/link";
@@ -467,32 +468,16 @@ export default async function BenefitDetailPage({
                     <CalendarClock className="h-4 w-4 text-amber-500" />
                     <span>Deadlines & Intake Windows</span>
                   </h2>
-                  <ul className="space-y-2 text-xs">
+                  <div className="space-y-2.5">
                     {benefit.deadlines.map((d, idx) => (
-                      <li
+                      <DeadlineCard
                         key={idx}
-                        className="rounded-xl border border-line bg-elevated/45 p-3.5 text-ink-secondary"
-                      >
-                        <p className="font-mono text-[11px] font-bold uppercase text-ink">
-                          {d.type.replaceAll("_", " ")}
-                          {d.close_date ? ` · Closes ${d.close_date}` : ""}
-                          {d.relative_days_limit
-                            ? ` · Within ${d.relative_days_limit} days of registration`
-                            : ""}
-                        </p>
-                        {d.typical_months.length > 0 && (
-                          <p className="mt-1 text-[11px] font-semibold text-emerald-700 dark:text-emerald-400">
-                            Typical months:{" "}
-                            {d.typical_months
-                              .map((m) => MONTH_NAMES[m - 1] ?? String(m))
-                              .join(", ")}
-                          </p>
-                        )}
-                        <p className="mt-1 text-ink-secondary">{d.notes_en}</p>
-                        <p className="mt-0.5 text-ink-muted">{d.notes_ms}</p>
-                      </li>
+                        deadline={d}
+                        lang="en"
+                        showBilingualNotes
+                      />
                     ))}
-                  </ul>
+                  </div>
                 </div>
               )}
             </section>
