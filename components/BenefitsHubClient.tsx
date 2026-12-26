@@ -34,6 +34,7 @@ import FreshieHeroCard, {
   useFreshieChecklistData,
 } from "@/components/FreshieHeroCard";
 import MalaysiaCorridorMap from "@/components/MalaysiaCorridorMap";
+import CartographicCorridorMap from "@/components/CartographicCorridorMap";
 import MobileBottomNav, { type MobileNavTab } from "@/components/MobileBottomNav";
 import ProfileDrawer from "@/components/ProfileDrawer";
 import QuickSummaryCard, {
@@ -990,13 +991,13 @@ export default function BenefitsHubClient() {
   const miniOffset = miniCirc - (checklist.pct / 100) * miniCirc;
 
   return (
-    <div className="flex min-h-screen flex-col pb-24 md:pb-12">
-      {/* #1 Flagship Navbar with Live Profile Summary Pill */}
+    <div className="flex min-h-screen flex-col pb-24 lg:pb-0">
+      {/* #1 Full-Width Editorial Navbar with Centered Corridor Bar */}
       <header className="glass-panel sticky top-0 z-30 border-x-0 border-t-0">
-        <div className="mx-auto flex max-w-[1440px] items-center justify-between gap-2 px-4 py-3 sm:px-6">
-          {/* Brand + Verified Schemes */}
-          <div className="flex min-w-0 items-center gap-2.5">
-            <div className="flex h-9 w-9 shrink-0 items-center justify-center rounded-xl bg-indigo-600 bg-linear-to-br from-indigo-600 to-blue-700 text-white shadow-sm dark:from-emerald-500 dark:to-teal-600">
+        <div className="flex w-full items-center justify-between gap-3 px-4 py-2.5 sm:px-6">
+          {/* Left: Brand */}
+          <div className="flex min-w-0 shrink-0 items-center gap-2.5">
+            <div className="flex h-9 w-9 shrink-0 items-center justify-center rounded-xl bg-[#020AFD] text-white shadow-xs dark:bg-[#4F6BFF]">
               <GraduationCap className="h-5 w-5" />
             </div>
             <div className="min-w-0 overflow-hidden">
@@ -1004,17 +1005,101 @@ export default function BenefitsHubClient() {
                 <span className="truncate text-base font-bold tracking-tight text-ink">
                   SiswaMY
                 </span>
-                <span className="hidden rounded-full bg-emerald-500/12 px-2.5 py-0.5 text-[11px] font-semibold text-emerald-700 dark:text-emerald-300 sm:inline-block">
+                <span className="hidden rounded-full bg-[#424E2D]/12 px-2 py-0.5 text-[10px] font-semibold text-[#424E2D] dark:bg-[#8B915C]/20 dark:text-[#CFD5A2] sm:inline-block lg:hidden">
                   {totalCatalog || 83}{" "}
-                  {lang === "ms" ? "Skim Disahkan" : "Verified Schemes"}
+                  {lang === "ms" ? "Skim" : "Schemes"}
                 </span>
               </div>
-              <p className="hidden truncate text-[11px] text-ink-muted lg:block">
+              <p className="hidden truncate text-[11px] text-ink-muted sm:block">
                 {lang === "ms"
-                  ? "Hab Bantuan Negeri, Zakat dan Manfaat Pelajar Malaysia"
+                  ? "Hub Bantuan & Sijil Pelajar Malaysia"
                   : "Malaysian Student Benefits Hub"}
               </p>
             </div>
+          </div>
+
+          {/* Center (Desktop lg+): Centered Inline Corridor Pill */}
+          <div
+            data-header-corridor="true"
+            className="hidden items-center gap-1.5 rounded-full border border-line bg-elevated/75 px-3 py-1.5 shadow-2xs lg:flex"
+          >
+            <span className="hidden text-[11px] font-medium text-ink-muted xl:inline">
+              {lang === "ms" ? "Koridor Anda:" : "Your Corridor:"}
+            </span>
+
+            <label className="inline-flex items-center gap-1 text-xs font-semibold text-ink">
+              <span className="h-2 w-2 shrink-0 rounded-full bg-[#020AFD] dark:bg-[#4F6BFF]" />
+              <select
+                aria-label={lang === "ms" ? "Negeri Asal" : "Home State"}
+                value={profile.home_state}
+                onChange={(e) =>
+                  updateField("home_state", e.target.value as MalaysianState)
+                }
+                className="max-w-[140px] truncate bg-transparent text-xs font-semibold text-ink focus:outline-none cursor-pointer"
+              >
+                {STATE_OPTIONS.map((st) => (
+                  <option key={st.code} value={st.code} className="bg-surface text-ink">
+                    {st.label} ({st.code})
+                  </option>
+                ))}
+              </select>
+            </label>
+
+            <button
+              type="button"
+              onClick={swapStates}
+              title={lang === "ms" ? "Tukar negeri asal & kampus" : "Swap home & campus state"}
+              aria-label={lang === "ms" ? "Tukar negeri asal & kampus" : "Swap home & campus state"}
+              className="inline-flex h-5 w-5 items-center justify-center rounded-full text-ink-muted transition hover:bg-surface hover:text-ink cursor-pointer"
+            >
+              <ArrowLeftRight className="h-3 w-3" />
+            </button>
+
+            <label className="inline-flex items-center gap-1 text-xs font-semibold text-ink">
+              <span className="h-2 w-2 shrink-0 rounded-full bg-[#424E2D] dark:bg-[#8B915C]" />
+              <select
+                aria-label={lang === "ms" ? "Negeri Kampus" : "Campus State"}
+                value={profile.campus_state}
+                onChange={(e) =>
+                  updateField("campus_state", e.target.value as MalaysianState)
+                }
+                className="max-w-[140px] truncate bg-transparent text-xs font-semibold text-ink focus:outline-none cursor-pointer"
+              >
+                {STATE_OPTIONS.map((st) => (
+                  <option key={st.code} value={st.code} className="bg-surface text-ink">
+                    {st.label} ({st.code})
+                  </option>
+                ))}
+              </select>
+            </label>
+
+            <span className="text-ink-muted/50">·</span>
+
+            <select
+              aria-label={lang === "ms" ? "Kategori Pendapatan" : "Income Tier"}
+              value={profile.income_tier}
+              onChange={(e) =>
+                updateField(
+                  "income_tier",
+                  e.target.value as StudentProfile["income_tier"]
+                )
+              }
+              className="bg-transparent font-mono text-xs font-bold text-ink focus:outline-none cursor-pointer"
+            >
+              <option value="B40" className="bg-surface text-ink">B40</option>
+              <option value="M40" className="bg-surface text-ink">M40</option>
+              <option value="T20" className="bg-surface text-ink">T20</option>
+            </select>
+
+            <span className="hidden text-ink-muted/50 xl:inline">·</span>
+
+            <span className="hidden items-center gap-1.5 text-xs font-semibold text-ink xl:inline-flex">
+              <span className="tabular-nums">
+                {loading ? "—" : benefits.length}{" "}
+                {lang === "ms" ? "Padanan Aktif" : "Active Matches"}
+              </span>
+              <span className="h-2 w-2 rounded-full bg-emerald-500" />
+            </span>
           </div>
 
           {/* Right Controls */}
@@ -1022,12 +1107,18 @@ export default function BenefitsHubClient() {
             {/* Compact single-tap EN/BM on mobile */}
             <button
               type="button"
-              onClick={() => { playUiSound("switch"); setLang((prev) => (prev === "en" ? "ms" : "en")); }}
+              onClick={() => {
+                playUiSound("switch");
+                setLang((prev) => (prev === "en" ? "ms" : "en"));
+              }}
               aria-label="Switch language"
               className="inline-flex h-8 items-center justify-center rounded-full border border-line bg-surface px-2.5 text-xs font-bold text-ink shadow-2xs sm:hidden cursor-pointer"
             >
               {lang.toUpperCase()}
             </button>
+
+            <SoundToggle lang={lang} />
+            <ThemeToggle compact />
 
             {/* Segmented EN | BM on sm+ */}
             <div
@@ -1037,10 +1128,13 @@ export default function BenefitsHubClient() {
             >
               <button
                 type="button"
-                onClick={() => { if (lang !== "en") playUiSound("switch"); setLang("en"); }}
+                onClick={() => {
+                  if (lang !== "en") playUiSound("switch");
+                  setLang("en");
+                }}
                 className={`rounded-full px-2.5 py-1 transition cursor-pointer ${
                   lang === "en"
-                    ? "bg-surface text-ink shadow-xs ring-1 ring-line"
+                    ? "bg-[#0B0E08] text-white shadow-xs dark:bg-[#F4F4F2] dark:text-[#0B0E08]"
                     : "text-ink-muted hover:text-ink"
                 }`}
               >
@@ -1048,10 +1142,13 @@ export default function BenefitsHubClient() {
               </button>
               <button
                 type="button"
-                onClick={() => { if (lang !== "ms") playUiSound("switch"); setLang("ms"); }}
+                onClick={() => {
+                  if (lang !== "ms") playUiSound("switch");
+                  setLang("ms");
+                }}
                 className={`rounded-full px-2.5 py-1 transition cursor-pointer ${
                   lang === "ms"
-                    ? "bg-surface text-ink shadow-xs ring-1 ring-line"
+                    ? "bg-[#0B0E08] text-white shadow-xs dark:bg-[#F4F4F2] dark:text-[#0B0E08]"
                     : "text-ink-muted hover:text-ink"
                 }`}
               >
@@ -1059,41 +1156,25 @@ export default function BenefitsHubClient() {
               </button>
             </div>
 
-            <SoundToggle lang={lang} />
-            <ThemeToggle compact />
-
-            <a
-              href="https://t.me/siswamy_reminders_bot"
-              target="_blank"
-              rel="noopener noreferrer"
-              className="hidden items-center gap-1.5 rounded-full border border-line bg-surface px-3 py-1.5 text-xs font-medium text-ink-secondary transition hover:border-sky-500/40 hover:text-ink xl:inline-flex"
-            >
-              <Send className="h-3.5 w-3.5 text-sky-500" />
-              <span>@siswamy_reminders_bot</span>
-            </a>
-
-            {/* Live Profile Summary Pill */}
+            {/* Profile Drawer Button */}
             <button
               type="button"
               onClick={() => setProfileDrawerOpen(true)}
               aria-label="Edit student profile"
-              className="inline-flex h-8 w-8 items-center justify-center rounded-full border border-line-strong bg-surface text-xs font-semibold text-ink shadow-2xs transition hover:border-indigo-500/50 md:h-auto md:w-auto md:gap-1.5 md:px-3 md:py-1.5 cursor-pointer"
+              title={`${shortEdu} · ${shortInst} · ${profile.income_tier}`}
+              className="inline-flex h-8 w-8 items-center justify-center rounded-full border border-line-strong bg-surface text-xs font-semibold text-ink shadow-2xs transition hover:border-[#020AFD]/50 cursor-pointer"
             >
-              <UserRound className="h-3.5 w-3.5 text-indigo-600 dark:text-indigo-400" />
-              <span className="hidden md:inline">
-                {shortEdu} · {shortInst} · {profile.income_tier} ·{" "}
-                {profile.home_state} ⇄ {profile.campus_state}
-              </span>
+              <UserRound className="h-4 w-4 text-[#020AFD] dark:text-[#7E96FF]" />
             </button>
           </div>
         </div>
       </header>
 
-      <main className="mx-auto w-full max-w-[1440px] flex-1 px-4 pt-4 sm:px-6 sm:pt-6">
+      <main className="mx-auto w-full max-w-[1440px] flex-1 px-4 pt-4 sm:px-6 sm:pt-6 lg:max-w-none lg:px-0 lg:pt-0">
         {/* Instant Inline Corridor Bar (1-Tap Home -> Campus + Income Tier) */}
         <section
           data-corridor-bar="true"
-          className="mb-4 flex flex-wrap items-center justify-between gap-2.5 rounded-2xl border border-line bg-surface/95 px-3.5 py-2.5 shadow-xs backdrop-blur-xs"
+          className="mb-4 flex flex-wrap items-center justify-between gap-2.5 rounded-2xl border border-line bg-surface/95 px-3.5 py-2.5 shadow-xs backdrop-blur-xs lg:hidden"
         >
           <div className="flex flex-wrap items-center gap-2">
             <span className="hidden text-[11px] font-semibold text-ink-muted sm:inline">
@@ -1331,16 +1412,15 @@ export default function BenefitsHubClient() {
           />
         </section>
 
-        {/* Desktop Split-Screen Map-First Workspace (lg+) */}
-        <div className="lg:grid lg:grid-cols-12 lg:items-start lg:gap-6">
-          {/* Left Sticky Malaysia Corridor Map + Floating Charcoal Quick Summary */}
+        {/* Desktop Full-Bleed Split-Screen Map-First Workspace (lg+) */}
+        <div className="lg:flex lg:min-h-[calc(100vh-58px)] lg:items-start">
+          {/* Left Sticky Full-Bleed Cartographic Map + Floating Charcoal Quick Summary */}
           <aside
             ref={mapSectionRef}
-            className="hidden lg:sticky lg:top-20 lg:col-span-5 lg:block"
+            className="hidden lg:sticky lg:top-[58px] lg:block lg:h-[calc(100vh-58px)] lg:w-[46%] lg:shrink-0 lg:border-r lg:border-line xl:w-[45%]"
           >
-            <div className="relative flex h-[calc(100vh-6.25rem)] min-h-[620px] max-h-[840px] flex-col overflow-hidden rounded-3xl border border-line bg-[#F7F6F2] shadow-xs dark:bg-[#0E110C]">
-              <MalaysiaCorridorMap
-                splitPane
+            <div className="relative h-full w-full overflow-hidden">
+              <CartographicCorridorMap
                 profile={profile}
                 onChangeHome={(state: MalaysianState) =>
                   updateField("home_state", state)
@@ -1355,8 +1435,8 @@ export default function BenefitsHubClient() {
                 onSelectBenefit={setSelectedBenefit}
               />
 
-              <div className="pointer-events-none absolute inset-x-4 bottom-4 z-20 flex justify-center">
-                <div className="pointer-events-auto w-full max-w-[370px]">
+              <div className="pointer-events-none absolute inset-x-4 bottom-5 z-20 flex justify-center">
+                <div className="pointer-events-auto w-full max-w-[365px]">
                   <QuickSummaryCard
                     variant="floatingDark"
                     benefits={benefits}
@@ -1379,7 +1459,7 @@ export default function BenefitsHubClient() {
           </aside>
 
           {/* Right Scrollable Benefits & Certs Explorer */}
-          <div className="min-w-0 lg:col-span-7">
+          <div className="min-w-0 lg:flex-1 lg:px-7 lg:py-5">
             <div className="hidden lg:mb-3 lg:flex lg:items-center lg:justify-between lg:gap-3">
               <h1 className="text-lg font-bold tracking-tight text-ink">
                 {activeView === "checklist"
@@ -1978,10 +2058,7 @@ export default function BenefitsHubClient() {
           </section>
         )}
 
-          </div>
-        </div>
-
-        {/* Footer */}
+            {/* Footer */}
         <footer className="mt-10 flex flex-wrap items-center justify-between gap-3 border-t border-line pt-6 text-[11px] text-ink-muted">
           <div className="flex items-center gap-2">
             <span className="h-1.5 w-1.5 rounded-full bg-emerald-500" />
@@ -2012,7 +2089,9 @@ export default function BenefitsHubClient() {
               Admin Triage
             </Link>
           </div>
-        </footer>
+            </footer>
+          </div>
+        </div>
       </main>
 
       {/* Modals, Drawers & Mobile PWA Nav */}

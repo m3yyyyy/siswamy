@@ -53,6 +53,11 @@ export function calculateStackableSummary(
   let majorAidCount = 0;
 
   for (const b of benefits) {
+    if (b.category === "CERTIFICATIONS_UPSKILLING") {
+      // Certs & exam vouchers are highlighted separately so cash aid stays realistic
+      continue;
+    }
+
     if (b.slug === "ptptn-wpp-first-class") {
       // Count RM1,500 WPP cash advance toward stackable aid; loan counts as major aid
       stackableRm += 1500;
@@ -67,9 +72,18 @@ export function calculateStackableSummary(
 
     if (isMajorExclusive) {
       majorAidCount += 1;
-    } else {
-      stackableRm += b.estimated_value_rm || 0;
+      continue;
     }
+
+    // Exclude non-cash enterprise software licenses (e.g. CAD/3D suites) from cash total
+    if (
+      b.category === "TECH_CLOUD_AI_PERKS" &&
+      (b.estimated_value_rm || 0) >= 1500
+    ) {
+      continue;
+    }
+
+    stackableRm += b.estimated_value_rm || 0;
   }
 
   return {
