@@ -40,7 +40,6 @@ export default function AgencyLogo({
   });
 
   const stage = state.slug === slug ? state.stage : "png";
-  const whiteOnTransparent = /yayasan-peneraju/i.test(slug);
   const boxSize = size === "sm" ? "h-6 w-6 rounded-md" : "h-9 w-9 rounded-full";
   const imgDim = size === "sm" ? 18 : 28;
 
@@ -60,9 +59,9 @@ export default function AgencyLogo({
 
   return (
     <span
-      className={`flex ${boxSize} shrink-0 items-center justify-center overflow-hidden border border-line ${
-        whiteOnTransparent ? "bg-[#0B0E08]" : "bg-white"
-      } ${size === "sm" ? "p-0.5" : "p-1"} shadow-2xs`}
+      className={`flex ${boxSize} shrink-0 items-center justify-center overflow-hidden border border-line bg-white ${
+        size === "sm" ? "p-0.5" : "p-1"
+      } shadow-2xs`}
     >
       {/* eslint-disable-next-line @next/next/no-img-element */}
       <img
@@ -104,9 +103,8 @@ export function AgencyLogoWatermark({
 
   const ext = stage === "png" ? "png" : "svg";
   const hasDarkVariant = /ktm/i.test(slug) && stage === "png" && !darkFailed;
-  const whiteOnTransparent = /yayasan-peneraju/i.test(slug);
   const invertInDark = /github|freecodecamp|unity|autodesk/i.test(slug);
-  const boostDarkNavy = /mysiswa|sara|mykasih|mcmc/i.test(slug);
+  const boostDarkNavy = /mysiswa|sara|mykasih|mcmc|micpa|yayasan-peneraju|nida|maidam/i.test(slug);
 
   const isCustomPositioned = Boolean(className.trim());
   const wrapperClass = isCustomPositioned
@@ -116,9 +114,7 @@ export function AgencyLogoWatermark({
   const maskGradient =
     "radial-gradient(ellipse at center, rgba(0,0,0,1) 74%, rgba(0,0,0,0.82) 90%, rgba(0,0,0,0) 100%)";
 
-  const toneClass = whiteOnTransparent
-    ? "invert brightness-0 opacity-[0.14] group-hover:opacity-[0.24] dark:invert-0 dark:brightness-100 dark:opacity-[0.20] dark:group-hover:opacity-[0.30]"
-    : invertInDark
+  const toneClass = invertInDark
       ? "opacity-[0.16] group-hover:opacity-[0.26] dark:invert dark:brightness-125 dark:opacity-[0.20] dark:group-hover:opacity-[0.28]"
       : boostDarkNavy
         ? "opacity-[0.17] group-hover:opacity-[0.26] dark:brightness-145 dark:contrast-110 dark:saturate-140 dark:opacity-[0.24] dark:group-hover:opacity-[0.34]"

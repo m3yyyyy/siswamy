@@ -174,6 +174,7 @@ function buildStatesFeatureCollection(
         code,
         isActive: code === homeState || code === campusState ? 1 : 0,
         isHovered: code === hoveredState ? 1 : 0,
+        isEnclave: code === "WPKL" || code === "WPPJ" || code === "WPLB" ? 1 : 0,
       },
       geometry: {
         type: "Point" as const,
@@ -565,7 +566,9 @@ export default function CartographicCorridorMap(
                   0,
                   ["==", ["get", "isHovered"], 1],
                   0.95,
-                  0.55,
+                  ["==", ["get", "isEnclave"], 1],
+                  0,
+                  0.45,
                 ],
                 "circle-stroke-color": darkNow ? "#0E110C" : "#FFFFFF",
                 "circle-stroke-width": [

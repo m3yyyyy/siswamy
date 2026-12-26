@@ -7,7 +7,7 @@
   --bg-canvas: #f4f4f2;
   --bg-surface: #ffffff;
   --bg-elevated: #eae8e1;
-  --bg-glass: rgba(255, 255, 255, 0.86);
+  --bg-glass: rgba(255, 255, 255, 0.96);
   --border-subtle: rgba(11, 14, 8, 0.09);
   --border-strong: rgba(11, 14, 8, 0.18);
   --text-primary: #0b0e08;
@@ -24,7 +24,7 @@
   --bg-canvas: #0b0e08;
   --bg-surface: #131610;
   --bg-elevated: #1c2018;
-  --bg-glass: rgba(19, 22, 16, 0.84);
+  --bg-glass: rgba(19, 22, 16, 0.95);
   --border-subtle: rgba(255, 255, 255, 0.09);
   --border-strong: rgba(255, 255, 255, 0.18);
   --text-primary: #f4f4f2;

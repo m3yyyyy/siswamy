@@ -10,6 +10,7 @@ import {
   Award,
   Bookmark,
   CheckCircle2,
+  ChevronDown,
   Clock,
   CalendarClock,
   Coins,
@@ -1021,21 +1022,25 @@ export default function BenefitsHubClient() {
           {/* Center (Desktop lg+): Centered Inline Corridor Pill */}
           <div
             data-header-corridor="true"
-            className="hidden items-center gap-1.5 rounded-full border border-line bg-elevated/75 px-3 py-1.5 shadow-2xs lg:flex"
+            className="hidden items-center gap-1.5 rounded-full border border-line bg-elevated/85 px-3 py-1.5 shadow-2xs lg:flex"
           >
             <span className="hidden text-[11px] font-medium text-ink-muted xl:inline">
               {lang === "ms" ? "Koridor Anda:" : "Your Corridor:"}
             </span>
 
-            <label className="inline-flex items-center gap-1 text-xs font-semibold text-ink">
+            <label className="relative inline-flex items-center gap-1.5 rounded-full px-1.5 py-0.5 text-xs font-semibold text-ink transition hover:bg-surface/80 cursor-pointer">
               <span className="h-2 w-2 shrink-0 rounded-full bg-[#020AFD] dark:bg-[#4F6BFF]" />
+              <span className="whitespace-nowrap">
+                {getStateName(profile.home_state)} ({profile.home_state})
+              </span>
+              <ChevronDown className="h-3 w-3 shrink-0 text-ink-muted" />
               <select
                 aria-label={lang === "ms" ? "Negeri Asal" : "Home State"}
                 value={profile.home_state}
                 onChange={(e) =>
                   updateField("home_state", e.target.value as MalaysianState)
                 }
-                className="max-w-[140px] truncate bg-transparent text-xs font-semibold text-ink focus:outline-none cursor-pointer"
+                className="absolute inset-0 h-full w-full cursor-pointer opacity-0"
               >
                 {STATE_OPTIONS.map((st) => (
                   <option key={st.code} value={st.code} className="bg-surface text-ink">
@@ -1055,15 +1060,19 @@ export default function BenefitsHubClient() {
               <ArrowLeftRight className="h-3 w-3" />
             </button>
 
-            <label className="inline-flex items-center gap-1 text-xs font-semibold text-ink">
+            <label className="relative inline-flex items-center gap-1.5 rounded-full px-1.5 py-0.5 text-xs font-semibold text-ink transition hover:bg-surface/80 cursor-pointer">
               <span className="h-2 w-2 shrink-0 rounded-full bg-[#424E2D] dark:bg-[#8B915C]" />
+              <span className="whitespace-nowrap">
+                {getStateName(profile.campus_state)} ({profile.campus_state})
+              </span>
+              <ChevronDown className="h-3 w-3 shrink-0 text-ink-muted" />
               <select
                 aria-label={lang === "ms" ? "Negeri Kampus" : "Campus State"}
                 value={profile.campus_state}
                 onChange={(e) =>
                   updateField("campus_state", e.target.value as MalaysianState)
                 }
-                className="max-w-[140px] truncate bg-transparent text-xs font-semibold text-ink focus:outline-none cursor-pointer"
+                className="absolute inset-0 h-full w-full cursor-pointer opacity-0"
               >
                 {STATE_OPTIONS.map((st) => (
                   <option key={st.code} value={st.code} className="bg-surface text-ink">
@@ -1075,21 +1084,25 @@ export default function BenefitsHubClient() {
 
             <span className="text-ink-muted/50">·</span>
 
-            <select
-              aria-label={lang === "ms" ? "Kategori Pendapatan" : "Income Tier"}
-              value={profile.income_tier}
-              onChange={(e) =>
-                updateField(
-                  "income_tier",
-                  e.target.value as StudentProfile["income_tier"]
-                )
-              }
-              className="bg-transparent font-mono text-xs font-bold text-ink focus:outline-none cursor-pointer"
-            >
-              <option value="B40" className="bg-surface text-ink">B40</option>
-              <option value="M40" className="bg-surface text-ink">M40</option>
-              <option value="T20" className="bg-surface text-ink">T20</option>
-            </select>
+            <label className="relative inline-flex items-center gap-0.5 rounded-full px-1.5 py-0.5 font-mono text-xs font-bold text-ink transition hover:bg-surface/80 cursor-pointer">
+              <span>{profile.income_tier}</span>
+              <ChevronDown className="h-3 w-3 shrink-0 text-ink-muted" />
+              <select
+                aria-label={lang === "ms" ? "Kategori Pendapatan" : "Income Tier"}
+                value={profile.income_tier}
+                onChange={(e) =>
+                  updateField(
+                    "income_tier",
+                    e.target.value as StudentProfile["income_tier"]
+                  )
+                }
+                className="absolute inset-0 h-full w-full cursor-pointer opacity-0"
+              >
+                <option value="B40" className="bg-surface text-ink">B40</option>
+                <option value="M40" className="bg-surface text-ink">M40</option>
+                <option value="T20" className="bg-surface text-ink">T20</option>
+              </select>
+            </label>
 
             <span className="hidden text-ink-muted/50 xl:inline">·</span>
 
