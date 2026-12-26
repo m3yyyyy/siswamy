@@ -34,7 +34,6 @@ import FreshieChecklistTab from "@/components/FreshieChecklistTab";
 import FreshieHeroCard, {
   useFreshieChecklistData,
 } from "@/components/FreshieHeroCard";
-import MalaysiaCorridorMap from "@/components/MalaysiaCorridorMap";
 import CartographicCorridorMap from "@/components/CartographicCorridorMap";
 import MobileBottomNav, { type MobileNavTab } from "@/components/MobileBottomNav";
 import ProfileDrawer from "@/components/ProfileDrawer";
@@ -1208,7 +1207,7 @@ export default function BenefitsHubClient() {
             </span>
 
             <label className="inline-flex items-center gap-1.5 rounded-xl border border-line bg-elevated/70 px-2.5 py-1.5 text-xs font-semibold text-ink transition focus-within:border-indigo-500/50">
-              <span className="h-2 w-2 shrink-0 rounded-full bg-rose-500" />
+              <span className="h-2 w-2 shrink-0 rounded-full bg-[#020AFD] dark:bg-[#4F6BFF]" />
               <span className="sr-only">
                 {lang === "ms" ? "Negeri Asal" : "Home State"}
               </span>
@@ -1239,7 +1238,7 @@ export default function BenefitsHubClient() {
             </button>
 
             <label className="inline-flex items-center gap-1.5 rounded-xl border border-line bg-elevated/70 px-2.5 py-1.5 text-xs font-semibold text-ink transition focus-within:border-indigo-500/50">
-              <span className="h-2 w-2 shrink-0 rounded-full bg-amber-400" />
+              <span className="h-2 w-2 shrink-0 rounded-full bg-[#424E2D] dark:bg-[#8B915C]" />
               <span className="sr-only">
                 {lang === "ms" ? "Negeri Kampus" : "Campus State"}
               </span>
@@ -1301,31 +1300,10 @@ export default function BenefitsHubClient() {
           </div>
         </section>
 
-        {/* #7 Mobile Compact Above-the-Fold Summary Strip (< md) */}
+        {/* #7 Mobile TheTrail Charcoal Summary Strip + Interactive MapLibre Map (< md) */}
         <section className="space-y-3 md:hidden">
-          <div className="flex items-center justify-between gap-2 text-xs">
-            <button
-              type="button"
-              onClick={() => setProfileDrawerOpen(true)}
-              className="font-bold text-ink cursor-pointer"
-            >
-              {lang === "ms" ? "Asal:" : "Home:"}{" "}
-              <span className="text-indigo-600 dark:text-indigo-400">
-                {profile.home_state}
-              </span>{" "}
-              ⇄ {lang === "ms" ? "Kampus:" : "Campus:"}{" "}
-              <span className="text-indigo-600 dark:text-indigo-400">
-                {profile.campus_state}
-              </span>
-            </button>
-            <span className="font-medium text-ink-muted">
-              {loading ? "—" : benefits.length}{" "}
-              {lang === "ms" ? "Padanan" : "Eligible Matches"}
-            </span>
-          </div>
-
-          <div className="flex items-center justify-between gap-3 rounded-2xl border border-line bg-surface px-4 py-3 shadow-xs">
-            {/* Mini Ring + Cash Headline */}
+          <div className="flex items-center justify-between gap-3 rounded-2xl border border-white/12 bg-[#0B0E08] px-4 py-3 text-[#F4F4F2] shadow-md">
+            {/* Mini Cobalt Ring + Grounded Cash Headline */}
             <div className="flex items-center gap-3">
               <button
                 type="button"
@@ -1340,7 +1318,7 @@ export default function BenefitsHubClient() {
                     r={miniRadius}
                     fill="none"
                     strokeWidth="3.5"
-                    className="stroke-slate-200 dark:stroke-slate-800"
+                    stroke="rgba(255,255,255,0.16)"
                   />
                   <circle
                     cx="19"
@@ -1349,23 +1327,23 @@ export default function BenefitsHubClient() {
                     fill="none"
                     strokeWidth="3.5"
                     strokeLinecap="round"
-                    stroke="#10b981"
+                    stroke="#6C8CFF"
                     strokeDasharray={miniCirc}
                     strokeDashoffset={miniOffset}
                   />
                 </svg>
-                <span className="absolute font-mono text-[10px] font-bold text-ink">
+                <span className="absolute font-mono text-[10px] font-bold text-white">
                   {checklist.completedCount}/{checklist.totalCount}
                 </span>
               </button>
 
               <div>
-                <p className="font-mono text-lg font-bold leading-tight text-emerald-600 dark:text-emerald-400">
+                <p className="font-mono text-lg font-extrabold leading-tight tracking-tight text-[#6C8CFF]">
                   {loading
                     ? "RM—"
-                    : `RM${Math.round(stackableSummary.stackableRm).toLocaleString("en-MY")}+`}
+                    : `RM ${Math.round(stackableSummary.stackableRm).toLocaleString("en-MY")}+`}
                 </p>
-                <p className="text-[11px] text-ink-muted">
+                <p className="text-[11px] text-white/70">
                   {lang === "ms"
                     ? "Tunai & Bantuan Boleh Digabung"
                     : "Stackable Cash & Aid"}
@@ -1376,10 +1354,10 @@ export default function BenefitsHubClient() {
             <button
               type="button"
               onClick={() => setMobileMapOpen((prev) => !prev)}
-              className={`inline-flex items-center gap-1 rounded-full border px-2.5 py-1.5 text-[11px] font-semibold transition cursor-pointer ${
+              className={`inline-flex items-center gap-1.5 rounded-full border px-3 py-1.5 text-[11px] font-semibold transition cursor-pointer ${
                 mobileMapOpen
-                  ? "border-indigo-500/40 bg-indigo-500/12 text-indigo-700 dark:text-indigo-300"
-                  : "border-line bg-elevated/70 text-ink-secondary"
+                  ? "border-[#4F6BFF] bg-[#020AFD] text-white shadow-xs"
+                  : "border-white/18 bg-white/10 text-white hover:bg-white/16"
               }`}
             >
               <MapPin className="h-3.5 w-3.5" />
@@ -1395,8 +1373,10 @@ export default function BenefitsHubClient() {
                 animate={{ opacity: 1, y: 0 }}
                 exit={{ opacity: 0, y: -8 }}
                 transition={{ duration: 0.2, ease: [0.16, 1, 0.3, 1] }}
+                className="h-[340px] w-full overflow-hidden rounded-2xl border border-line shadow-sm"
               >
-                <MalaysiaCorridorMap
+                <CartographicCorridorMap
+                  compact
                   profile={profile}
                   onChangeHome={(state: MalaysianState) =>
                     updateField("home_state", state)

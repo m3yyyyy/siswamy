@@ -27,6 +27,7 @@ interface CartographicCorridorMapProps {
   lang: "en" | "ms";
   benefits?: MatchedBenefit[];
   onSelectBenefit?: (benefit: MatchedBenefit) => void;
+  compact?: boolean;
 }
 
 const STATE_COORDS: Record<MalaysianState, [number, number]> = {
@@ -394,7 +395,17 @@ function createPinMarkerElement(
 export default function CartographicCorridorMap(
   props: CartographicCorridorMapProps
 ) {
-  const { profile, onChangeHome, onChangeCampus, onSwapStates, lang } = props;
+  const {
+    profile,
+    onChangeHome,
+    onChangeCampus,
+    onSwapStates,
+    lang,
+    compact = false,
+  } = props;
+  const boundsPadding = compact
+    ? { top: 48, bottom: 22, left: 14, right: 14 }
+    : { top: 52, bottom: 190, left: 20, right: 20 };
   const containerRef = useRef<HTMLDivElement>(null);
   const mapRef = useRef<MapLibreMap | null>(null);
   const markersRef = useRef<MapLibreMarker[]>([]);
@@ -477,7 +488,7 @@ export default function CartographicCorridorMap(
           style: "https://tiles.openfreemap.org/styles/positron",
           bounds: INITIAL_BOUNDS,
           fitBoundsOptions: {
-            padding: { top: 52, bottom: 190, left: 20, right: 20 },
+            padding: boundsPadding,
           },
           minZoom: 3.8,
           maxZoom: 9.5,
@@ -765,7 +776,7 @@ export default function CartographicCorridorMap(
 
   function handleResetView() {
     mapRef.current?.fitBounds(INITIAL_BOUNDS, {
-      padding: { top: 52, bottom: 190, left: 20, right: 20 },
+      padding: boundsPadding,
       duration: 380,
     });
   }
