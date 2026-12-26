@@ -5,7 +5,7 @@ export default function manifest(): MetadataRoute.Manifest {
     name: "SiswaMY Benefits Hub",
     short_name: "SiswaMY",
     description:
-      "Malaysian student grants, Zakat, transit passes, .edu.my perks, and offline HEAL 15555 / NSRC 997 support.",
+      "Malaysian student grants, Zakat, transit passes, .edu.my perks and offline HEAL 15555 / NSRC 997 support.",
     start_url: "/",
     display: "standalone",
     background_color: "#f8fafc",

@@ -85,7 +85,7 @@ export default function OpenGraphImage() {
               lineHeight: 1.4,
             }}
           >
-            Match federal aid, all 14 state IPT grants, transit passes, and
+            Match federal aid, all 14 state IPT grants, transit passes and
             .edu.my discounts — plus offline HEAL 15555 & NSRC 997 support.
           </div>
         </div>
