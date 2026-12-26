@@ -6,6 +6,7 @@ import { AnimatePresence, motion } from "motion/react";
 import {
   AlertTriangle,
   ArrowLeft,
+  Award,
   Bookmark,
   CalendarClock,
   Coins,
@@ -140,6 +141,7 @@ type CategoryGroup =
   | "TRANSIT"
   | "SCHOLARSHIPS"
   | "TECH_LEARNING"
+  | "CERTIFICATIONS"
   | "EMERGENCY"
   | "CLOSING";
 
@@ -155,6 +157,7 @@ const QUICK_SEARCH_CHIPS: Array<{
   { label: "MyRapid", query: "Rapid" },
   { label: "MAIK Kelantan", query: "MAIK" },
   { label: "Tech Perks", group: "TECH_LEARNING" },
+  { label: "Free Certs", group: "CERTIFICATIONS" },
 ];
 
 const EAST_MALAYSIA = new Set<MalaysianState>(["SBH", "SWK", "WPLB"]);
@@ -187,6 +190,8 @@ function matchesCategoryGroup(
         b.category === "DEVICES_CONNECTIVITY" ||
         b.category === "RETAIL_STREAMING_LEISURE"
       );
+    case "CERTIFICATIONS":
+      return b.category === "CERTIFICATIONS_UPSKILLING";
     case "EMERGENCY":
       return (
         b.is_emergency_resource || b.category === "HEALTH_MENTAL_SCAM_SAFETY"
@@ -237,6 +242,11 @@ function getMatchReasonTags(
   ) {
     tags.push(lang === "ms" ? "Keutamaan B40" : "B40 Priority");
   } else if (
+    benefit.category === "CERTIFICATIONS_UPSKILLING" &&
+    tags.length === 0
+  ) {
+    tags.push(lang === "ms" ? "Sijil Industri" : "Industry Cert");
+  } else if (
     benefit.category === "TECH_CLOUD_AI_PERKS" &&
     profile.has_edu_email
   ) {
@@ -285,6 +295,9 @@ function getCardCtaLabel(benefit: MatchedBenefit, lang: "en" | "ms"): string {
     benefit.category === "RETAIL_STREAMING_LEISURE"
   ) {
     return lang === "ms" ? "Tebus Manfaat" : "Claim Perk";
+  }
+  if (benefit.category === "CERTIFICATIONS_UPSKILLING") {
+    return lang === "ms" ? "Lihat Sijil" : "View Cert";
   }
   if (benefit.category === "FINANCING_SCHOLARSHIPS_TAX") {
     return lang === "ms" ? "Semak Biasiswa" : "Check Scholarship";
@@ -562,6 +575,7 @@ export default function BenefitsHubClient() {
       "TRANSIT",
       "SCHOLARSHIPS",
       "TECH_LEARNING",
+      "CERTIFICATIONS",
       "EMERGENCY",
       "CLOSING",
     ];
@@ -571,6 +585,7 @@ export default function BenefitsHubClient() {
       TRANSIT: 0,
       SCHOLARSHIPS: 0,
       TECH_LEARNING: 0,
+      CERTIFICATIONS: 0,
       EMERGENCY: 0,
       CLOSING: 0,
     };
@@ -658,7 +673,7 @@ export default function BenefitsHubClient() {
                   SiswaMY
                 </span>
                 <span className="hidden rounded-full bg-emerald-500/12 px-2.5 py-0.5 text-[11px] font-semibold text-emerald-700 dark:text-emerald-300 sm:inline-block">
-                  {totalCatalog || 57}{" "}
+                  {totalCatalog || 74}{" "}
                   {lang === "ms" ? "Skim Disahkan" : "Verified Schemes"}
                 </span>
               </div>
@@ -907,8 +922,8 @@ export default function BenefitsHubClient() {
               }}
               placeholder={
                 lang === "ms"
-                  ? `Cari ${totalCatalog || 57} bantuan, geran, zakat atau subsidi...`
-                  : `Search ${totalCatalog || 57} benefits, grants, subsidies...`
+                  ? `Cari ${totalCatalog || 74} bantuan, geran, zakat atau subsidi...`
+                  : `Search ${totalCatalog || 74} benefits, grants, subsidies...`
               }
               className="w-full bg-transparent text-sm text-ink placeholder:text-ink-muted focus:outline-none"
             />
@@ -1056,6 +1071,14 @@ export default function BenefitsHubClient() {
                             ? "Teknologi & Ilmu"
                             : "Tech & Learning",
                         Icon: Laptop,
+                      },
+                      {
+                        id: "CERTIFICATIONS",
+                        label:
+                          lang === "ms"
+                            ? "Sijil & Kemahiran"
+                            : "Certifications",
+                        Icon: Award,
                       },
                     ] as const
                   ).map(({ id, label, Icon }) => {

@@ -88,7 +88,7 @@ export function AgencyLogoWatermark({
 
   const ext = stage === "png" ? "png" : "svg";
   const hasDarkVariant = /ktm/i.test(slug) && stage === "png" && !darkFailed;
-  const invertInDark = /github/i.test(slug);
+  const invertInDark = /github|freecodecamp/i.test(slug);
   const boostDarkNavy = /mysiswa|sara|mykasih|mcmc/i.test(slug);
 
   const isCustomPositioned = Boolean(className.trim());

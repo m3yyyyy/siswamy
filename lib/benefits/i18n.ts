@@ -142,6 +142,8 @@ export function getDeadlineTypeLabel(type: string, lang: "en" | "ms"): string {
     SEASONAL: { en: "Seasonal Intake", ms: "Pengambilan Bermusim" },
     INTAKE_BASED: { en: "By University Intake", ms: "Ikut Kemasukan Universiti" },
     ANNOUNCED: { en: "Announced Periodically", ms: "Diumumkan Secara Berkala" },
+    QUARTERLY_QUOTA: { en: "Quarterly Quota", ms: "Kuota Suku Tahunan" },
+    WAITLIST_ROLLING: { en: "Rolling Waitlist", ms: "Senarai Menunggu Berkala" },
   };
   if (map[key]) return map[key][lang];
   return key
@@ -175,6 +177,11 @@ const VERIFICATION_METHOD_LABELS: Record<string, { en: string; ms: string }> = {
   MYKAD: { en: "MyKad", ms: "MyKad" },
   EDU_EMAIL: { en: ".edu.my Email", ms: "Emel .edu.my" },
   PHONE: { en: "Phone Helpline", ms: "Talian Telefon" },
+  MYDIGITAL_ID: { en: "MyDigital ID", ms: "MyDigital ID" },
+  SHEERID: { en: "SheerID Student Verification", ms: "Pengesahan Pelajar SheerID" },
+  GITHUB_PACK: { en: "GitHub Student Pack", ms: "Pek Pelajar GitHub" },
+  FREE_ACCOUNT: { en: "Free Online Account", ms: "Akaun Dalam Talian Percuma" },
+  UNIVERSITY_PARTNER: { en: "Partner University", ms: "Universiti Rakan Kongsi" },
 };
 
 export function localizeVerificationMethod(

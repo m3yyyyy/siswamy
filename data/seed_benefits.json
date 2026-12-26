@@ -1,8 +1,8 @@
 {
   "metadata": {
-    "generated_at": "2026-12-24",
+    "generated_at": "2026-12-27",
     "version": "1.0.0",
-    "total_benefits": 57,
+    "total_benefits": 74,
     "notes": "Fresh local base seed for SiswaMY Benefits Hub. Verify exact annual caps and intake windows on official portals."
   },
   "benefits": [
@@ -5895,6 +5895,1784 @@
         "Sijil Lahir",
         "Sijil Berhenti Sekolah",
         "Bukti Pendapatan & MyKad Penjamin"
+      ]
+    },
+    {
+      "slug": "rakyat-digital-coursera-pass",
+      "category": "CERTIFICATIONS_UPSKILLING",
+      "provider_name": "Rakyat Digital (Kementerian Digital)",
+      "provider_type": "FEDERAL",
+      "title_en": "Rakyat Digital Global Learning Pass (3-Month Free Coursera)",
+      "title_ms": "Pas Pembelajaran Global Rakyat Digital (3 Bulan Coursera Percuma)",
+      "summary_en": "Government-funded 3-month Coursera pass for Malaysians covering 10,000+ courses and industry certificates from Google, IBM, Meta, and Yale across AI, Cloud, Data, and Cybersecurity.",
+      "summary_ms": "Pas Coursera percuma selama 3 bulan tajaan kerajaan untuk rakyat Malaysia merangkumi 10,000+ kursus dan sijil industri daripada Google, IBM, Meta, dan Yale dalam AI, Awan, Data, dan Keselamatan Siber.",
+      "value_highlight": "3 Months Free Coursera",
+      "value_highlight_ms": "3 Bulan Coursera Percuma",
+      "estimated_value_rm": 750,
+      "application_steps": [
+        {
+          "step_en": "Register on rakyatdigital.gov.my and log in using your MyDigital ID.",
+          "step_ms": "Daftar di rakyatdigital.gov.my dan log masuk menggunakan MyDigital ID anda."
+        },
+        {
+          "step_en": "Join the Global Learning Pass waitlist and wait for your Coursera invite email.",
+          "step_ms": "Sertai senarai menunggu Pas Pembelajaran Global dan tunggu e-mel jemputan Coursera."
+        },
+        {
+          "step_en": "Accept the invite using the same email and complete the mandatory 'Understanding Digital Transformation' course within 14 days to keep your 3-month access active.",
+          "step_ms": "Terima jemputan menggunakan e-mel sama dan tamatkan kursus wajib 'Understanding Digital Transformation' dalam 14 hari untuk mengekalkan akses 3 bulan."
+        }
+      ],
+      "required_documents": [
+        "MyDigital ID",
+        "Active Personal Email"
+      ],
+      "required_documents_ms": [
+        "MyDigital ID",
+        "Emel Peribadi Aktif"
+      ],
+      "official_url": "https://rakyatdigital.gov.my/",
+      "verification_method": "MYDIGITAL_ID",
+      "warnings_en": "25,000-license rolling waitlist. License will be revoked if you do not finish the mandatory intro course within 14 days of activation.",
+      "warnings_ms": "Senarai menunggu berkala untuk 25,000 lesen. Lesen akan ditarik balik jika kursus pengenalan wajib tidak ditamatkan dalam 14 hari.",
+      "status": "ACTIVE",
+      "is_emergency_resource": false,
+      "search_keywords": [
+        "coursera",
+        "rakyat digital",
+        "google certificate",
+        "ibm",
+        "free cert",
+        "sijil percuma",
+        "kementerian digital",
+        "mydigital id"
+      ],
+      "rules": {
+        "education_levels": [
+          "FORM_6",
+          "MATRICULATION",
+          "FOUNDATION",
+          "TVET_CERT",
+          "DIPLOMA",
+          "DEGREE",
+          "MASTERS",
+          "PHD"
+        ],
+        "institution_types": [
+          "IPTA",
+          "IPTS",
+          "POLYTECHNIC",
+          "COMMUNITY_COLLEGE",
+          "MATRIC_IPG",
+          "PUBLIC_TVET",
+          "OVERSEAS"
+        ],
+        "student_stages": [
+          "PROSPECTIVE",
+          "FRESHIE_YR1",
+          "CURRENT",
+          "FINAL_YEAR"
+        ],
+        "study_modes": [
+          "FULL_TIME",
+          "PART_TIME"
+        ],
+        "state_mode": "NONE",
+        "eligible_states": [],
+        "requires_inter_region_travel": false,
+        "income_tiers": [],
+        "max_household_income_rm": null,
+        "age_min": null,
+        "age_max": null,
+        "requires_malaysian_citizen": true,
+        "requires_muslim": false,
+        "requires_bumiputera": false,
+        "requires_oku": false,
+        "requires_ekasih": false,
+        "requires_str_household": false,
+        "requires_working_or_epf": false,
+        "requires_edu_email": false,
+        "ignores_income_if_oku": false
+      },
+      "deadlines": [
+        {
+          "type": "WAITLIST_ROLLING",
+          "open_date": null,
+          "close_date": null,
+          "relative_days_limit": 14,
+          "typical_months": [],
+          "notes_en": "Rolling waitlist; once activated, complete the mandatory starter module within 14 days to retain full 3-month Coursera access.",
+          "notes_ms": "Senarai menunggu berkala; selepas diaktifkan, tamatkan modul pengenalan wajib dalam 14 hari untuk kekalkan akses penuh 3 bulan."
+        }
+      ]
+    },
+    {
+      "slug": "ai-untuk-rakyat-2",
+      "category": "CERTIFICATIONS_UPSKILLING",
+      "provider_name": "Rakyat Digital (AI Untuk Rakyat)",
+      "provider_type": "FEDERAL",
+      "title_en": "AI Untuk Rakyat 2.0 Certificate + 3 Months Free AI Tools",
+      "title_ms": "Sijil AI Untuk Rakyat 2.0 + 3 Bulan Langganan Alat AI Percuma",
+      "summary_en": "National self-paced AI literacy certification (6 modules including Agentic AI & Cloud untuk Rakyat). Malaysian youths aged 18–30 who complete all modules unlock 3 months of free AI tools including Google Gemini Enterprise and YTL IlmuChat.",
+      "summary_ms": "Pensijilan literasi AI kebangsaan secara kendiri (6 modul termasuk Agentic AI & Cloud untuk Rakyat). Belia Malaysia berumur 18–30 tahun yang tamat semua modul layak mendapat 3 bulan alat AI percuma termasuk Google Gemini Enterprise dan YTL IlmuChat.",
+      "value_highlight": "Free Cert + 3-Mo AI Pro Tools",
+      "value_highlight_ms": "Sijil Percuma + 3 Bln Alat AI Pro",
+      "estimated_value_rm": 400,
+      "application_steps": [
+        {
+          "step_en": "Visit rakyatdigital.gov.my and register an account with your MyKad details.",
+          "step_ms": "Layari rakyatdigital.gov.my dan daftar akaun menggunakan maklumat MyKad."
+        },
+        {
+          "step_en": "Complete all 6 self-paced AI Untuk Rakyat 2.0 modules (~4 hours total) to download your digital certificate.",
+          "step_ms": "Tamatkan kesemua 6 modul kendiri AI Untuk Rakyat 2.0 (~4 jam) untuk muat turun sijil digital."
+        },
+        {
+          "step_en": "Youths aged 18–30 can claim the 3-month complimentary AI tool passes directly from the rewards dashboard.",
+          "step_ms": "Belia berumur 18–30 tahun boleh menebus pas alat AI percuma 3 bulan terus di papan pemuka ganjaran."
+        }
+      ],
+      "required_documents": [
+        "MyKad Number",
+        "Active Email"
+      ],
+      "required_documents_ms": [
+        "Nombor MyKad",
+        "Emel Aktif"
+      ],
+      "official_url": "https://rakyatdigital.gov.my/",
+      "verification_method": "MYKAD",
+      "warnings_en": "The core certification is open to all Malaysians, while the complimentary 3-month AI tool bundle and Youth AI Contest apply specifically to citizens aged 18–30.",
+      "warnings_ms": "Pensijilan asas terbuka kepada semua rakyat Malaysia, manakala pakej alat AI percuma 3 bulan dan Pertandingan AI Belia khusus untuk warganegara berumur 18–30 tahun.",
+      "status": "ACTIVE",
+      "is_emergency_resource": false,
+      "search_keywords": [
+        "ai untuk rakyat",
+        "rakyat digital",
+        "gemini enterprise",
+        "ilmuchat",
+        "agentic ai",
+        "sijil ai",
+        "free ai"
+      ],
+      "rules": {
+        "education_levels": [
+          "FORM_6",
+          "MATRICULATION",
+          "FOUNDATION",
+          "TVET_CERT",
+          "DIPLOMA",
+          "DEGREE",
+          "MASTERS",
+          "PHD"
+        ],
+        "institution_types": [
+          "IPTA",
+          "IPTS",
+          "POLYTECHNIC",
+          "COMMUNITY_COLLEGE",
+          "MATRIC_IPG",
+          "PUBLIC_TVET",
+          "OVERSEAS"
+        ],
+        "student_stages": [
+          "PROSPECTIVE",
+          "FRESHIE_YR1",
+          "CURRENT",
+          "FINAL_YEAR"
+        ],
+        "study_modes": [
+          "FULL_TIME",
+          "PART_TIME"
+        ],
+        "state_mode": "NONE",
+        "eligible_states": [],
+        "requires_inter_region_travel": false,
+        "income_tiers": [],
+        "max_household_income_rm": null,
+        "age_min": 18,
+        "age_max": 30,
+        "requires_malaysian_citizen": true,
+        "requires_muslim": false,
+        "requires_bumiputera": false,
+        "requires_oku": false,
+        "requires_ekasih": false,
+        "requires_str_household": false,
+        "requires_working_or_epf": false,
+        "requires_edu_email": false,
+        "ignores_income_if_oku": false
+      },
+      "deadlines": [
+        {
+          "type": "ALWAYS_OPEN",
+          "open_date": null,
+          "close_date": null,
+          "relative_days_limit": null,
+          "typical_months": [],
+          "notes_en": "Self-paced learning modules and digital certificates are open year-round.",
+          "notes_ms": "Modul pembelajaran kendiri dan sijil digital dibuka sepanjang tahun."
+        },
+        {
+          "type": "FIXED_DATE",
+          "open_date": null,
+          "close_date": "2027-01-18",
+          "relative_days_limit": null,
+          "typical_months": [
+            1
+          ],
+          "notes_en": "Youth AI Innovation Contest submission window closes 18 January 2027.",
+          "notes_ms": "Tempoh penyertaan Pertandingan Inovasi AI Belia ditutup pada 18 Januari 2027."
+        }
+      ]
+    },
+    {
+      "slug": "yayasan-peneraju-tech-pro-certs",
+      "category": "CERTIFICATIONS_UPSKILLING",
+      "provider_name": "Yayasan Peneraju",
+      "provider_type": "FEDERAL",
+      "title_en": "Yayasan Peneraju Industry Certification Financing (Tech, Accounting & Finance)",
+      "title_ms": "Pembiayaan Sijil Profesional Yayasan Peneraju (Teknologi, Akaun & Kewangan)",
+      "summary_en": "Flexible financing scheme (up to full certification cost) for Bumiputera talents pursuing globally recognized certifications in Cloud, Cybersecurity, AI, Data, ACCA, ICAEW, and Finance.",
+      "summary_ms": "Skim pembiayaan fleksibel (sehingga kos penuh pensijilan) untuk bakat Bumiputera yang mengambil sijil profesional diiktiraf global dalam Awan, Keselamatan Siber, AI, Data, ACCA, ICAEW, dan Kewangan.",
+      "value_highlight": "Up to 100% Cert Financing",
+      "value_highlight_ms": "Pembiayaan Sijil Sehingga 100%",
+      "estimated_value_rm": 3500,
+      "application_steps": [
+        {
+          "step_en": "Browse open Technology, Accounting, and Finance courses at peneraju.org/courses.",
+          "step_ms": "Semak kursus Teknologi, Perakaunan, dan Kewangan yang dibuka di peneraju.org/courses."
+        },
+        {
+          "step_en": "Check the Approved Training Partner (ATP) entry criteria and submit your online application before quarterly quotas fill.",
+          "step_ms": "Semak syarat kemasukan Rakan Latihan Diluluskan (ATP) dan hantar permohonan sebelum kuota suku tahunan penuh."
+        }
+      ],
+      "required_documents": [
+        "MyKad",
+        "Academic Transcript / Student Confirmation",
+        "Resume / CV"
+      ],
+      "required_documents_ms": [
+        "MyKad",
+        "Transkrip Akademik / Pengesahan Pelajar",
+        "Resume / CV"
+      ],
+      "official_url": "https://peneraju.org/courses",
+      "verification_method": "MYKAD",
+      "warnings_en": "Courses operate on quarterly seat quotas—once a quarter fills, applications pause until the next quarterly cycle opens.",
+      "warnings_ms": "Kursus tertakluk kepada kuota tempat suku tahunan—apabila penuh, permohonan dibuka semula pada suku tahun berikutnya.",
+      "status": "ACTIVE",
+      "is_emergency_resource": false,
+      "search_keywords": [
+        "yayasan peneraju",
+        "bumiputera",
+        "cloud cert",
+        "cybersecurity",
+        "acca",
+        "icaew",
+        "sijil profesional",
+        "upskilling"
+      ],
+      "rules": {
+        "education_levels": [
+          "DIPLOMA",
+          "DEGREE",
+          "MASTERS",
+          "PHD"
+        ],
+        "institution_types": [
+          "IPTA",
+          "IPTS",
+          "POLYTECHNIC",
+          "COMMUNITY_COLLEGE",
+          "MATRIC_IPG",
+          "PUBLIC_TVET"
+        ],
+        "student_stages": [
+          "FRESHIE_YR1",
+          "CURRENT",
+          "FINAL_YEAR"
+        ],
+        "study_modes": [
+          "FULL_TIME",
+          "PART_TIME"
+        ],
+        "state_mode": "NONE",
+        "eligible_states": [],
+        "requires_inter_region_travel": false,
+        "income_tiers": [],
+        "max_household_income_rm": null,
+        "age_min": null,
+        "age_max": null,
+        "requires_malaysian_citizen": true,
+        "requires_muslim": false,
+        "requires_bumiputera": true,
+        "requires_oku": false,
+        "requires_ekasih": false,
+        "requires_str_household": false,
+        "requires_working_or_epf": false,
+        "requires_edu_email": false,
+        "ignores_income_if_oku": false
+      },
+      "deadlines": [
+        {
+          "type": "QUARTERLY_QUOTA",
+          "open_date": null,
+          "close_date": null,
+          "relative_days_limit": null,
+          "typical_months": [
+            1,
+            4,
+            7,
+            10
+          ],
+          "notes_en": "Courses open in quarterly cohorts and close automatically once seat quotas are filled.",
+          "notes_ms": "Kursus dibuka mengikut kohort suku tahunan dan ditutup sebaik kuota tempat dipenuhi."
+        }
+      ]
+    },
+    {
+      "slug": "google-career-certificates-gemilang-my",
+      "category": "CERTIFICATIONS_UPSKILLING",
+      "provider_name": "Google Malaysia (Gemilang)",
+      "provider_type": "CORPORATE",
+      "title_en": "Google Career Certificates Scholarship (Gemilang Malaysia)",
+      "title_ms": "Biasiswa Sijil Kerjaya Google (Gemilang Malaysia)",
+      "summary_en": "Sponsored Coursera scholarships for job-ready Google Career Certificates (IT Support, Data Analytics, Cybersecurity, UX Design, Project Management, AI Essentials) plus access to the Gemilang Malaysia Employer Consortium.",
+      "summary_ms": "Biasiswa Coursera tajaan penuh untuk Sijil Kerjaya Google (Sokongan IT, Analitik Data, Keselamatan Siber, Reka Bentuk UX, Pengurusan Projek, AI) berserta akses ke Konsortium Majikan Gemilang Malaysia.",
+      "value_highlight": "Sponsored Google Certs + Job Network",
+      "value_highlight_ms": "Sijil Google Tajaan + Rangkaian Kerja",
+      "estimated_value_rm": 900,
+      "application_steps": [
+        {
+          "step_en": "Visit grow.google/intl/en_my/certificates/ and select an active Malaysian scholarship distribution partner (such as Yayasan Tunku Abdul Rahman or Women in Tech).",
+          "step_ms": "Layari grow.google/intl/en_my/certificates/ dan pilih rakan pengagih biasiswa Malaysia yang aktif (seperti Yayasan Tunku Abdul Rahman atau Women in Tech)."
+        },
+        {
+          "step_en": "Submit the partner application form and complete your certificate track within the allocated license period.",
+          "step_ms": "Hantar borang permohonan rakan kongsi dan tamatkan trek sijil dalam tempoh lesen yang diberikan."
+        }
+      ],
+      "required_documents": [
+        "MyKad",
+        "Student ID or Proof of Residency"
+      ],
+      "required_documents_ms": [
+        "MyKad",
+        "Kad Pelajar atau Bukti Bermastautin"
+      ],
+      "official_url": "https://grow.google/intl/en_my/certificates/",
+      "verification_method": "FREE_ACCOUNT",
+      "warnings_en": "Scholarships are distributed in batches via local NGO and university partners rather than directly by Google.",
+      "warnings_ms": "Biasiswa diagihkan secara berkumpulan melalui NGO tempatan dan universiti rakan kongsi, bukan terus daripada Google.",
+      "status": "ACTIVE",
+      "is_emergency_resource": false,
+      "search_keywords": [
+        "google",
+        "gemilang",
+        "coursera",
+        "data analytics",
+        "ux design",
+        "project management",
+        "cybersecurity",
+        "ytar"
+      ],
+      "rules": {
+        "education_levels": [
+          "FORM_6",
+          "MATRICULATION",
+          "FOUNDATION",
+          "TVET_CERT",
+          "DIPLOMA",
+          "DEGREE",
+          "MASTERS",
+          "PHD"
+        ],
+        "institution_types": [
+          "IPTA",
+          "IPTS",
+          "POLYTECHNIC",
+          "COMMUNITY_COLLEGE",
+          "MATRIC_IPG",
+          "PUBLIC_TVET"
+        ],
+        "student_stages": [
+          "PROSPECTIVE",
+          "FRESHIE_YR1",
+          "CURRENT",
+          "FINAL_YEAR"
+        ],
+        "study_modes": [
+          "FULL_TIME",
+          "PART_TIME"
+        ],
+        "state_mode": "NONE",
+        "eligible_states": [],
+        "requires_inter_region_travel": false,
+        "income_tiers": [],
+        "max_household_income_rm": null,
+        "age_min": null,
+        "age_max": null,
+        "requires_malaysian_citizen": true,
+        "requires_muslim": false,
+        "requires_bumiputera": false,
+        "requires_oku": false,
+        "requires_ekasih": false,
+        "requires_str_household": false,
+        "requires_working_or_epf": false,
+        "requires_edu_email": false,
+        "ignores_income_if_oku": false
+      },
+      "deadlines": [
+        {
+          "type": "INTAKE_BASED",
+          "open_date": null,
+          "close_date": null,
+          "relative_days_limit": null,
+          "typical_months": [
+            2,
+            5,
+            8,
+            11
+          ],
+          "notes_en": "Scholarship batches open periodically through local Malaysian partner organizations.",
+          "notes_ms": "Kumpulan biasiswa dibuka secara berkala melalui organisasi rakan kongsi tempatan Malaysia."
+        }
+      ]
+    },
+    {
+      "slug": "aws-student-rewards-builder-center",
+      "category": "CERTIFICATIONS_UPSKILLING",
+      "provider_name": "Amazon Web Services (AWS)",
+      "provider_type": "CORPORATE",
+      "title_en": "AWS Student Rewards ($100 Exam Voucher + 12-Mo Skill Builder)",
+      "title_ms": "Ganjaran Pelajar AWS (Baucar Peperiksaan $100 + 12 Bln Skill Builder)",
+      "summary_en": "Verified higher-ed students (18+) unlock 12 months of AWS Skill Builder immediately, then earn $30 AWS credits and a free $100 AWS Foundational Certification exam voucher (Cloud Practitioner or AI Practitioner) by completing Builder Center badges.",
+      "summary_ms": "Pelajar IPT yang disahkan (18+) menerima 12 bulan AWS Skill Builder serta-merta, diikuti kredit AWS $30 dan baucar peperiksaan Pensijilan Asas AWS bernilai $100 (Cloud/AI Practitioner) selepas melengkapkan lencana Builder Center.",
+      "value_highlight": "$100 Free Exam Voucher + $30 Credits",
+      "value_highlight_ms": "Baucar Peperiksaan $100 + Kredit $30",
+      "estimated_value_rm": 900,
+      "application_steps": [
+        {
+          "step_en": "Create an AWS Builder ID at builder.aws.com and verify your university enrollment through SheerID.",
+          "step_ms": "Cipta AWS Builder ID di builder.aws.com dan sahkan status pelajar universiti anda melalui SheerID."
+        },
+        {
+          "step_en": "Activate your free 12-month AWS Skill Builder subscription, then complete 7, 14, and 21 badges to unlock credits and your $100 Foundational exam voucher.",
+          "step_ms": "Aktifkan langganan percuma 12 bulan AWS Skill Builder, kemudian lengkapkan 7, 14, dan 21 lencana untuk menebus kredit serta baucar peperiksaan $100."
+        }
+      ],
+      "required_documents": [
+        "University Student ID or .edu.my Email (via SheerID)"
+      ],
+      "required_documents_ms": [
+        "Kad Pelajar Universiti atau Emel .edu.my (melalui SheerID)"
+      ],
+      "official_url": "https://builder.aws.com/",
+      "verification_method": "SHEERID",
+      "warnings_en": "Requires students to be aged 18+ and actively enrolled at an accredited higher-education institution. Exam voucher unlocks after earning 21 eligible Builder Center badges.",
+      "warnings_ms": "Terbuka kepada pelajar berumur 18+ yang berdaftar aktif di IPT diiktiraf. Baucar peperiksaan dibuka selepas mengumpul 21 lencana Builder Center.",
+      "status": "ACTIVE",
+      "is_emergency_resource": false,
+      "search_keywords": [
+        "aws",
+        "amazon",
+        "cloud practitioner",
+        "ai practitioner",
+        "sheerid",
+        "skill builder",
+        "cloud cert",
+        "voucher"
+      ],
+      "rules": {
+        "education_levels": [
+          "DIPLOMA",
+          "DEGREE",
+          "MASTERS",
+          "PHD"
+        ],
+        "institution_types": [
+          "IPTA",
+          "IPTS",
+          "POLYTECHNIC",
+          "COMMUNITY_COLLEGE",
+          "MATRIC_IPG",
+          "PUBLIC_TVET",
+          "OVERSEAS"
+        ],
+        "student_stages": [
+          "FRESHIE_YR1",
+          "CURRENT",
+          "FINAL_YEAR"
+        ],
+        "study_modes": [
+          "FULL_TIME",
+          "PART_TIME"
+        ],
+        "state_mode": "NONE",
+        "eligible_states": [],
+        "requires_inter_region_travel": false,
+        "income_tiers": [],
+        "max_household_income_rm": null,
+        "age_min": 18,
+        "age_max": null,
+        "requires_malaysian_citizen": false,
+        "requires_muslim": false,
+        "requires_bumiputera": false,
+        "requires_oku": false,
+        "requires_ekasih": false,
+        "requires_str_household": false,
+        "requires_working_or_epf": false,
+        "requires_edu_email": false,
+        "ignores_income_if_oku": false
+      },
+      "deadlines": [
+        {
+          "type": "ALWAYS_OPEN",
+          "open_date": null,
+          "close_date": null,
+          "relative_days_limit": null,
+          "typical_months": [],
+          "notes_en": "Open year-round for SheerID-verified higher-education students; rewards unlock as you complete badges.",
+          "notes_ms": "Dibuka sepanjang tahun untuk pelajar IPT yang disahkan SheerID; ganjaran dibuka mengikut lencana yang disiapkan."
+        }
+      ]
+    },
+    {
+      "slug": "oracle-oci-ai-free-certifications",
+      "category": "CERTIFICATIONS_UPSKILLING",
+      "provider_name": "Oracle University",
+      "provider_type": "CORPORATE",
+      "title_en": "Oracle University Free OCI, AI & Agentic AI Certifications",
+      "title_ms": "Pensijilan Percuma Oracle University (OCI, AI & Agentic AI)",
+      "summary_en": "100% free official training paths and proctored online certification exams for Oracle Cloud Infrastructure (OCI) Foundations, OCI AI Foundations, Oracle Agentic AI Foundations, Multicloud, and OCI Architect Associate.",
+      "summary_ms": "Latihan rasmi dan peperiksaan pensijilan dalam talian 100% percuma untuk Oracle Cloud Infrastructure (OCI) Foundations, OCI AI Foundations, Oracle Agentic AI Foundations, Multicloud, dan OCI Architect Associate.",
+      "value_highlight": "100% Free Cloud & AI Exams",
+      "value_highlight_ms": "Peperiksaan Awan & AI 100% Percuma",
+      "estimated_value_rm": 1100,
+      "application_steps": [
+        {
+          "step_en": "Sign up for a free Oracle MyLearn account at mylearn.oracle.com.",
+          "step_ms": "Daftar akaun percuma Oracle MyLearn di mylearn.oracle.com."
+        },
+        {
+          "step_en": "Enroll in any free Foundations or OCI Architect Associate learning path and take the official exam directly inside MyLearn.",
+          "step_ms": "Sertai mana-mana trek pembelajaran Foundations atau OCI Architect Associate percuma dan duduki peperiksaan rasmi terus di MyLearn."
+        }
+      ],
+      "required_documents": [
+        "Free Oracle Account"
+      ],
+      "required_documents_ms": [
+        "Akaun Oracle Percuma"
+      ],
+      "official_url": "https://mylearn.oracle.com/",
+      "verification_method": "FREE_ACCOUNT",
+      "warnings_en": "Foundations exams are permanently free; Associate-level free offers can rotate seasonally—check the exam fee indicator before scheduling.",
+      "warnings_ms": "Peperiksaan tahap Foundations percuma sepanjang masa; tawaran percuma tahap Associate boleh berubah mengikut musim.",
+      "status": "ACTIVE",
+      "is_emergency_resource": false,
+      "search_keywords": [
+        "oracle",
+        "oci",
+        "cloud",
+        "agentic ai",
+        "architect associate",
+        "free exam",
+        "mylearn"
+      ],
+      "rules": {
+        "education_levels": [
+          "FORM_6",
+          "MATRICULATION",
+          "FOUNDATION",
+          "TVET_CERT",
+          "DIPLOMA",
+          "DEGREE",
+          "MASTERS",
+          "PHD"
+        ],
+        "institution_types": [
+          "IPTA",
+          "IPTS",
+          "POLYTECHNIC",
+          "COMMUNITY_COLLEGE",
+          "MATRIC_IPG",
+          "PUBLIC_TVET",
+          "OVERSEAS"
+        ],
+        "student_stages": [
+          "PROSPECTIVE",
+          "FRESHIE_YR1",
+          "CURRENT",
+          "FINAL_YEAR"
+        ],
+        "study_modes": [
+          "FULL_TIME",
+          "PART_TIME"
+        ],
+        "state_mode": "NONE",
+        "eligible_states": [],
+        "requires_inter_region_travel": false,
+        "income_tiers": [],
+        "max_household_income_rm": null,
+        "age_min": null,
+        "age_max": null,
+        "requires_malaysian_citizen": false,
+        "requires_muslim": false,
+        "requires_bumiputera": false,
+        "requires_oku": false,
+        "requires_ekasih": false,
+        "requires_str_household": false,
+        "requires_working_or_epf": false,
+        "requires_edu_email": false,
+        "ignores_income_if_oku": false
+      },
+      "deadlines": [
+        {
+          "type": "ALWAYS_OPEN",
+          "open_date": null,
+          "close_date": null,
+          "relative_days_limit": null,
+          "typical_months": [],
+          "notes_en": "Self-paced courses and free Foundations exams are available year-round.",
+          "notes_ms": "Kursus kendiri dan peperiksaan percuma tahap Foundations tersedia sepanjang tahun."
+        }
+      ]
+    },
+    {
+      "slug": "mongodb-associate-student-cert",
+      "category": "CERTIFICATIONS_UPSKILLING",
+      "provider_name": "MongoDB University",
+      "provider_type": "CORPORATE",
+      "title_en": "MongoDB Associate Developer / DBA Certification ($150 Free Voucher)",
+      "title_ms": "Pensijilan MongoDB Associate Developer / DBA (Baucar Percuma $150)",
+      "summary_en": "Students verified through the GitHub Student Developer Pack receive a 100% free proctored MongoDB Associate Certification exam voucher (worth USD $150) plus $50 in MongoDB Atlas credits.",
+      "summary_ms": "Pelajar yang disahkan melalui GitHub Student Developer Pack layak menerima baucar peperiksaan pensijilan MongoDB Associate 100% percuma (bernilai USD $150) berserta kredit MongoDB Atlas bernilai $50.",
+      "value_highlight": "$150 Exam Voucher Free + $50 Atlas",
+      "value_highlight_ms": "Baucar Peperiksaan $150 Percuma + $50 Atlas",
+      "estimated_value_rm": 880,
+      "application_steps": [
+        {
+          "step_en": "Verify your active student status on the GitHub Student Developer Pack first.",
+          "step_ms": "Sahkan status pelajar aktif anda pada GitHub Student Developer Pack terlebih dahulu."
+        },
+        {
+          "step_en": "Link your GitHub account at mongodb.com/students and complete the official Associate Developer or DBA learning path.",
+          "step_ms": "Pautkan akaun GitHub anda di mongodb.com/students dan tamatkan laluan pembelajaran rasmi Associate Developer atau DBA."
+        },
+        {
+          "step_en": "Redeem your 100% free exam voucher code and book your online proctored exam.",
+          "step_ms": "Tebus kod baucar peperiksaan 100% percuma anda dan tempah peperiksaan dalam talian."
+        }
+      ],
+      "required_documents": [
+        "Active GitHub Student Developer Pack",
+        ".edu.my Email or Student Card"
+      ],
+      "required_documents_ms": [
+        "GitHub Student Developer Pack Aktif",
+        "Emel .edu.my atau Kad Pelajar"
+      ],
+      "official_url": "https://www.mongodb.com/students",
+      "verification_method": "GITHUB_PACK",
+      "warnings_en": "You must complete the full MongoDB University learning path before the free $150 exam voucher unlocks.",
+      "warnings_ms": "Anda mesti melengkapkan keseluruhan laluan pembelajaran MongoDB University sebelum baucar peperiksaan $150 dibuka.",
+      "status": "ACTIVE",
+      "is_emergency_resource": false,
+      "search_keywords": [
+        "mongodb",
+        "database",
+        "nosql",
+        "backend",
+        "github pack",
+        "free voucher",
+        "associate developer"
+      ],
+      "rules": {
+        "education_levels": [
+          "FOUNDATION",
+          "MATRICULATION",
+          "TVET_CERT",
+          "DIPLOMA",
+          "DEGREE",
+          "MASTERS",
+          "PHD"
+        ],
+        "institution_types": [
+          "IPTA",
+          "IPTS",
+          "POLYTECHNIC",
+          "COMMUNITY_COLLEGE",
+          "MATRIC_IPG",
+          "PUBLIC_TVET",
+          "OVERSEAS"
+        ],
+        "student_stages": [
+          "FRESHIE_YR1",
+          "CURRENT",
+          "FINAL_YEAR"
+        ],
+        "study_modes": [
+          "FULL_TIME",
+          "PART_TIME"
+        ],
+        "state_mode": "NONE",
+        "eligible_states": [],
+        "requires_inter_region_travel": false,
+        "income_tiers": [],
+        "max_household_income_rm": null,
+        "age_min": null,
+        "age_max": null,
+        "requires_malaysian_citizen": false,
+        "requires_muslim": false,
+        "requires_bumiputera": false,
+        "requires_oku": false,
+        "requires_ekasih": false,
+        "requires_str_household": false,
+        "requires_working_or_epf": false,
+        "requires_edu_email": true,
+        "ignores_income_if_oku": false
+      },
+      "deadlines": [
+        {
+          "type": "ALWAYS_OPEN",
+          "open_date": null,
+          "close_date": null,
+          "relative_days_limit": null,
+          "typical_months": [],
+          "notes_en": "Open year-round for students with an active GitHub Student Developer Pack.",
+          "notes_ms": "Dibuka sepanjang tahun untuk pelajar yang memiliki GitHub Student Developer Pack aktif."
+        }
+      ]
+    },
+    {
+      "slug": "microsoft-applied-skills-academic-certs",
+      "category": "CERTIFICATIONS_UPSKILLING",
+      "provider_name": "Microsoft Learn",
+      "provider_type": "CORPORATE",
+      "title_en": "Microsoft Applied Skills (Free) & Academic Certification Pricing",
+      "title_ms": "Microsoft Applied Skills (Percuma) & Harga Akademik Peperiksaan",
+      "summary_en": "Earn 100% free live-lab Microsoft Applied Skills credentials across Azure, AI, Security, and Power Platform—plus automatic Malaysia-eligible academic discounts on official role-based exams (AZ-900, AZ-104, AI-900, PL-300).",
+      "summary_ms": "Dapatkan kelayakan makmal langsung Microsoft Applied Skills secara 100% percuma dalam Azure, AI, Keselamatan, dan Power Platform—berserta diskaun akademik rasmi (layak di Malaysia) untuk peperiksaan seperti AZ-900, AZ-104, AI-900, dan PL-300.",
+      "value_highlight": "Free Lab Credentials + Student Exam Discount",
+      "value_highlight_ms": "Sijil Makmal Percuma + Diskaun Peperiksaan",
+      "estimated_value_rm": 400,
+      "application_steps": [
+        {
+          "step_en": "Sign in to learn.microsoft.com/en-us/credentials/ and verify your student status in your Certification Profile using your .edu.my email.",
+          "step_ms": "Log masuk ke learn.microsoft.com/en-us/credentials/ dan sahkan status pelajar dalam Profil Pensijilan menggunakan e-mel .edu.my."
+        },
+        {
+          "step_en": "Take any Microsoft Applied Skills live-lab assessment at RM0, or book Pearson VUE exams with academic pricing auto-applied at checkout.",
+          "step_ms": "Ambil penilaian makmal langsung Microsoft Applied Skills secara RM0, atau tempah peperiksaan Pearson VUE dengan harga akademik secara automatik."
+        }
+      ],
+      "required_documents": [
+        ".edu.my Email or Student ID"
+      ],
+      "required_documents_ms": [
+        "Emel .edu.my atau Kad Pelajar"
+      ],
+      "official_url": "https://learn.microsoft.com/en-us/credentials/",
+      "verification_method": "EDU_EMAIL",
+      "warnings_en": "Academic pricing is verified annually via Microsoft Learn; Applied Skills assessments require no exam fee and are open to everyone.",
+      "warnings_ms": "Harga akademik perlu disahkan setiap tahun di Microsoft Learn; penilaian Applied Skills percuma tanpa yuran peperiksaan.",
+      "status": "ACTIVE",
+      "is_emergency_resource": false,
+      "search_keywords": [
+        "microsoft",
+        "azure",
+        "az-900",
+        "az-104",
+        "applied skills",
+        "power bi",
+        "pl-300",
+        "ai-900",
+        "academic discount"
+      ],
+      "rules": {
+        "education_levels": [
+          "FORM_6",
+          "MATRICULATION",
+          "FOUNDATION",
+          "TVET_CERT",
+          "DIPLOMA",
+          "DEGREE",
+          "MASTERS",
+          "PHD"
+        ],
+        "institution_types": [
+          "IPTA",
+          "IPTS",
+          "POLYTECHNIC",
+          "COMMUNITY_COLLEGE",
+          "MATRIC_IPG",
+          "PUBLIC_TVET",
+          "OVERSEAS"
+        ],
+        "student_stages": [
+          "FRESHIE_YR1",
+          "CURRENT",
+          "FINAL_YEAR"
+        ],
+        "study_modes": [
+          "FULL_TIME",
+          "PART_TIME"
+        ],
+        "state_mode": "NONE",
+        "eligible_states": [],
+        "requires_inter_region_travel": false,
+        "income_tiers": [],
+        "max_household_income_rm": null,
+        "age_min": null,
+        "age_max": null,
+        "requires_malaysian_citizen": false,
+        "requires_muslim": false,
+        "requires_bumiputera": false,
+        "requires_oku": false,
+        "requires_ekasih": false,
+        "requires_str_household": false,
+        "requires_working_or_epf": false,
+        "requires_edu_email": true,
+        "ignores_income_if_oku": false
+      },
+      "deadlines": [
+        {
+          "type": "ALWAYS_OPEN",
+          "open_date": null,
+          "close_date": null,
+          "relative_days_limit": null,
+          "typical_months": [],
+          "notes_en": "Available year-round; student academic verification renews every 12 months.",
+          "notes_ms": "Tersedia sepanjang tahun; pengesahan akademik pelajar diperbaharui setiap 12 bulan."
+        }
+      ]
+    },
+    {
+      "slug": "freecodecamp-microsoft-csharp-certs",
+      "category": "CERTIFICATIONS_UPSKILLING",
+      "provider_name": "freeCodeCamp × Microsoft",
+      "provider_type": "CORPORATE",
+      "title_en": "freeCodeCamp & Foundational C# with Microsoft Certifications",
+      "title_ms": "Pensijilan freeCodeCamp & Foundational C# Bersama Microsoft",
+      "summary_en": "100% free project-based developer certifications covering Full-Stack Web, Python, Data Analysis, Information Security, and the official Foundational C# with Microsoft exam credential.",
+      "summary_ms": "Pensijilan pembangun berasaskan projek 100% percuma merangkumi Web Full-Stack, Python, Analitik Data, Keselamatan Maklumat, dan kelayakan rasmi Foundational C# bersama Microsoft.",
+      "value_highlight": "100% Free Coding & C# Certs",
+      "value_highlight_ms": "Sijil Pengaturcaraan & C# 100% Percuma",
+      "estimated_value_rm": 400,
+      "application_steps": [
+        {
+          "step_en": "Create a free account at freecodecamp.org/learn and pick a certification track.",
+          "step_ms": "Cipta akaun percuma di freecodecamp.org/learn dan pilih trek pensijilan."
+        },
+        {
+          "step_en": "Complete the required projects (or link Microsoft Learn trophies for the C# exam) to claim your verifiable certificate URL.",
+          "step_ms": "Siapkan projek wajib (atau pautkan trofi Microsoft Learn untuk peperiksaan C#) bagi menuntut pautan sijil rasmi."
+        }
+      ],
+      "required_documents": [
+        "Free Account (No Student Card Needed)"
+      ],
+      "required_documents_ms": [
+        "Akaun Percuma (Tiada Kad Pelajar Diperlukan)"
+      ],
+      "official_url": "https://www.freecodecamp.org/learn",
+      "verification_method": "FREE_ACCOUNT",
+      "warnings_en": "Requires completing all 5 capstone projects per track (or passing the timed C# exam) to unlock each verified certificate.",
+      "warnings_ms": "Memerlukan penyiapan 5 projek akhir bagi setiap trek (atau lulus peperiksaan C# bermasa) untuk mendapatkan sijil.",
+      "status": "ACTIVE",
+      "is_emergency_resource": false,
+      "search_keywords": [
+        "freecodecamp",
+        "c#",
+        "csharp",
+        "microsoft",
+        "python",
+        "web dev",
+        "coding cert",
+        "free cert"
+      ],
+      "rules": {
+        "education_levels": [
+          "FORM_6",
+          "MATRICULATION",
+          "FOUNDATION",
+          "TVET_CERT",
+          "DIPLOMA",
+          "DEGREE",
+          "MASTERS",
+          "PHD"
+        ],
+        "institution_types": [
+          "IPTA",
+          "IPTS",
+          "POLYTECHNIC",
+          "COMMUNITY_COLLEGE",
+          "MATRIC_IPG",
+          "PUBLIC_TVET",
+          "OVERSEAS"
+        ],
+        "student_stages": [
+          "PROSPECTIVE",
+          "FRESHIE_YR1",
+          "CURRENT",
+          "FINAL_YEAR"
+        ],
+        "study_modes": [
+          "FULL_TIME",
+          "PART_TIME"
+        ],
+        "state_mode": "NONE",
+        "eligible_states": [],
+        "requires_inter_region_travel": false,
+        "income_tiers": [],
+        "max_household_income_rm": null,
+        "age_min": null,
+        "age_max": null,
+        "requires_malaysian_citizen": false,
+        "requires_muslim": false,
+        "requires_bumiputera": false,
+        "requires_oku": false,
+        "requires_ekasih": false,
+        "requires_str_household": false,
+        "requires_working_or_epf": false,
+        "requires_edu_email": false,
+        "ignores_income_if_oku": false
+      },
+      "deadlines": [
+        {
+          "type": "ALWAYS_OPEN",
+          "open_date": null,
+          "close_date": null,
+          "relative_days_limit": null,
+          "typical_months": [],
+          "notes_en": "Self-paced and completely free year-round with no enrollment deadlines.",
+          "notes_ms": "Pembelajaran kendiri dan percuma sepanjang tahun tanpa tarikh tutup."
+        }
+      ]
+    },
+    {
+      "slug": "micpa-student-sponsorship-programme",
+      "category": "CERTIFICATIONS_UPSKILLING",
+      "provider_name": "MICPA × CA ANZ",
+      "provider_type": "CORPORATE",
+      "title_en": "MICPA Student Sponsorship Programme (SSP — Accounting)",
+      "title_ms": "Program Tajaan Pelajar MICPA (SSP — Perakaunan)",
+      "summary_en": "Sponsors eligible Accounting degree students across 16 Malaysian universities for up to 3 MICPA × CA ANZ professional qualifying subjects, paired with an internship placement and conditional full-time job offer.",
+      "summary_ms": "Menaja pelajar Ijazah Perakaunan yang layak di 16 universiti Malaysia sehingga 3 subjek kelayakan profesional MICPA × CA ANZ, berserta penempatan latihan industri dan tawaran kerja bersyarat.",
+      "value_highlight": "Sponsored CPA Papers + Internship",
+      "value_highlight_ms": "Tajaan Kertas CPA + Latihan Industri",
+      "estimated_value_rm": 3500,
+      "application_steps": [
+        {
+          "step_en": "Confirm your university is among the 16 MICPA-recognized Malaysian campuses (including UiTM, UM, UKM, UTM, USM, UPM, UUM, IIUM, MMU, TAR UMT, and UTAR).",
+          "step_ms": "Pastikan universiti anda tersenarai antara 16 kampus Malaysia diiktiraf MICPA (termasuk UiTM, UM, UKM, UTM, USM, UPM, UUM, IIUM, MMU, TAR UMT, dan UTAR)."
+        },
+        {
+          "step_en": "Apply via your accounting faculty coordinator or micpa.com.my with your latest transcript (min CGPA 3.35) and MUET result (min Band 3).",
+          "step_ms": "Mohon melalui penyelaras fakulti perakaunan atau micpa.com.my berserta transkrip terkini (min CGPA 3.35) dan keputusan MUET (min Band 3)."
+        }
+      ],
+      "required_documents": [
+        "Academic Transcript (Min CGPA 3.35)",
+        "MUET Result (Min Band 3)",
+        "Resume & Faculty Endorsement"
+      ],
+      "required_documents_ms": [
+        "Transkrip Akademik (Min CGPA 3.35)",
+        "Keputusan MUET (Min Band 3)",
+        "Resume & Pengesahan Fakulti"
+      ],
+      "official_url": "https://www.micpa.com.my/",
+      "verification_method": "UNIVERSITY_PARTNER",
+      "warnings_en": "Open to Malaysian Accounting undergraduates at recognized local universities; sponsoring firms conduct interviews for internship and job placement.",
+      "warnings_ms": "Terbuka kepada pelajar Ijazah Perakaunan warganegara Malaysia di universiti tempatan diiktiraf; firma penaja akan mengadakan sesi temuduga.",
+      "status": "ACTIVE",
+      "is_emergency_resource": false,
+      "search_keywords": [
+        "micpa",
+        "ca anz",
+        "accounting",
+        "perakaunan",
+        "cpa",
+        "audit",
+        "big 4",
+        "uitm",
+        "sponsorship"
+      ],
+      "rules": {
+        "education_levels": [
+          "DEGREE"
+        ],
+        "institution_types": [
+          "IPTA",
+          "IPTS"
+        ],
+        "student_stages": [
+          "CURRENT",
+          "FINAL_YEAR"
+        ],
+        "study_modes": [
+          "FULL_TIME",
+          "PART_TIME"
+        ],
+        "state_mode": "NONE",
+        "eligible_states": [],
+        "requires_inter_region_travel": false,
+        "income_tiers": [],
+        "max_household_income_rm": null,
+        "age_min": null,
+        "age_max": null,
+        "requires_malaysian_citizen": true,
+        "requires_muslim": false,
+        "requires_bumiputera": false,
+        "requires_oku": false,
+        "requires_ekasih": false,
+        "requires_str_household": false,
+        "requires_working_or_epf": false,
+        "requires_edu_email": false,
+        "ignores_income_if_oku": false
+      },
+      "deadlines": [
+        {
+          "type": "RECURRING_ANNUAL",
+          "open_date": null,
+          "close_date": null,
+          "relative_days_limit": null,
+          "typical_months": [
+            2,
+            3,
+            8,
+            9
+          ],
+          "notes_en": "Aligns with semester intakes and MICPA exam registration windows at partner universities.",
+          "notes_ms": "Selaras dengan pengambilan semester dan tempoh pendaftaran peperiksaan MICPA di universiti rakan kongsi."
+        }
+      ]
+    },
+    {
+      "slug": "acca-accelerate-malaysia",
+      "category": "CERTIFICATIONS_UPSKILLING",
+      "provider_name": "ACCA Malaysia",
+      "provider_type": "CORPORATE",
+      "title_en": "ACCA Accelerate Programme (Discounted Registration & Waived Fees)",
+      "title_ms": "Program ACCA Accelerate (Diskaun Pendaftaran & Pengecualian Yuran)",
+      "summary_en": "Partner-university fast-track for Accounting & Finance undergraduates offering discounted ACCA initial registration, waived annual subscription fees while studying, and deferred exemption fees.",
+      "summary_ms": "Laluan pantas di universiti rakan kongsi untuk pelajar Ijazah Perakaunan & Kewangan yang menawarkan diskaun pendaftaran awal ACCA, pengecualian yuran langganan tahunan semasa belajar, dan penangguhan yuran pengecualian.",
+      "value_highlight": "Waived Annual Fees + Deferred Exemptions",
+      "value_highlight_ms": "Yuran Tahunan Dikecualikan + Tangguh Pengecualian",
+      "estimated_value_rm": 2200,
+      "application_steps": [
+        {
+          "step_en": "Check with your university accounting department for your campus ACCA Accelerate promo code.",
+          "step_ms": "Semak dengan jabatan perakaunan universiti anda untuk mendapatkan kod promosi ACCA Accelerate kampus."
+        },
+        {
+          "step_en": "Register online at accaglobal.com/my using the Accelerate code and upload your student status letter and latest transcript.",
+          "step_ms": "Daftar dalam talian di accaglobal.com/my menggunakan kod Accelerate serta muat naik surat pengesahan pelajar dan transkrip."
+        }
+      ],
+      "required_documents": [
+        "University Confirmation Letter",
+        "Latest Academic Transcript",
+        "Campus Accelerate Code"
+      ],
+      "required_documents_ms": [
+        "Surat Pengesahan Universiti",
+        "Transkrip Akademik Terkini",
+        "Kod Accelerate Kampus"
+      ],
+      "official_url": "https://www.accaglobal.com/my/en/student/getting-started/acca-accelerate.html",
+      "verification_method": "UNIVERSITY_PARTNER",
+      "warnings_en": "Typically requires Year 2/3 (or Sem 5+) enrollment with min CGPA ~3.0 at an ACCA Accelerate partner university in Malaysia.",
+      "warnings_ms": "Lazimnya memerlukan status pelajar Tahun 2/3 (atau Sem 5+) dengan min CGPA ~3.0 di universiti rakan kongsi ACCA Accelerate Malaysia.",
+      "status": "ACTIVE",
+      "is_emergency_resource": false,
+      "search_keywords": [
+        "acca",
+        "accelerate",
+        "accounting",
+        "perakaunan",
+        "finance",
+        "chartered accountant",
+        "exemption"
+      ],
+      "rules": {
+        "education_levels": [
+          "DEGREE"
+        ],
+        "institution_types": [
+          "IPTA",
+          "IPTS"
+        ],
+        "student_stages": [
+          "CURRENT",
+          "FINAL_YEAR"
+        ],
+        "study_modes": [
+          "FULL_TIME",
+          "PART_TIME"
+        ],
+        "state_mode": "NONE",
+        "eligible_states": [],
+        "requires_inter_region_travel": false,
+        "income_tiers": [],
+        "max_household_income_rm": null,
+        "age_min": null,
+        "age_max": null,
+        "requires_malaysian_citizen": false,
+        "requires_muslim": false,
+        "requires_bumiputera": false,
+        "requires_oku": false,
+        "requires_ekasih": false,
+        "requires_str_household": false,
+        "requires_working_or_epf": false,
+        "requires_edu_email": false,
+        "ignores_income_if_oku": false
+      },
+      "deadlines": [
+        {
+          "type": "INTAKE_BASED",
+          "open_date": null,
+          "close_date": null,
+          "relative_days_limit": null,
+          "typical_months": [
+            3,
+            9,
+            10
+          ],
+          "notes_en": "Campus registration drives typically run once per semester with ACCA Malaysia.",
+          "notes_ms": "Pendaftaran kampus lazimnya dijalankan setiap semester bersama ACCA Malaysia."
+        }
+      ]
+    },
+    {
+      "slug": "cfa-program-student-access-scholarships",
+      "category": "CERTIFICATIONS_UPSKILLING",
+      "provider_name": "CFA Institute",
+      "provider_type": "CORPORATE",
+      "title_en": "CFA Program Student & Access Scholarships (Exam Reduced to $400–$600)",
+      "title_ms": "Biasiswa Pelajar & Akses Program CFA (Yuran Dikurangkan ke $400–$600)",
+      "summary_en": "Major fee reductions for finance and business students taking the CFA exam: Access Scholarship cuts fees to USD $400 (any university, need-based) while Student Scholarship cuts fees to USD $600 at CFA-affiliated universities.",
+      "summary_ms": "Pengurangan yuran besar untuk pelajar kewangan dan perniagaan yang menduduki peperiksaan CFA: Biasiswa Akses mengurangkan yuran ke USD $400 (mana-mana universiti, berdasarkan keperluan) manakala Biasiswa Pelajar ke USD $600 di universiti rakan CFA.",
+      "value_highlight": "Save ~60% (Exam From USD $400)",
+      "value_highlight_ms": "Jimat ~60% (Peperiksaan Dari USD $400)",
+      "estimated_value_rm": 3200,
+      "application_steps": [
+        {
+          "step_en": "Check whether your university is a CFA Institute University Affiliation partner (for Student Scholarship) or apply directly to the need-based Access Scholarship.",
+          "step_ms": "Semak sama ada universiti anda ialah rakan gabungan CFA Institute (untuk Biasiswa Pelajar) atau mohon terus Biasiswa Akses berdasarkan keperluan kewangan."
+        },
+        {
+          "step_en": "Do NOT register for the exam before submitting your scholarship application—wait for the award decision first.",
+          "step_ms": "JANGAN daftar peperiksaan sebelum menghantar permohonan biasiswa—tunggu keputusan kelulusan terlebih dahulu."
+        }
+      ],
+      "required_documents": [
+        "University Enrollment Verification",
+        "Financial Need Essay (Access Scholarship)"
+      ],
+      "required_documents_ms": [
+        "Pengesahan Pendaftaran Universiti",
+        "Esei Keperluan Kewangan (Biasiswa Akses)"
+      ],
+      "official_url": "https://www.cfainstitute.org/programs/cfa-program/scholarships",
+      "verification_method": "UNIVERSITY_PARTNER",
+      "warnings_en": "Never register and pay for a CFA exam while a scholarship application is pending—doing so automatically voids your scholarship application.",
+      "warnings_ms": "Jangan daftar atau bayar peperiksaan CFA semasa permohonan biasiswa masih diproses kerana ia akan membatalkan permohonan secara automatik.",
+      "status": "ACTIVE",
+      "is_emergency_resource": false,
+      "search_keywords": [
+        "cfa",
+        "finance",
+        "kewangan",
+        "investment",
+        "banking",
+        "scholarship",
+        "biasiswa",
+        "level 1"
+      ],
+      "rules": {
+        "education_levels": [
+          "DEGREE",
+          "MASTERS",
+          "PHD"
+        ],
+        "institution_types": [
+          "IPTA",
+          "IPTS",
+          "POLYTECHNIC",
+          "COMMUNITY_COLLEGE",
+          "MATRIC_IPG",
+          "PUBLIC_TVET",
+          "OVERSEAS"
+        ],
+        "student_stages": [
+          "CURRENT",
+          "FINAL_YEAR"
+        ],
+        "study_modes": [
+          "FULL_TIME",
+          "PART_TIME"
+        ],
+        "state_mode": "NONE",
+        "eligible_states": [],
+        "requires_inter_region_travel": false,
+        "income_tiers": [],
+        "max_household_income_rm": null,
+        "age_min": null,
+        "age_max": null,
+        "requires_malaysian_citizen": false,
+        "requires_muslim": false,
+        "requires_bumiputera": false,
+        "requires_oku": false,
+        "requires_ekasih": false,
+        "requires_str_household": false,
+        "requires_working_or_epf": false,
+        "requires_edu_email": false,
+        "ignores_income_if_oku": false
+      },
+      "deadlines": [
+        {
+          "type": "FIXED_DATE",
+          "open_date": "2027-02-09",
+          "close_date": "2027-03-02",
+          "relative_days_limit": null,
+          "typical_months": [
+            2,
+            3
+          ],
+          "notes_en": "Next Access Scholarship window (for Nov 2027 exams) runs 9 Feb – 2 Mar 2027.",
+          "notes_ms": "Tempoh Biasiswa Akses seterusnya (untuk peperiksaan Nov 2027) dibuka pada 9 Feb – 2 Mac 2027."
+        },
+        {
+          "type": "RECURRING_ANNUAL",
+          "open_date": null,
+          "close_date": null,
+          "relative_days_limit": null,
+          "typical_months": [
+            9,
+            10,
+            11,
+            12,
+            1,
+            2,
+            3,
+            4,
+            5,
+            6,
+            7
+          ],
+          "notes_en": "Student Scholarship cycle runs annually from 1 Sep to 15 Jul at CFA-affiliated universities.",
+          "notes_ms": "Kitaran Biasiswa Pelajar dibuka setiap tahun dari 1 Sep hingga 15 Jul di universiti rakan CFA."
+        }
+      ]
+    },
+    {
+      "slug": "pmi-student-membership-capm",
+      "category": "CERTIFICATIONS_UPSKILLING",
+      "provider_name": "Project Management Institute (PMI)",
+      "provider_type": "CORPORATE",
+      "title_en": "PMI Student Membership & CAPM Certification Discount",
+      "title_ms": "Keahlian Pelajar PMI & Diskaun Pensijilan CAPM",
+      "summary_en": "Full-time degree/diploma students pay only USD $26/year for PMI Student Membership—unlocking up to 30% off the CAPM (Certified Associate in Project Management) exam plus free PMBOK Guide PDF downloads.",
+      "summary_ms": "Pelajar sepenuh masa diploma/ijazah hanya membayar USD $26/tahun untuk Keahlian Pelajar PMI—membuka diskaun sehingga 30% untuk peperiksaan CAPM serta muat turun PDF PMBOK Guide percuma.",
+      "value_highlight": "Up to 30% Off CAPM + Free PMBOK",
+      "value_highlight_ms": "Diskaun 30% CAPM + PMBOK Percuma",
+      "estimated_value_rm": 450,
+      "application_steps": [
+        {
+          "step_en": "Visit pmi.org/membership/student and create a PMI account.",
+          "step_ms": "Layari pmi.org/membership/student dan cipta akaun PMI."
+        },
+        {
+          "step_en": "Verify full-time enrollment at an accredited college or university to unlock the USD $26 student membership rate and member exam pricing.",
+          "step_ms": "Sahkan pendaftaran sepenuh masa di IPT diiktiraf untuk menikmati kadar keahlian pelajar USD $26 dan harga peperiksaan ahli."
+        }
+      ],
+      "required_documents": [
+        "Proof of Full-Time Enrollment",
+        "Student ID or Confirmation Letter"
+      ],
+      "required_documents_ms": [
+        "Bukti Pendaftaran Sepenuh Masa",
+        "Kad Pelajar atau Surat Pengesahan"
+      ],
+      "official_url": "https://www.pmi.org/membership/student",
+      "verification_method": "STUDENT_CARD",
+      "warnings_en": "CAPM exam requires 23 hours of project management education (can be met via a university course or PMI online module).",
+      "warnings_ms": "Peperiksaan CAPM memerlukan 23 jam pendidikan pengurusan projek (boleh dipenuhi melalui kursus universiti atau modul dalam talian PMI).",
+      "status": "ACTIVE",
+      "is_emergency_resource": false,
+      "search_keywords": [
+        "pmi",
+        "capm",
+        "pmp",
+        "project management",
+        "pengurusan projek",
+        "pmbok",
+        "business",
+        "engineering"
+      ],
+      "rules": {
+        "education_levels": [
+          "DIPLOMA",
+          "DEGREE",
+          "MASTERS",
+          "PHD"
+        ],
+        "institution_types": [
+          "IPTA",
+          "IPTS",
+          "POLYTECHNIC",
+          "COMMUNITY_COLLEGE",
+          "MATRIC_IPG",
+          "PUBLIC_TVET",
+          "OVERSEAS"
+        ],
+        "student_stages": [
+          "FRESHIE_YR1",
+          "CURRENT",
+          "FINAL_YEAR"
+        ],
+        "study_modes": [
+          "FULL_TIME"
+        ],
+        "state_mode": "NONE",
+        "eligible_states": [],
+        "requires_inter_region_travel": false,
+        "income_tiers": [],
+        "max_household_income_rm": null,
+        "age_min": null,
+        "age_max": null,
+        "requires_malaysian_citizen": false,
+        "requires_muslim": false,
+        "requires_bumiputera": false,
+        "requires_oku": false,
+        "requires_ekasih": false,
+        "requires_str_household": false,
+        "requires_working_or_epf": false,
+        "requires_edu_email": false,
+        "ignores_income_if_oku": false
+      },
+      "deadlines": [
+        {
+          "type": "ALWAYS_OPEN",
+          "open_date": null,
+          "close_date": null,
+          "relative_days_limit": null,
+          "typical_months": [],
+          "notes_en": "Student membership and member exam discounts are available year-round.",
+          "notes_ms": "Keahlian pelajar dan diskaun peperiksaan ahli tersedia sepanjang tahun."
+        }
+      ]
+    },
+    {
+      "slug": "solidworks-skillforce-cswa-my",
+      "category": "CERTIFICATIONS_UPSKILLING",
+      "provider_name": "SOLIDWORKS / IME Technology MY",
+      "provider_type": "CORPORATE",
+      "title_en": "SOLIDWORKS SkillForce (Free CSWA Exam + CAD License for Interns)",
+      "title_ms": "SOLIDWORKS SkillForce (Peperiksaan CSWA & Lesen CAD Percuma)",
+      "summary_en": "Malaysian engineering and CAD students (18+) with a confirmed internship offer receive a free CSWA (Certified SOLIDWORKS Associate) exam voucher worth USD $99 plus free 3DEXPERIENCE SOLIDWORKS Premium for their 3–6 month internship.",
+      "summary_ms": "Pelajar kejuruteraan dan CAD di Malaysia (18+) dengan surat tawaran latihan industri layak menerima baucar peperiksaan CSWA percuma bernilai USD $99 serta lesen 3DEXPERIENCE SOLIDWORKS Premium sepanjang tempoh LI 3–6 bulan.",
+      "value_highlight": "Free $99 CSWA Exam + CAD License",
+      "value_highlight_ms": "Peperiksaan CSWA $99 + Lesen CAD Percuma",
+      "estimated_value_rm": 450,
+      "application_steps": [
+        {
+          "step_en": "Visit IME Technology's SOLIDWORKS SkillForce page (cadcam.com.my) or the SOLIDWORKS SkillForce portal.",
+          "step_ms": "Layari halaman SOLIDWORKS SkillForce IME Technology (cadcam.com.my) atau portal SOLIDWORKS SkillForce."
+        },
+        {
+          "step_en": "Submit your student ID and official internship offer letter (3–6 months duration) to receive your license and CSWA exam voucher.",
+          "step_ms": "Hantar kad pelajar dan surat tawaran latihan industri rasmi (tempoh 3–6 bulan) untuk menerima lesen serta baucar peperiksaan CSWA."
+        }
+      ],
+      "required_documents": [
+        "Internship Offer Letter (3–6 Months)",
+        "Valid Student ID"
+      ],
+      "required_documents_ms": [
+        "Surat Tawaran Latihan Industri (3–6 Bulan)",
+        "Kad Pelajar Sah"
+      ],
+      "official_url": "https://www.cadcam.com.my/",
+      "verification_method": "OFFER_LETTER",
+      "warnings_en": "Requires an active internship offer letter (Latihan Industri); students aged 18+ at Malaysian engineering/TVET institutions qualify.",
+      "warnings_ms": "Memerlukan surat tawaran Latihan Industri yang sah; terbuka kepada pelajar berumur 18+ di IPT/TVET Malaysia.",
+      "status": "ACTIVE",
+      "is_emergency_resource": false,
+      "search_keywords": [
+        "solidworks",
+        "cswa",
+        "cad",
+        "engineering",
+        "kejuruteraan",
+        "mechanical",
+        "ime technology",
+        "internship",
+        "li"
+      ],
+      "rules": {
+        "education_levels": [
+          "TVET_CERT",
+          "DIPLOMA",
+          "DEGREE"
+        ],
+        "institution_types": [
+          "IPTA",
+          "IPTS",
+          "POLYTECHNIC",
+          "COMMUNITY_COLLEGE",
+          "MATRIC_IPG",
+          "PUBLIC_TVET"
+        ],
+        "student_stages": [
+          "CURRENT",
+          "FINAL_YEAR"
+        ],
+        "study_modes": [
+          "FULL_TIME",
+          "PART_TIME"
+        ],
+        "state_mode": "NONE",
+        "eligible_states": [],
+        "requires_inter_region_travel": false,
+        "income_tiers": [],
+        "max_household_income_rm": null,
+        "age_min": 18,
+        "age_max": null,
+        "requires_malaysian_citizen": false,
+        "requires_muslim": false,
+        "requires_bumiputera": false,
+        "requires_oku": false,
+        "requires_ekasih": false,
+        "requires_str_household": false,
+        "requires_working_or_epf": false,
+        "requires_edu_email": false,
+        "ignores_income_if_oku": false
+      },
+      "deadlines": [
+        {
+          "type": "ALWAYS_OPEN",
+          "open_date": null,
+          "close_date": null,
+          "relative_days_limit": null,
+          "typical_months": [],
+          "notes_en": "Apply once you receive your official internship offer letter.",
+          "notes_ms": "Mohon sebaik sahaja anda menerima surat tawaran latihan industri rasmi."
+        }
+      ]
+    },
+    {
+      "slug": "huawei-ict-academy-hcia",
+      "category": "CERTIFICATIONS_UPSKILLING",
+      "provider_name": "Huawei ICT Academy",
+      "provider_type": "CORPORATE",
+      "title_en": "Huawei ICT Academy Free Courses & HCIA Exam Vouchers",
+      "title_ms": "Kursus Percuma Akademi ICT Huawei & Baucar Peperiksaan HCIA",
+      "summary_en": "Access 250+ free networking, 5G, Cloud, AI, and Cybersecurity courses on Huawei Talent Online. Students at partner Malaysian universities can also claim free HCIA Pearson VUE exam vouchers through campus academies and Huawei ICT Competition tracks.",
+      "summary_ms": "Akses 250+ kursus percuma rangkaian, 5G, Awan, AI, dan Keselamatan Siber di Huawei Talent Online. Pelajar di universiti rakan kongsi Malaysia juga boleh menebus baucar peperiksaan HCIA Pearson VUE percuma melalui akademi kampus.",
+      "value_highlight": "Free Courses + Partner HCIA Vouchers",
+      "value_highlight_ms": "Kursus Percuma + Baucar HCIA Kampus",
+      "estimated_value_rm": 850,
+      "application_steps": [
+        {
+          "step_en": "Register a student account on Huawei Talent Online (e.huawei.com/en/talent/).",
+          "step_ms": "Daftar akaun pelajar di Huawei Talent Online (e.huawei.com/en/talent/)."
+        },
+        {
+          "step_en": "Associate your account with your Malaysian university's Huawei ICT Academy (or join the annual Huawei ICT Competition) to unlock free HCIA exam voucher allocations.",
+          "step_ms": "Pautkan akaun anda dengan Akademi ICT Huawei universiti Malaysia anda (atau sertai Pertandingan ICT Huawei tahunan) untuk baucar peperiksaan HCIA percuma."
+        }
+      ],
+      "required_documents": [
+        "University Student Email / ID",
+        "Partner Academy Association (for HCIA Vouchers)"
+      ],
+      "required_documents_ms": [
+        "Emel / Kad Pelajar Universiti",
+        "Pautan Akademi Rakan Kongsi (untuk Baucar HCIA)"
+      ],
+      "official_url": "https://e.huawei.com/en/talent/",
+      "verification_method": "UNIVERSITY_PARTNER",
+      "warnings_en": "Online courses and completion certificates are free for everyone, while free Pearson VUE HCIA exam vouchers depend on partner-university quotas or competition milestones.",
+      "warnings_ms": "Kursus dalam talian dan sijil penyertaan percuma untuk semua, manakala baucar peperiksaan HCIA Pearson VUE percuma tertakluk kepada kuota universiti rakan kongsi.",
+      "status": "ACTIVE",
+      "is_emergency_resource": false,
+      "search_keywords": [
+        "huawei",
+        "hcia",
+        "hcip",
+        "networking",
+        "5g",
+        "ict academy",
+        "telecommunications",
+        "engineering",
+        "cloud"
+      ],
+      "rules": {
+        "education_levels": [
+          "FOUNDATION",
+          "MATRICULATION",
+          "TVET_CERT",
+          "DIPLOMA",
+          "DEGREE",
+          "MASTERS",
+          "PHD"
+        ],
+        "institution_types": [
+          "IPTA",
+          "IPTS",
+          "POLYTECHNIC",
+          "COMMUNITY_COLLEGE",
+          "MATRIC_IPG",
+          "PUBLIC_TVET"
+        ],
+        "student_stages": [
+          "FRESHIE_YR1",
+          "CURRENT",
+          "FINAL_YEAR"
+        ],
+        "study_modes": [
+          "FULL_TIME",
+          "PART_TIME"
+        ],
+        "state_mode": "NONE",
+        "eligible_states": [],
+        "requires_inter_region_travel": false,
+        "income_tiers": [],
+        "max_household_income_rm": null,
+        "age_min": null,
+        "age_max": null,
+        "requires_malaysian_citizen": false,
+        "requires_muslim": false,
+        "requires_bumiputera": false,
+        "requires_oku": false,
+        "requires_ekasih": false,
+        "requires_str_household": false,
+        "requires_working_or_epf": false,
+        "requires_edu_email": false,
+        "ignores_income_if_oku": false
+      },
+      "deadlines": [
+        {
+          "type": "ALWAYS_OPEN",
+          "open_date": null,
+          "close_date": null,
+          "relative_days_limit": null,
+          "typical_months": [],
+          "notes_en": "Self-paced training is open year-round; campus voucher batches and Huawei ICT Competition open each academic year.",
+          "notes_ms": "Latihan kendiri dibuka sepanjang tahun; agihan baucar kampus dan Pertandingan ICT Huawei dibuka setiap tahun akademik."
+        }
+      ]
+    },
+    {
+      "slug": "google-skillshop-ads-ga4-certs",
+      "category": "CERTIFICATIONS_UPSKILLING",
+      "provider_name": "Google Skillshop",
+      "provider_type": "CORPORATE",
+      "title_en": "Google Skillshop Certifications (Google Ads, GA4 & Digital Marketing)",
+      "title_ms": "Pensijilan Google Skillshop (Google Ads, GA4 & Pemasaran Digital)",
+      "summary_en": "100% free official Google certifications covering Google Ads (Search, Display, Video, Measurement), Google Analytics 4 (GA4), and Fundamentals of Digital Marketing—widely recognized for marketing, business, and mass comm resumes.",
+      "summary_ms": "Pensijilan rasmi Google 100% percuma merangkumi Google Ads (Search, Display, Video), Google Analytics 4 (GA4), dan Asas Pemasaran Digital—sangat diiktiraf untuk resume pemasaran, perniagaan, dan komunikasi massa.",
+      "value_highlight": "100% Free Official Google Certs",
+      "value_highlight_ms": "Sijil Rasmi Google 100% Percuma",
+      "estimated_value_rm": 300,
+      "application_steps": [
+        {
+          "step_en": "Sign in to skillshop.withgoogle.com using any Google account.",
+          "step_ms": "Log masuk ke skillshop.withgoogle.com menggunakan mana-mana akaun Google."
+        },
+        {
+          "step_en": "Complete the free learning path and pass the online assessment (80% passing score) to download your official certificate.",
+          "step_ms": "Tamatkan modul pembelajaran percuma dan lulus penilaian dalam talian (markah lulus 80%) untuk muat turun sijil rasmi."
+        }
+      ],
+      "required_documents": [
+        "Google Account"
+      ],
+      "required_documents_ms": [
+        "Akaun Google"
+      ],
+      "official_url": "https://skillshop.withgoogle.com/",
+      "verification_method": "FREE_ACCOUNT",
+      "warnings_en": "Google Ads and GA4 certifications stay valid for 1 year and can be renewed for free online.",
+      "warnings_ms": "Pensijilan Google Ads dan GA4 sah selama 1 tahun dan boleh diperbaharui secara percuma dalam talian.",
+      "status": "ACTIVE",
+      "is_emergency_resource": false,
+      "search_keywords": [
+        "google skillshop",
+        "google ads",
+        "ga4",
+        "google analytics",
+        "digital marketing",
+        "pemasaran digital",
+        "mass comm",
+        "business"
+      ],
+      "rules": {
+        "education_levels": [
+          "FORM_6",
+          "MATRICULATION",
+          "FOUNDATION",
+          "TVET_CERT",
+          "DIPLOMA",
+          "DEGREE",
+          "MASTERS",
+          "PHD"
+        ],
+        "institution_types": [
+          "IPTA",
+          "IPTS",
+          "POLYTECHNIC",
+          "COMMUNITY_COLLEGE",
+          "MATRIC_IPG",
+          "PUBLIC_TVET",
+          "OVERSEAS"
+        ],
+        "student_stages": [
+          "PROSPECTIVE",
+          "FRESHIE_YR1",
+          "CURRENT",
+          "FINAL_YEAR"
+        ],
+        "study_modes": [
+          "FULL_TIME",
+          "PART_TIME"
+        ],
+        "state_mode": "NONE",
+        "eligible_states": [],
+        "requires_inter_region_travel": false,
+        "income_tiers": [],
+        "max_household_income_rm": null,
+        "age_min": null,
+        "age_max": null,
+        "requires_malaysian_citizen": false,
+        "requires_muslim": false,
+        "requires_bumiputera": false,
+        "requires_oku": false,
+        "requires_ekasih": false,
+        "requires_str_household": false,
+        "requires_working_or_epf": false,
+        "requires_edu_email": false,
+        "ignores_income_if_oku": false
+      },
+      "deadlines": [
+        {
+          "type": "ALWAYS_OPEN",
+          "open_date": null,
+          "close_date": null,
+          "relative_days_limit": null,
+          "typical_months": [],
+          "notes_en": "Self-paced training and certification exams are free year-round.",
+          "notes_ms": "Latihan kendiri dan peperiksaan pensijilan percuma sepanjang tahun."
+        }
+      ]
+    },
+    {
+      "slug": "hubspot-academy-marketing-crm-certs",
+      "category": "CERTIFICATIONS_UPSKILLING",
+      "provider_name": "HubSpot Academy",
+      "provider_type": "CORPORATE",
+      "title_en": "HubSpot Academy Certifications (Inbound Marketing, SEO & CRM)",
+      "title_ms": "Pensijilan HubSpot Academy (Pemasaran Inbound, SEO & CRM)",
+      "summary_en": "Free, LinkedIn-embeddable industry certifications covering Inbound Marketing, Content Marketing, SEO, Social Media Strategy, Digital Advertising, and Sales/CRM operations.",
+      "summary_ms": "Pensijilan industri percuma yang boleh dipaut terus ke LinkedIn merangkumi Pemasaran Inbound, Pemasaran Kandungan, SEO, Strategi Media Sosial, Pengiklanan Digital, dan operasi Jualan/CRM.",
+      "value_highlight": "Free LinkedIn-Verified Certs",
+      "value_highlight_ms": "Sijil Percuma Disahkan LinkedIn",
+      "estimated_value_rm": 300,
+      "application_steps": [
+        {
+          "step_en": "Sign up for a free HubSpot Academy account at academy.hubspot.com.",
+          "step_ms": "Daftar akaun percuma HubSpot Academy di academy.hubspot.com."
+        },
+        {
+          "step_en": "Choose a certification course, complete the short video lessons and practical exercises, and pass the online exam to add the badge to LinkedIn.",
+          "step_ms": "Pilih kursus pensijilan, tonton pelajaran video ringkas dan latihan praktikal, kemudian lulus peperiksaan untuk tambah lencana ke LinkedIn."
+        }
+      ],
+      "required_documents": [
+        "Free HubSpot Account"
+      ],
+      "required_documents_ms": [
+        "Akaun HubSpot Percuma"
+      ],
+      "official_url": "https://academy.hubspot.com/",
+      "verification_method": "FREE_ACCOUNT",
+      "warnings_en": "Some tracks require a brief practical submission (e.g., building a sample workflow in a free HubSpot sandbox) before the badge is issued.",
+      "warnings_ms": "Sesetengah trek memerlukan latihan praktikal ringkas dalam akaun percubaan percuma HubSpot sebelum sijil dikeluarkan.",
+      "status": "ACTIVE",
+      "is_emergency_resource": false,
+      "search_keywords": [
+        "hubspot",
+        "seo",
+        "inbound marketing",
+        "social media",
+        "content marketing",
+        "crm",
+        "business",
+        "pemasaran"
+      ],
+      "rules": {
+        "education_levels": [
+          "FORM_6",
+          "MATRICULATION",
+          "FOUNDATION",
+          "TVET_CERT",
+          "DIPLOMA",
+          "DEGREE",
+          "MASTERS",
+          "PHD"
+        ],
+        "institution_types": [
+          "IPTA",
+          "IPTS",
+          "POLYTECHNIC",
+          "COMMUNITY_COLLEGE",
+          "MATRIC_IPG",
+          "PUBLIC_TVET",
+          "OVERSEAS"
+        ],
+        "student_stages": [
+          "PROSPECTIVE",
+          "FRESHIE_YR1",
+          "CURRENT",
+          "FINAL_YEAR"
+        ],
+        "study_modes": [
+          "FULL_TIME",
+          "PART_TIME"
+        ],
+        "state_mode": "NONE",
+        "eligible_states": [],
+        "requires_inter_region_travel": false,
+        "income_tiers": [],
+        "max_household_income_rm": null,
+        "age_min": null,
+        "age_max": null,
+        "requires_malaysian_citizen": false,
+        "requires_muslim": false,
+        "requires_bumiputera": false,
+        "requires_oku": false,
+        "requires_ekasih": false,
+        "requires_str_household": false,
+        "requires_working_or_epf": false,
+        "requires_edu_email": false,
+        "ignores_income_if_oku": false
+      },
+      "deadlines": [
+        {
+          "type": "ALWAYS_OPEN",
+          "open_date": null,
+          "close_date": null,
+          "relative_days_limit": null,
+          "typical_months": [],
+          "notes_en": "Open year-round with unlimited free course access and exam retakes.",
+          "notes_ms": "Dibuka sepanjang tahun dengan akses kursus dan ulangan peperiksaan percuma."
+        }
       ]
     }
   ],

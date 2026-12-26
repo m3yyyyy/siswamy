@@ -8,7 +8,8 @@ export type BenefitCategory =
   | "BANKING_INSURANCE_WELFARE"
   | "HEALTH_MENTAL_SCAM_SAFETY"
   | "INTERNSHIP_LABOUR_ACADEMIC"
-  | "RETAIL_STREAMING_LEISURE";
+  | "RETAIL_STREAMING_LEISURE"
+  | "CERTIFICATIONS_UPSKILLING";
 
 export type ProviderType =
   | "FEDERAL"
@@ -221,6 +222,10 @@ export const CATEGORY_LABELS: Record<
   RETAIL_STREAMING_LEISURE: {
     en: "Retail & Streaming",
     ms: "Runcit & Penstriman",
+  },
+  CERTIFICATIONS_UPSKILLING: {
+    en: "Certifications & Upskilling",
+    ms: "Sijil & Kemahiran",
   },
 };
 

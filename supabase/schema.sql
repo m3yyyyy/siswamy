@@ -30,7 +30,8 @@ create table if not exists public.benefits (
       'BANKING_INSURANCE_WELFARE',
       'HEALTH_MENTAL_SCAM_SAFETY',
       'INTERNSHIP_LABOUR_ACADEMIC',
-      'RETAIL_STREAMING_LEISURE'
+      'RETAIL_STREAMING_LEISURE',
+      'CERTIFICATIONS_UPSKILLING'
     )
   ),
   provider_name text not null,
