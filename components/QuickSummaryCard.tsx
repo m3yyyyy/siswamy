@@ -21,6 +21,7 @@ interface QuickSummaryCardProps {
   onToggleClosingSoon: () => void;
   homeStateLabel?: string;
   campusStateLabel?: string;
+  shareUrl?: string;
 }
 
 export interface StackableSummary {
@@ -178,6 +179,7 @@ export default function QuickSummaryCard({
   onToggleClosingSoon,
   homeStateLabel,
   campusStateLabel,
+  shareUrl,
 }: QuickSummaryCardProps) {
   const nowMs = useSyncExternalStore(
     subscribeNoop,
@@ -208,21 +210,24 @@ export default function QuickSummaryCard({
           ? "Koridor Pelajar Malaysia"
           : "Malaysia Student Corridor";
 
+    const targetUrl = shareUrl || "https://siswamy.vercel.app";
+
     if (lang === "ms") {
       const certNote =
         certCount > 0 ? ` (termasuk ${certCount} sijil percuma/diskaun)` : "";
-      return `Koridor ${corridor}: aku layak ${summary.matchedCount} manfaat pelajar ~RM${rmText}+${certNote} kat SiswaMY.\n\nCuba check koridor korang secara percuma (tak perlu login): https://siswamy.vercel.app`;
+      return `Koridor ${corridor}: aku layak ${summary.matchedCount} manfaat pelajar ~RM${rmText}+${certNote} kat SiswaMY.\n\nCuba check koridor korang secara percuma (tak perlu login): ${targetUrl}`;
     }
 
     const certNote =
       certCount > 0 ? ` (incl. ${certCount} free/discounted certs)` : "";
-    return `${corridor} corridor: I matched ${summary.matchedCount} Malaysian student benefits (~RM${rmText}+${certNote}) on SiswaMY.\n\nCheck what you qualify for free (no sign-up): https://siswamy.vercel.app`;
+    return `${corridor} corridor: I matched ${summary.matchedCount} Malaysian student benefits (~RM${rmText}+${certNote}) on SiswaMY.\n\nCheck what you qualify for free (no sign-up): ${targetUrl}`;
   }, [
     summary.matchedCount,
     summary.stackableRm,
     certCount,
     homeStateLabel,
     campusStateLabel,
+    shareUrl,
     lang,
   ]);
 
@@ -278,6 +283,13 @@ export default function QuickSummaryCard({
               {lang === "ms"
                 ? `+ ${summary.majorAidCount} biasiswa / pinjaman penuh turut layak`
                 : `+ ${summary.majorAidCount} major scholarships / loans also eligible`}
+            </p>
+          )}
+          {certCount > 0 && (
+            <p className="mt-0.5 text-[11px] font-medium text-indigo-600 dark:text-indigo-300">
+              {lang === "ms"
+                ? `+ ${certCount} sijil & kemahiran percuma / diskaun layak`
+                : `+ ${certCount} free & discounted certifications eligible`}
             </p>
           )}
         </div>

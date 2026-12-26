@@ -6,8 +6,11 @@ import { AnimatePresence, motion } from "motion/react";
 import {
   AlertTriangle,
   ArrowLeft,
+  ArrowLeftRight,
   Award,
   Bookmark,
+  CheckCircle2,
+  Clock,
   CalendarClock,
   Coins,
   GraduationCap,
@@ -146,6 +149,178 @@ type CategoryGroup =
   | "CERTIFICATIONS"
   | "EMERGENCY"
   | "CLOSING";
+
+type CertFaculty =
+  | "ALL"
+  | "GOV_ALL"
+  | "TECH_CLOUD"
+  | "FINANCE_ACC"
+  | "ENG_ARCH"
+  | "HEALTH_EDU"
+  | "LAW_BIZ"
+  | "CREATIVE_GAME";
+
+const CERT_FACULTY_OPTIONS: Array<{
+  id: CertFaculty;
+  en: string;
+  ms: string;
+}> = [
+  { id: "ALL", en: "All Certs", ms: "Semua" },
+  { id: "GOV_ALL", en: "Gov & All Faculties", ms: "Kerajaan & Semua" },
+  { id: "TECH_CLOUD", en: "Tech & Cloud", ms: "Tech & Awan" },
+  { id: "FINANCE_ACC", en: "Accounting & Finance", ms: "Akaun & Kewangan" },
+  { id: "ENG_ARCH", en: "Engineering & GIS", ms: "Kejuruteraan & GIS" },
+  { id: "HEALTH_EDU", en: "Health & Edu", ms: "Kesihatan & Edu" },
+  { id: "LAW_BIZ", en: "Law & Marketing", ms: "Undang-Undang & Biz" },
+  { id: "CREATIVE_GAME", en: "Creative & 3D", ms: "Kreatif & 3D" },
+];
+
+const CERT_FACULTY_SET = new Set<CertFaculty>(
+  CERT_FACULTY_OPTIONS.map((f) => f.id)
+);
+
+const CERT_FACULTY_BY_SLUG: Record<string, Exclude<CertFaculty, "ALL">> = {
+  "rakyat-digital-coursera-pass": "GOV_ALL",
+  "ai-untuk-rakyat-2": "GOV_ALL",
+  "yayasan-peneraju-tech-pro-certs": "GOV_ALL",
+  "google-career-certificates-gemilang-my": "GOV_ALL",
+  "aws-student-rewards-builder-center": "TECH_CLOUD",
+  "oracle-oci-ai-free-certifications": "TECH_CLOUD",
+  "mongodb-associate-student-cert": "TECH_CLOUD",
+  "microsoft-applied-skills-academic-certs": "TECH_CLOUD",
+  "freecodecamp-microsoft-csharp-certs": "TECH_CLOUD",
+  "micpa-student-sponsorship-programme": "FINANCE_ACC",
+  "acca-accelerate-malaysia": "FINANCE_ACC",
+  "cfa-program-student-access-scholarships": "FINANCE_ACC",
+  "pmi-student-membership-capm": "FINANCE_ACC",
+  "solidworks-skillforce-cswa-my": "ENG_ARCH",
+  "huawei-ict-academy-hcia": "ENG_ARCH",
+  "esri-training-gis-moocs": "ENG_ARCH",
+  "who-academy-openwho-health-certs": "HEALTH_EDU",
+  "nida-good-clinical-practice-gcp": "HEALTH_EDU",
+  "unicef-agora-un-certificates": "HEALTH_EDU",
+  "forage-virtual-job-simulations": "LAW_BIZ",
+  "wipo-academy-dl101-ip-cert": "LAW_BIZ",
+  "google-skillshop-ads-ga4-certs": "LAW_BIZ",
+  "hubspot-academy-marketing-crm-certs": "LAW_BIZ",
+  "unity-learn-pathways-student-plan": "CREATIVE_GAME",
+  "canva-design-school-certs": "CREATIVE_GAME",
+};
+
+function getCertFaculty(b: MatchedBenefit): Exclude<CertFaculty, "ALL"> {
+  if (CERT_FACULTY_BY_SLUG[b.slug]) return CERT_FACULTY_BY_SLUG[b.slug];
+  const hay = `${b.slug} ${b.title_en} ${(b.search_keywords ?? []).join(" ")}`.toLowerCase();
+  if (/who|health|clinical|medic|unicef|psych/.test(hay)) return "HEALTH_EDU";
+  if (/acca|micpa|cfa|pmi|finance|account/.test(hay)) return "FINANCE_ACC";
+  if (/solidworks|cad|esri|gis|huawei|engineer/.test(hay)) return "ENG_ARCH";
+  if (/forage|wipo|law|skillshop|hubspot|marketing/.test(hay)) return "LAW_BIZ";
+  if (/unity|canva|design|creative|3d/.test(hay)) return "CREATIVE_GAME";
+  if (/rakyat|peneraju|gemilang|gov/.test(hay)) return "GOV_ALL";
+  return "TECH_CLOUD";
+}
+
+const GROUP_TO_TAB_PARAM: Record<CategoryGroup, string | null> = {
+  ALL: null,
+  CASH_ZAKAT: "cash",
+  TRANSIT: "transit",
+  SCHOLARSHIPS: "scholarships",
+  TECH_LEARNING: "tech",
+  CERTIFICATIONS: "certifications",
+  EMERGENCY: "emergency",
+  CLOSING: "closing",
+};
+
+const TAB_PARAM_TO_GROUP: Record<string, CategoryGroup> = {
+  all: "ALL",
+  cash: "CASH_ZAKAT",
+  zakat: "CASH_ZAKAT",
+  transit: "TRANSIT",
+  scholarships: "SCHOLARSHIPS",
+  tech: "TECH_LEARNING",
+  certifications: "CERTIFICATIONS",
+  certs: "CERTIFICATIONS",
+  emergency: "EMERGENCY",
+  closing: "CLOSING",
+};
+
+type ClaimStatus = "SAVED" | "APPLIED" | "CLAIMED";
+
+const CLAIM_STORAGE_KEY = "siswamy_claim_statuses_v1";
+const EMPTY_CLAIMS: Record<string, ClaimStatus> = {};
+const claimListeners = new Set<() => void>();
+let cachedClaimsRaw: string | null = null;
+let cachedClaimsParsed: Record<string, ClaimStatus> = EMPTY_CLAIMS;
+
+function subscribeClaims(cb: () => void) {
+  claimListeners.add(cb);
+  return () => {
+    claimListeners.delete(cb);
+  };
+}
+
+function getClaimSnapshot(): Record<string, ClaimStatus> {
+  if (typeof window === "undefined") return EMPTY_CLAIMS;
+  try {
+    const raw = window.localStorage.getItem(CLAIM_STORAGE_KEY);
+    if (raw === cachedClaimsRaw) return cachedClaimsParsed;
+    cachedClaimsRaw = raw;
+    if (!raw) {
+      cachedClaimsParsed = EMPTY_CLAIMS;
+      return cachedClaimsParsed;
+    }
+    const parsed = JSON.parse(raw);
+    if (parsed && typeof parsed === "object" && !Array.isArray(parsed)) {
+      cachedClaimsParsed = parsed as Record<string, ClaimStatus>;
+      return cachedClaimsParsed;
+    }
+  } catch {
+    // ignore storage errors
+  }
+  cachedClaimsParsed = EMPTY_CLAIMS;
+  return cachedClaimsParsed;
+}
+
+function writeClaimStatuses(next: Record<string, ClaimStatus>) {
+  const serialized = JSON.stringify(next);
+  cachedClaimsRaw = serialized;
+  cachedClaimsParsed = next;
+  if (typeof window !== "undefined") {
+    try {
+      window.localStorage.setItem(CLAIM_STORAGE_KEY, serialized);
+    } catch {
+      // ignore storage errors
+    }
+  }
+  claimListeners.forEach((fn) => fn());
+}
+
+function useClaimStatuses() {
+  const claimMap = useSyncExternalStore(
+    subscribeClaims,
+    getClaimSnapshot,
+    () => EMPTY_CLAIMS
+  );
+
+  function cycleClaimStatus(slug: string): ClaimStatus {
+    const current: ClaimStatus = claimMap[slug] ?? "SAVED";
+    const next: ClaimStatus =
+      current === "SAVED"
+        ? "APPLIED"
+        : current === "APPLIED"
+          ? "CLAIMED"
+          : "SAVED";
+    const updated = { ...claimMap };
+    if (next === "SAVED") delete updated[slug];
+    else updated[slug] = next;
+    writeClaimStatuses(updated);
+    if (next === "CLAIMED") playUiSound("success");
+    else if (next === "APPLIED") playUiSound("switch");
+    else playUiSound("unpop");
+    return next;
+  }
+
+  return { claimMap, cycleClaimStatus };
+}
 
 type SortMode = "relevance" | "value" | "az";
 
@@ -426,6 +601,8 @@ export default function BenefitsHubClient() {
   const [error, setError] = useState<string | null>(null);
 
   const [selectedGroup, setSelectedGroup] = useState<CategoryGroup>("ALL");
+  const [certFaculty, setCertFaculty] = useState<CertFaculty>("ALL");
+  const urlReadyRef = useRef(false);
   const [searchQuery, setSearchQuery] = useState("");
   const [sortMode, setSortMode] = useState<SortMode>("relevance");
   const [mobileMapOpen, setMobileMapOpen] = useState(false);
@@ -440,6 +617,7 @@ export default function BenefitsHubClient() {
   const mapSectionRef = useRef<HTMLDivElement>(null);
   const { savedSlugs, toggleSlug } = useSavedSlugs();
   const savedSet = useMemo(() => new Set(savedSlugs), [savedSlugs]);
+  const { claimMap, cycleClaimStatus } = useClaimStatuses();
 
   const nowMs = useSyncExternalStore(
     subscribeNowNoop,
@@ -488,11 +666,58 @@ export default function BenefitsHubClient() {
   useEffect(() => {
     let cancelled = false;
     async function loadInitial() {
+      let initialProfile = DEFAULT_PROFILE;
+      if (typeof window !== "undefined") {
+        const params = new URLSearchParams(window.location.search);
+        const from = params.get("from")?.toUpperCase() as MalaysianState | undefined;
+        const to = params.get("to")?.toUpperCase() as MalaysianState | undefined;
+        const tier = params.get("tier")?.toUpperCase() as StudentProfile["income_tier"] | undefined;
+        const tab = params.get("tab")?.toLowerCase();
+        const fac = params.get("faculty")?.toUpperCase() as CertFaculty | undefined;
+
+        const validStates = new Set(STATE_OPTIONS.map((s) => s.code));
+        const validTiers = new Set(["B40", "M40", "T20"]);
+        const next: StudentProfile = { ...DEFAULT_PROFILE };
+        let profileChanged = false;
+
+        if (from && validStates.has(from)) {
+          next.home_state = from;
+          profileChanged = true;
+        }
+        if (to && validStates.has(to)) {
+          next.campus_state = to;
+          profileChanged = true;
+        }
+        if (tier && validTiers.has(tier)) {
+          next.income_tier = tier;
+          profileChanged = true;
+        }
+        if (profileChanged) {
+          prevCorridorRef.current = `${next.home_state}-${next.campus_state}`;
+          initialProfile = next;
+          setProfile(next);
+        }
+
+        if (tab) {
+          if (tab === "saved") {
+            setActiveView("saved");
+          } else if (tab === "checklist") {
+            setActiveView("checklist");
+          } else if (TAB_PARAM_TO_GROUP[tab]) {
+            setSelectedGroup(TAB_PARAM_TO_GROUP[tab]);
+          }
+        }
+        if (fac && CERT_FACULTY_SET.has(fac)) {
+          setCertFaculty(fac);
+        }
+        urlReadyRef.current = true;
+      }
+
       try {
         const res = await fetch("/api/match", {
           method: "POST",
           headers: { "Content-Type": "application/json" },
-          body: JSON.stringify(DEFAULT_PROFILE),
+          body: JSON.stringify(initialProfile),
         });
         const json = await res.json();
         if (cancelled) return;
@@ -615,6 +840,89 @@ export default function BenefitsHubClient() {
     return counts;
   }, [benefits, nowMs]);
 
+  useEffect(() => {
+    if (!urlReadyRef.current || typeof window === "undefined") return;
+    const params = new URLSearchParams();
+    if (profile.home_state !== DEFAULT_PROFILE.home_state) {
+      params.set("from", profile.home_state);
+    }
+    if (profile.campus_state !== DEFAULT_PROFILE.campus_state) {
+      params.set("to", profile.campus_state);
+    }
+    if (profile.income_tier !== DEFAULT_PROFILE.income_tier) {
+      params.set("tier", profile.income_tier);
+    }
+    if (activeView === "saved") {
+      params.set("tab", "saved");
+    } else if (activeView === "checklist") {
+      params.set("tab", "checklist");
+    } else {
+      const tabVal = GROUP_TO_TAB_PARAM[selectedGroup];
+      if (tabVal) params.set("tab", tabVal);
+      if (selectedGroup === "CERTIFICATIONS" && certFaculty !== "ALL") {
+        params.set("faculty", certFaculty.toLowerCase());
+      }
+    }
+    const qs = params.toString();
+    const target = qs ? `${window.location.pathname}?${qs}` : window.location.pathname;
+    window.history.replaceState(null, "", target);
+  }, [
+    profile.home_state,
+    profile.campus_state,
+    profile.income_tier,
+    activeView,
+    selectedGroup,
+    certFaculty,
+  ]);
+
+  const shareDeepLink = useMemo(() => {
+    const params = new URLSearchParams();
+    params.set("from", profile.home_state);
+    params.set("to", profile.campus_state);
+    params.set("tier", profile.income_tier);
+    const tabVal = GROUP_TO_TAB_PARAM[selectedGroup];
+    if (tabVal) params.set("tab", tabVal);
+    return `https://siswamy.vercel.app/?${params.toString()}`;
+  }, [profile.home_state, profile.campus_state, profile.income_tier, selectedGroup]);
+
+  const certFacultyCounts = useMemo(() => {
+    const counts: Record<CertFaculty, number> = {
+      ALL: 0,
+      GOV_ALL: 0,
+      TECH_CLOUD: 0,
+      FINANCE_ACC: 0,
+      ENG_ARCH: 0,
+      HEALTH_EDU: 0,
+      LAW_BIZ: 0,
+      CREATIVE_GAME: 0,
+    };
+    for (const b of benefits) {
+      if (b.category !== "CERTIFICATIONS_UPSKILLING") continue;
+      counts.ALL += 1;
+      counts[getCertFaculty(b)] += 1;
+    }
+    return counts;
+  }, [benefits]);
+
+  const savedTracker = useMemo(() => {
+    let total = 0;
+    let applied = 0;
+    let claimed = 0;
+    let unlockedRm = 0;
+    for (const b of benefits) {
+      if (!savedSet.has(b.slug)) continue;
+      total += 1;
+      const st = claimMap[b.slug] ?? "SAVED";
+      if (st === "APPLIED") applied += 1;
+      if (st === "CLAIMED") {
+        claimed += 1;
+        unlockedRm += b.estimated_value_rm || 0;
+      }
+    }
+    const pct = total > 0 ? Math.round((claimed / total) * 100) : 0;
+    return { total, applied, claimed, unlockedRm, pct };
+  }, [benefits, savedSet, claimMap]);
+
   const visibleBenefits = useMemo(() => {
     const q = searchQuery.trim().toLowerCase();
     const base = benefits.filter((b) => {
@@ -622,6 +930,14 @@ export default function BenefitsHubClient() {
       if (
         activeView === "matches" &&
         !matchesCategoryGroup(b, selectedGroup, nowMs)
+      ) {
+        return false;
+      }
+      if (
+        activeView === "matches" &&
+        selectedGroup === "CERTIFICATIONS" &&
+        certFaculty !== "ALL" &&
+        getCertFaculty(b) !== certFaculty
       ) {
         return false;
       }
@@ -663,7 +979,7 @@ export default function BenefitsHubClient() {
     sortMode,
     lang,
     nowMs,
-  ]);
+  , certFaculty]);
 
   const shortEdu = getEducationLabel(profile.education_level, lang).split(" ")[0];
   const shortInst = getInstitutionLabel(profile.institution_type, lang).split(" ")[0];
@@ -774,6 +1090,110 @@ export default function BenefitsHubClient() {
       </header>
 
       <main className="mx-auto w-full max-w-7xl flex-1 px-4 pt-4 sm:px-6 sm:pt-6">
+        {/* Instant Inline Corridor Bar (1-Tap Home -> Campus + Income Tier) */}
+        <section
+          data-corridor-bar="true"
+          className="mb-4 flex flex-wrap items-center justify-between gap-2.5 rounded-2xl border border-line bg-surface/95 px-3.5 py-2.5 shadow-xs backdrop-blur-xs"
+        >
+          <div className="flex flex-wrap items-center gap-2">
+            <span className="hidden text-[11px] font-semibold text-ink-muted sm:inline">
+              {lang === "ms" ? "Koridor Anda:" : "Your Corridor:"}
+            </span>
+
+            <label className="inline-flex items-center gap-1.5 rounded-xl border border-line bg-elevated/70 px-2.5 py-1.5 text-xs font-semibold text-ink transition focus-within:border-indigo-500/50">
+              <span className="h-2 w-2 shrink-0 rounded-full bg-rose-500" />
+              <span className="sr-only">
+                {lang === "ms" ? "Negeri Asal" : "Home State"}
+              </span>
+              <select
+                aria-label={lang === "ms" ? "Negeri Asal" : "Home State"}
+                value={profile.home_state}
+                onChange={(e) =>
+                  updateField("home_state", e.target.value as MalaysianState)
+                }
+                className="bg-transparent text-xs font-semibold text-ink focus:outline-none cursor-pointer"
+              >
+                {STATE_OPTIONS.map((st) => (
+                  <option key={st.code} value={st.code} className="bg-surface text-ink">
+                    {st.label} ({st.code})
+                  </option>
+                ))}
+              </select>
+            </label>
+
+            <button
+              type="button"
+              onClick={swapStates}
+              title={lang === "ms" ? "Tukar negeri asal & kampus" : "Swap home & campus state"}
+              aria-label={lang === "ms" ? "Tukar negeri asal & kampus" : "Swap home & campus state"}
+              className="inline-flex h-7 w-7 items-center justify-center rounded-full border border-line bg-surface text-ink-muted transition hover:border-indigo-500/40 hover:text-ink cursor-pointer"
+            >
+              <ArrowLeftRight className="h-3.5 w-3.5" />
+            </button>
+
+            <label className="inline-flex items-center gap-1.5 rounded-xl border border-line bg-elevated/70 px-2.5 py-1.5 text-xs font-semibold text-ink transition focus-within:border-indigo-500/50">
+              <span className="h-2 w-2 shrink-0 rounded-full bg-amber-400" />
+              <span className="sr-only">
+                {lang === "ms" ? "Negeri Kampus" : "Campus State"}
+              </span>
+              <select
+                aria-label={lang === "ms" ? "Negeri Kampus" : "Campus State"}
+                value={profile.campus_state}
+                onChange={(e) =>
+                  updateField("campus_state", e.target.value as MalaysianState)
+                }
+                className="bg-transparent text-xs font-semibold text-ink focus:outline-none cursor-pointer"
+              >
+                {STATE_OPTIONS.map((st) => (
+                  <option key={st.code} value={st.code} className="bg-surface text-ink">
+                    {st.label} ({st.code})
+                  </option>
+                ))}
+              </select>
+            </label>
+
+            <label className="inline-flex items-center rounded-xl border border-line bg-elevated/70 px-2.5 py-1.5 text-xs font-semibold text-ink transition focus-within:border-indigo-500/50">
+              <span className="sr-only">
+                {lang === "ms" ? "Kategori Pendapatan" : "Income Tier"}
+              </span>
+              <select
+                aria-label={lang === "ms" ? "Kategori Pendapatan" : "Income Tier"}
+                value={profile.income_tier}
+                onChange={(e) =>
+                  updateField(
+                    "income_tier",
+                    e.target.value as StudentProfile["income_tier"]
+                  )
+                }
+                className="bg-transparent font-mono text-xs font-bold text-ink focus:outline-none cursor-pointer"
+              >
+                <option value="B40" className="bg-surface text-ink">B40</option>
+                <option value="M40" className="bg-surface text-ink">M40</option>
+                <option value="T20" className="bg-surface text-ink">T20</option>
+              </select>
+            </label>
+          </div>
+
+          <div className="flex items-center gap-2.5">
+            <span className="inline-flex items-center gap-1.5 text-xs font-semibold text-emerald-600 dark:text-emerald-400">
+              <span className="h-2 w-2 rounded-full bg-emerald-500" />
+              <span className="tabular-nums">
+                {loading ? "—" : benefits.length}{" "}
+                {lang === "ms" ? "padanan aktif" : "active matches"}
+              </span>
+            </span>
+
+            <button
+              type="button"
+              onClick={() => setProfileDrawerOpen(true)}
+              className="hidden items-center gap-1 rounded-full border border-line bg-elevated/70 px-2.5 py-1 text-[11px] font-semibold text-ink-secondary transition hover:border-indigo-500/40 hover:text-ink sm:inline-flex cursor-pointer"
+            >
+              <SlidersHorizontal className="h-3 w-3" />
+              <span>{lang === "ms" ? "Profil Penuh" : "Full Profile"}</span>
+            </button>
+          </div>
+        </section>
+
         {/* #7 Mobile Compact Above-the-Fold Summary Strip (< md) */}
         <section className="space-y-3 md:hidden">
           <div className="flex items-center justify-between gap-2 text-xs">
@@ -920,6 +1340,7 @@ export default function BenefitsHubClient() {
             lang={lang}
             homeStateLabel={getStateName(profile.home_state)}
             campusStateLabel={getStateName(profile.campus_state)}
+            shareUrl={shareDeepLink}
             closingSoonActive={selectedGroup === "CLOSING"}
             onToggleClosingSoon={() => {
               setActiveView("matches");
@@ -1015,22 +1436,56 @@ export default function BenefitsHubClient() {
           <section className="mt-6 space-y-5">
             {/* #5 Single-Row 6 Grouped Category Pills + Compact Saved & Sort Controls */}
             {activeView === "saved" ? (
-              <div className="flex flex-wrap items-center justify-between gap-3">
-                <div className="flex items-center gap-2.5">
-                  <button
-                    type="button"
-                    onClick={() => setActiveView("matches")}
-                    className="inline-flex items-center gap-1.5 rounded-full border border-line bg-surface px-3.5 py-1.5 text-xs font-semibold text-ink transition hover:border-indigo-500/40 cursor-pointer"
-                  >
-                    <ArrowLeft className="h-3.5 w-3.5" />
-                    <span>{lang === "ms" ? "Semua Bantuan" : "All Benefits"}</span>
-                  </button>
-                  <span className="text-xs font-medium text-ink-muted">
-                    {lang === "ms"
-                      ? `${savedSlugs.length} bantuan disimpan pada pelayar anda`
-                      : `${savedSlugs.length} saved benefits on this device`}
-                  </span>
+              <div className="rounded-2xl border border-line bg-surface p-4 shadow-xs">
+                <div className="flex flex-wrap items-center justify-between gap-3">
+                  <div className="flex flex-wrap items-center gap-2.5">
+                    <button
+                      type="button"
+                      onClick={() => setActiveView("matches")}
+                      className="inline-flex items-center gap-1.5 rounded-full border border-line bg-elevated/70 px-3.5 py-1.5 text-xs font-semibold text-ink transition hover:border-indigo-500/40 cursor-pointer"
+                    >
+                      <ArrowLeft className="h-3.5 w-3.5" />
+                      <span>{lang === "ms" ? "Semua Bantuan" : "All Benefits"}</span>
+                    </button>
+                    <div>
+                      <p className="text-xs font-bold text-ink">
+                        {lang === "ms"
+                          ? `Penjejak Tuntutan: ${savedTracker.claimed} daripada ${savedTracker.total} dituntut`
+                          : `Claim Tracker: ${savedTracker.claimed} of ${savedTracker.total} claimed`}
+                        {savedTracker.applied > 0 && (
+                          <span className="ml-1.5 font-medium text-amber-600 dark:text-amber-400">
+                            · {savedTracker.applied}{" "}
+                            {lang === "ms" ? "dimohon" : "applied"}
+                          </span>
+                        )}
+                      </p>
+                      <p className="text-[11px] text-ink-muted">
+                        {lang === "ms"
+                          ? "Klik lencana status pada kad untuk tukar: Disimpan → Mohon → Dituntut"
+                          : "Tap the status badge on any saved card to cycle: Saved → Applied → Claimed"}
+                      </p>
+                    </div>
+                  </div>
+
+                  {savedTracker.unlockedRm > 0 && (
+                    <span className="inline-flex items-center gap-1.5 rounded-full bg-emerald-500/12 px-3 py-1 font-mono text-xs font-bold text-emerald-700 dark:text-emerald-300">
+                      <CheckCircle2 className="h-3.5 w-3.5" />
+                      <span>
+                        RM{Math.round(savedTracker.unlockedRm).toLocaleString("en-MY")}{" "}
+                        {lang === "ms" ? "berjaya dituntut" : "unlocked"}
+                      </span>
+                    </span>
+                  )}
                 </div>
+
+                {savedTracker.total > 0 && (
+                  <div className="mt-3 h-2 w-full overflow-hidden rounded-full bg-elevated">
+                    <div
+                      className="h-full rounded-full bg-emerald-500 transition-all duration-300 ease-out"
+                      style={{ width: `${savedTracker.pct}%` }}
+                    />
+                  </div>
+                )}
               </div>
             ) : (
               <div className="flex flex-col gap-3 lg:flex-row lg:items-center lg:justify-between">
@@ -1119,6 +1574,17 @@ export default function BenefitsHubClient() {
                         <span>
                           {label} ({count})
                         </span>
+                        {id === "CERTIFICATIONS" && (
+                          <span
+                            className={`rounded-full px-1.5 py-0.5 text-[9px] font-bold uppercase tracking-wider ${
+                              active
+                                ? "bg-white/20 text-white"
+                                : "bg-indigo-500/15 text-indigo-600 dark:text-indigo-300"
+                            }`}
+                          >
+                            NEW
+                          </span>
+                        )}
                       </button>
                     );
                   })}
@@ -1267,6 +1733,7 @@ export default function BenefitsHubClient() {
                     lang === "ms" ? benefit.title_ms : benefit.title_en;
                   const highlight = localizeValueHighlight(benefit, lang);
                   const isSaved = savedSet.has(benefit.slug);
+                  const claimStatus: ClaimStatus = claimMap[benefit.slug] ?? "SAVED";
                   const windowBadge = isClosingOrUpcoming(benefit, nowMs);
                   const shortProvider = getShortProviderName(
                     benefit.provider_name
@@ -1345,6 +1812,53 @@ export default function BenefitsHubClient() {
                           )}
                         </div>
                       </div>
+
+                      {/* Interactive Claim Status Pill when Bookmarked */}
+                      {isSaved && (
+                        <div className="relative z-10 mt-3">
+                          <button
+                            type="button"
+                            data-no-auto-tick="true"
+                            onClick={(e) => {
+                              e.stopPropagation();
+                              cycleClaimStatus(benefit.slug);
+                            }}
+                            title={
+                              lang === "ms"
+                                ? "Klik untuk tukar status tuntutan"
+                                : "Click to cycle claim status"
+                            }
+                            className={`inline-flex items-center gap-1.5 rounded-full border px-2.5 py-1 text-[11px] font-semibold transition cursor-pointer ${
+                              claimStatus === "CLAIMED"
+                                ? "border-emerald-500/40 bg-emerald-500/14 text-emerald-700 dark:text-emerald-300"
+                                : claimStatus === "APPLIED"
+                                  ? "border-amber-500/40 bg-amber-500/14 text-amber-800 dark:text-amber-300"
+                                  : "border-indigo-500/30 bg-indigo-500/10 text-indigo-700 dark:text-indigo-300"
+                            }`}
+                          >
+                            {claimStatus === "CLAIMED" ? (
+                              <CheckCircle2 className="h-3.5 w-3.5 shrink-0" />
+                            ) : claimStatus === "APPLIED" ? (
+                              <Clock className="h-3.5 w-3.5 shrink-0" />
+                            ) : (
+                              <Bookmark className="h-3 w-3 shrink-0 fill-current" />
+                            )}
+                            <span>
+                              {claimStatus === "CLAIMED"
+                                ? lang === "ms"
+                                  ? "Dituntut (Claimed)"
+                                  : "Claimed"
+                                : claimStatus === "APPLIED"
+                                  ? lang === "ms"
+                                    ? "Mohon (Applied)"
+                                    : "Applied"
+                                  : lang === "ms"
+                                    ? "Disimpan (Saved)"
+                                    : "Saved"}
+                            </span>
+                          </button>
+                        </div>
+                      )}
 
                       {/* Bottom Contextual CTA + Bookmark Button */}
                       <div className="relative z-10 mt-4 flex items-center gap-2 pt-1">
