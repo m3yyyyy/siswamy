@@ -52,12 +52,22 @@ export function calculateStackableSummary(
   let stackableRm = 0;
   let majorAidCount = 0;
 
-  for (const b of benefits) {
-    if (b.category === "CERTIFICATIONS_UPSKILLING") {
-      // Certs & exam vouchers are highlighted separately so cash aid stays realistic
-      continue;
-    }
+  const CASH_AND_SUBSIDY_CATEGORIES = new Set([
+    "FEDERAL_EDUCATION_AID",
+    "STATE_GRANTS_ZAKAT",
+    "TRANSPORT_FLIGHTS_LICENSE",
+    "DEVICES_CONNECTIVITY",
+    "BANKING_INSURANCE_WELFARE",
+  ]);
 
+  const SPECIALIST_EXCLUDED_SLUGS = new Set([
+    "kpt-bkoku-allowance",
+    "kpt-bkpkk-kolej-komuniti",
+    "kpt-bka-ua-foundation",
+    "kpt-bka-tvet-polytechnic",
+  ]);
+
+  for (const b of benefits) {
     if (b.slug === "ptptn-wpp-first-class") {
       // Count RM1,500 WPP cash advance toward stackable aid; loan counts as major aid
       stackableRm += 1500;
@@ -75,15 +85,15 @@ export function calculateStackableSummary(
       continue;
     }
 
-    // Exclude non-cash enterprise software licenses (e.g. CAD/3D suites) from cash total
+    // Only count stackable cash grants, Zakat, transit & direct subsidies
     if (
-      b.category === "TECH_CLOUD_AI_PERKS" &&
-      (b.estimated_value_rm || 0) >= 1500
+      !CASH_AND_SUBSIDY_CATEGORIES.has(b.category) ||
+      SPECIALIST_EXCLUDED_SLUGS.has(b.slug)
     ) {
       continue;
     }
 
-    stackableRm += b.estimated_value_rm || 0;
+    stackableRm += Math.min(b.estimated_value_rm || 0, 2500);
   }
 
   return {

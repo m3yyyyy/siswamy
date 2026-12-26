@@ -137,6 +137,11 @@ function applyEditorialStyle(map: MapLibreMap, isDark: boolean) {
     if (id.includes("water") && layer.type === "fill") {
       try {
         map.setPaintProperty(layer.id, "fill-color", water);
+        map.setPaintProperty(
+          layer.id,
+          "fill-outline-color",
+          isDark ? "#434C3C" : "#969184"
+        );
       } catch {
         // Ignore
       }
@@ -319,6 +324,19 @@ export default function CartographicCorridorMap(
                 .default;
         maplibreglRef.current = maplibregl;
 
+        // Required for MapLibre GL v6 under Next.js Turbopack so tiles & GeoJSON load
+        if (typeof maplibregl.setWorkerUrl === "function") {
+          const ver =
+            typeof maplibregl.getVersion === "function"
+              ? maplibregl.getVersion()
+              : "6";
+          const workerUrl = new URL(
+            `/maplibre/maplibre-gl-worker.mjs?v=${ver}`,
+            window.location.origin
+          ).href;
+          maplibregl.setWorkerUrl(workerUrl);
+        }
+
         const instance = new maplibregl.Map({
           container: containerRef.current,
           style: "https://tiles.openfreemap.org/styles/positron",
@@ -338,6 +356,14 @@ export default function CartographicCorridorMap(
 
         map = instance;
         mapRef.current = instance;
+
+        if (typeof ResizeObserver !== "undefined" && containerRef.current) {
+          const ro = new ResizeObserver(() => {
+            instance.resize();
+          });
+          ro.observe(containerRef.current);
+          instance.once("remove", () => ro.disconnect());
+        }
 
         instance.on("style.load", () => {
           if (cancelled) return;
