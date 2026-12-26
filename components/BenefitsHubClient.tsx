@@ -28,7 +28,7 @@ import {
   UserRound,
   X,
 } from "lucide-react";
-import AgencyLogo, { AgencyLogoWatermark } from "@/components/AgencyLogo";
+import { AgencyLogoWatermark } from "@/components/AgencyLogo";
 import BenefitDetailDrawer from "@/components/BenefitDetailDrawer";
 import FreshieChecklistTab from "@/components/FreshieChecklistTab";
 import FreshieHeroCard, {
@@ -1967,21 +1967,14 @@ export default function BenefitsHubClient() {
                       />
 
                       <div className="relative z-10">
-                        {/* Provider Icon + Title */}
-                        <div className="flex items-start gap-2.5">
-                          <AgencyLogo
-                            slug={benefit.slug}
-                            providerName={benefit.provider_name}
-                            size="sm"
-                          />
-                          <div className="min-w-0 flex-1">
-                            <p className="truncate text-xs font-bold tracking-tight text-ink">
-                              {shortProvider}
-                            </p>
-                            <h3 className="mt-0.5 line-clamp-2 text-[11px] leading-snug text-ink-muted">
-                              {title}
-                            </h3>
-                          </div>
+                        {/* Flush-Left Provider + Title */}
+                        <div className="min-w-0">
+                          <p className="truncate text-xs font-bold tracking-tight text-ink">
+                            {shortProvider}
+                          </p>
+                          <h3 className="mt-0.5 line-clamp-2 text-[11px] leading-snug text-ink-muted">
+                            {title}
+                          </h3>
                         </div>
 
                         {/* Bold Value Highlight */}

@@ -104,7 +104,8 @@ export function AgencyLogoWatermark({
   const ext = stage === "png" ? "png" : "svg";
   const hasDarkVariant = /ktm/i.test(slug) && stage === "png" && !darkFailed;
   const invertInDark = /github|freecodecamp|unity|autodesk/i.test(slug);
-  const boostDarkNavy = /mysiswa|sara|mykasih|mcmc|micpa|yayasan-peneraju|nida|maidam/i.test(slug);
+  const darkInkVector = /micpa|yayasan-peneraju|nida|maidam/i.test(slug);
+  const boostDarkNavy = /mysiswa|sara|mykasih|mcmc/i.test(slug);
 
   const isCustomPositioned = Boolean(className.trim());
   const wrapperClass = isCustomPositioned
@@ -114,7 +115,9 @@ export function AgencyLogoWatermark({
   const maskGradient =
     "radial-gradient(ellipse at center, rgba(0,0,0,1) 74%, rgba(0,0,0,0.82) 90%, rgba(0,0,0,0) 100%)";
 
-  const toneClass = invertInDark
+  const toneClass = darkInkVector
+    ? "opacity-[0.17] group-hover:opacity-[0.26] dark:invert dark:hue-rotate-180 dark:brightness-110 dark:opacity-[0.22] dark:group-hover:opacity-[0.32]"
+    : invertInDark
       ? "opacity-[0.16] group-hover:opacity-[0.26] dark:invert dark:brightness-125 dark:opacity-[0.20] dark:group-hover:opacity-[0.28]"
       : boostDarkNavy
         ? "opacity-[0.17] group-hover:opacity-[0.26] dark:brightness-145 dark:contrast-110 dark:saturate-140 dark:opacity-[0.24] dark:group-hover:opacity-[0.34]"
