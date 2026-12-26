@@ -1338,7 +1338,7 @@ export default function BenefitsHubClient() {
             ref={mapSectionRef}
             className="hidden lg:sticky lg:top-20 lg:col-span-5 lg:block"
           >
-            <div className="relative flex h-[calc(100vh-6.25rem)] min-h-[600px] max-h-[820px] flex-col overflow-hidden rounded-3xl border border-line bg-[#EAE8E1] shadow-sm dark:bg-[#11150F]">
+            <div className="relative flex h-[calc(100vh-6.25rem)] min-h-[620px] max-h-[840px] flex-col overflow-hidden rounded-3xl border border-line bg-[#F7F6F2] shadow-xs dark:bg-[#0E110C]">
               <MalaysiaCorridorMap
                 splitPane
                 profile={profile}
@@ -1355,8 +1355,8 @@ export default function BenefitsHubClient() {
                 onSelectBenefit={setSelectedBenefit}
               />
 
-              <div className="pointer-events-none absolute inset-x-3.5 bottom-3.5 z-20">
-                <div className="pointer-events-auto">
+              <div className="pointer-events-none absolute inset-x-4 bottom-4 z-20 flex justify-center">
+                <div className="pointer-events-auto w-full max-w-[370px]">
                   <QuickSummaryCard
                     variant="floatingDark"
                     benefits={benefits}
@@ -1800,7 +1800,7 @@ export default function BenefitsHubClient() {
                 </div>
               </div>
             ) : (
-              <div className="grid grid-cols-1 gap-4 sm:grid-cols-2 lg:grid-cols-4">
+              <div className="grid grid-cols-1 gap-4 sm:grid-cols-2">
                 {visibleBenefits.map((benefit, index) => {
                   const title =
                     lang === "ms" ? benefit.title_ms : benefit.title_en;

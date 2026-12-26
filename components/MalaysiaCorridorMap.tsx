@@ -1,6 +1,7 @@
 "use client";
 
 import { useEffect, useMemo, useState } from "react";
+import { createPortal } from "react-dom";
 import { AnimatePresence, motion } from "motion/react";
 import {
   ArrowLeftRight,
@@ -189,108 +190,157 @@ export default function MalaysiaCorridorMap({
 
   function renderMapCanvas(isFull: boolean) {
     const idPrefix = isFull ? "full" : "mini";
+    const isEdgeCanvas = splitPane && !isFull;
 
     return (
       <div
-        className={`relative overflow-hidden rounded-xl border border-line/80 bg-[#eaf1f9] dark:bg-[#07101f] ${
+        className={`relative overflow-hidden bg-[#F7F6F2] dark:bg-[#0E110C] ${
           isFull
-            ? "flex h-full min-h-[62vh] w-full flex-1 flex-col justify-center px-3 pt-12 pb-36 sm:pb-14"
-            : splitPane
-              ? "flex flex-1 flex-col justify-start px-3 pt-4 pb-44"
-            : "mt-3.5 flex-1 px-2 pt-8 pb-11"
+            ? "flex h-full min-h-[62vh] w-full flex-1 flex-col justify-center rounded-xl border border-line/80 px-3 pt-12 pb-36 sm:pb-14"
+            : isEdgeCanvas
+              ? "flex h-full w-full flex-1 flex-col justify-start px-3 pt-14 pb-52"
+              : "mt-3.5 flex-1 rounded-xl border border-line/80 px-2 pt-8 pb-11"
         }`}
       >
-        {/* Soft Ambient Corridor Lighting */}
+        {/* Subtle Cartographic Paper Dot & Topographic Texture */}
         <div
           aria-hidden="true"
-          className="pointer-events-none absolute inset-0 opacity-85 dark:opacity-100"
+          className="pointer-events-none absolute inset-0 opacity-60 dark:opacity-30"
           style={{
             backgroundImage:
-              "radial-gradient(22rem 14rem at 22% 42%, rgba(16,185,129,0.14), transparent 70%), radial-gradient(22rem 14rem at 74% 55%, rgba(59,130,246,0.14), transparent 70%)",
+              "radial-gradient(rgba(115, 115, 114, 0.16) 1px, transparent 1px)",
+            backgroundSize: "18px 18px",
           }}
         />
 
-        {/* Top-Left Floating Status Pill */}
-        <div
-          className={`pointer-events-none absolute left-2.5 top-2.5 z-10 flex max-w-[calc(100%-5.5rem)] items-center gap-1.5 rounded-full border border-line/90 bg-surface/92 px-3 py-1 font-semibold text-ink shadow-xs backdrop-blur-md ${
-            isFull ? "text-xs" : "text-[10px]"
-          }`}
-        >
-          <span className="h-2 w-2 shrink-0 rounded-full bg-emerald-500" />
-          <span className="truncate">
-            {isFull
-              ? `${lang === "ms" ? "Aktif" : "Active"}: ${getShortStateLabel(homeState)} (${lang === "ms" ? "Asal" : "Home"}) ⇄ ${getShortStateLabel(campusState)} (${lang === "ms" ? "Kampus" : "Campus"})`
-              : `${homeState} ⇄ ${campusState}`}
-            {benefits.length > 0 && (
-              <span className="text-ink-muted">
-                {" "}
-                · {benefits.length} {lang === "ms" ? "Skim" : "Schemes"}
+        {/* Top-Left Floating Map Controls */}
+        <div className="absolute left-3 top-3 z-10 flex max-w-[calc(100%-4.5rem)] flex-wrap items-center gap-1.5">
+          {isEdgeCanvas ? (
+            <>
+              <button
+                type="button"
+                onClick={() =>
+                  setSelectTarget((prev) =>
+                    prev === "home" ? "campus" : "home"
+                  )
+                }
+                className="inline-flex items-center gap-1.5 rounded-full border border-line bg-surface/92 px-3 py-1 text-[11px] font-semibold text-ink shadow-xs backdrop-blur-md transition hover:border-line-strong cursor-pointer"
+              >
+                <span
+                  className={`h-2 w-2 shrink-0 rounded-full ${
+                    selectTarget === "home" ? "bg-[#020AFD] dark:bg-[#4F6BFF]" : "bg-[#424E2D] dark:bg-[#8B915C]"
+                  }`}
+                />
+                <span>
+                  {selectTarget === "home"
+                    ? lang === "ms"
+                      ? "Klik Peta: Asal"
+                      : "Map Click: Home"
+                    : lang === "ms"
+                      ? "Klik Peta: Kampus"
+                      : "Map Click: Campus"}
+                </span>
+              </button>
+
+              <button
+                type="button"
+                onClick={onSwapStates}
+                className="inline-flex items-center gap-1 rounded-full border border-line bg-surface/92 px-2.5 py-1 text-[11px] font-semibold text-ink-secondary shadow-xs backdrop-blur-md transition hover:border-[#020AFD]/40 hover:text-ink cursor-pointer"
+              >
+                <ArrowLeftRight className="h-3 w-3" />
+                <span>{lang === "ms" ? "Tukar" : "Swap"}</span>
+              </button>
+
+              {isInterRegion && (
+                <span className="inline-flex items-center gap-1 rounded-full border border-[#020AFD]/25 bg-[#020AFD]/8 px-2.5 py-1 text-[11px] font-semibold text-[#020AFD] backdrop-blur-md dark:border-[#4F6BFF]/35 dark:bg-[#4F6BFF]/18 dark:text-[#A5B8FF]">
+                  <Plane className="h-3 w-3" />
+                  <span>FlySiswa</span>
+                </span>
+              )}
+            </>
+          ) : (
+            <div
+              className={`pointer-events-none flex items-center gap-1.5 rounded-full border border-line/90 bg-surface/92 px-3 py-1 font-semibold text-ink shadow-xs backdrop-blur-md ${
+                isFull ? "text-xs" : "text-[10px]"
+              }`}
+            >
+              <span className="h-2 w-2 shrink-0 rounded-full bg-[#020AFD] dark:bg-[#4F6BFF]" />
+              <span className="truncate">
+                {isFull
+                  ? `${lang === "ms" ? "Aktif" : "Active"}: ${getShortStateLabel(homeState)} (${lang === "ms" ? "Asal" : "Home"}) ⇄ ${getShortStateLabel(campusState)} (${lang === "ms" ? "Kampus" : "Campus"})`
+                  : `${homeState} ⇄ ${campusState}`}
+                {benefits.length > 0 && (
+                  <span className="text-ink-muted">
+                    {" "}
+                    · {benefits.length} {lang === "ms" ? "Skim" : "Schemes"}
+                  </span>
+                )}
               </span>
-            )}
-          </span>
+            </div>
+          )}
         </div>
 
         {/* Right Floating Map Controls */}
-        <div className="absolute right-2.5 top-2.5 z-10 flex flex-col gap-1">
+        <div className="absolute right-3 top-3 z-10 flex flex-col gap-1.5">
           {!isFull && (
             <button
               type="button"
               onClick={() => setExpanded(true)}
               title={lang === "ms" ? "Buka Peta Penuh" : "Expand Full Map"}
               aria-label="Expand full map"
-              className="flex h-6 w-6 items-center justify-center rounded-md border border-line bg-surface/92 text-ink shadow-2xs backdrop-blur-xs transition hover:border-indigo-500/50 hover:text-indigo-600 dark:hover:text-indigo-400 cursor-pointer"
+              className="flex h-7 w-7 items-center justify-center rounded-lg border border-line bg-surface/92 text-ink shadow-2xs backdrop-blur-xs transition hover:border-[#020AFD]/50 hover:text-[#020AFD] dark:hover:text-[#7E96FF] cursor-pointer"
             >
-              <Maximize2 className="h-3 w-3" />
+              <Maximize2 className="h-3.5 w-3.5" />
             </button>
           )}
           <button
             type="button"
             onClick={handleZoomIn}
             aria-label="Zoom in map"
-            className={`flex items-center justify-center rounded-md border border-line bg-surface/92 text-ink-secondary shadow-2xs backdrop-blur-xs transition hover:border-line-strong hover:text-ink cursor-pointer ${
-              isFull ? "h-8 w-8" : "h-6 w-6"
+            className={`flex items-center justify-center rounded-lg border border-line bg-surface/92 text-ink-secondary shadow-2xs backdrop-blur-xs transition hover:border-line-strong hover:text-ink cursor-pointer ${
+              isFull ? "h-8 w-8" : "h-7 w-7"
             }`}
           >
-            <Plus className={isFull ? "h-4 w-4" : "h-3 w-3"} />
+            <Plus className={isFull ? "h-4 w-4" : "h-3.5 w-3.5"} />
           </button>
           <button
             type="button"
             onClick={handleZoomOut}
             aria-label="Zoom out map"
-            className={`flex items-center justify-center rounded-md border border-line bg-surface/92 text-ink-secondary shadow-2xs backdrop-blur-xs transition hover:border-line-strong hover:text-ink cursor-pointer ${
-              isFull ? "h-8 w-8" : "h-6 w-6"
+            className={`flex items-center justify-center rounded-lg border border-line bg-surface/92 text-ink-secondary shadow-2xs backdrop-blur-xs transition hover:border-line-strong hover:text-ink cursor-pointer ${
+              isFull ? "h-8 w-8" : "h-7 w-7"
             }`}
           >
-            <Minus className={isFull ? "h-4 w-4" : "h-3 w-3"} />
+            <Minus className={isFull ? "h-4 w-4" : "h-3.5 w-3.5"} />
           </button>
           <button
             type="button"
             onClick={handleCycleRegion}
             title={lang === "ms" ? "Tukar fokus peta" : "Cycle map region focus"}
             aria-label="Cycle map region"
-            className={`flex items-center justify-center rounded-md border border-line bg-surface/92 text-ink-secondary shadow-2xs backdrop-blur-xs transition hover:border-line-strong hover:text-ink cursor-pointer ${
-              isFull ? "h-8 w-8" : "h-6 w-6"
+            className={`flex items-center justify-center rounded-lg border border-line bg-surface/92 text-ink-secondary shadow-2xs backdrop-blur-xs transition hover:border-line-strong hover:text-ink cursor-pointer ${
+              isFull ? "h-8 w-8" : "h-7 w-7"
             }`}
           >
-            <LocateFixed className={isFull ? "h-4 w-4" : "h-3 w-3"} />
+            <LocateFixed className={isFull ? "h-4 w-4" : "h-3.5 w-3.5"} />
           </button>
         </div>
 
         {/* Hover State Badge */}
         {hoveredState && (
           <div
-            className={`pointer-events-none absolute top-2.5 z-10 rounded-full border border-line bg-surface/95 px-2.5 py-0.5 font-semibold text-ink shadow-xs backdrop-blur-xs ${
-              isFull ? "right-13 text-xs" : "right-10 text-[10px]"
+            className={`pointer-events-none absolute top-3 z-10 rounded-full border border-line bg-surface/95 px-2.5 py-1 font-semibold text-ink shadow-xs backdrop-blur-xs ${
+              isFull ? "right-14 text-xs" : "right-12 text-[11px]"
             }`}
           >
             {getStateLabel(hoveredState)} ({hoveredState})
           </div>
         )}
 
-        {/* 16-State Interactive Vector Map */}
+        {/* 16-State Interactive Cartographic Vector Map */}
         <svg
           viewBox={MAP_VIEWBOX[zoomMode]}
-          className={`relative z-[1] w-full select-none transition-all duration-300 ${
+          className={`relative z-[1] my-auto w-full select-none transition-all duration-300 ${
             isFull ? "mx-auto max-h-[64vh] h-auto" : "h-auto"
           }`}
           role="img"
@@ -304,12 +354,12 @@ export default function MalaysiaCorridorMap({
               x2="100%"
               y2="0%"
             >
-              <stop offset="0%" stopColor="#10b981" />
-              <stop offset="50%" stopColor="#06b6d4" />
-              <stop offset="100%" stopColor="#3b82f6" />
+              <stop offset="0%" stopColor="#020AFD" />
+              <stop offset="55%" stopColor="#2563EB" />
+              <stop offset="100%" stopColor="#4F6BFF" />
             </linearGradient>
             <filter
-              id={`${idPrefix}-emeraldGlow`}
+              id={`${idPrefix}-cobaltGlow`}
               x="-40%"
               y="-40%"
               width="180%"
@@ -318,24 +368,9 @@ export default function MalaysiaCorridorMap({
               <feDropShadow
                 dx="0"
                 dy="0"
-                stdDeviation="4.5"
-                floodColor="#10b981"
-                floodOpacity="0.6"
-              />
-            </filter>
-            <filter
-              id={`${idPrefix}-blueGlow`}
-              x="-40%"
-              y="-40%"
-              width="180%"
-              height="180%"
-            >
-              <feDropShadow
-                dx="0"
-                dy="0"
-                stdDeviation="4.5"
-                floodColor="#3b82f6"
-                floodOpacity="0.6"
+                stdDeviation="3.5"
+                floodColor="#020AFD"
+                floodOpacity="0.35"
               />
             </filter>
             <filter
@@ -345,7 +380,7 @@ export default function MalaysiaCorridorMap({
               width="160%"
               height="160%"
             >
-              <feGaussianBlur stdDeviation="2.6" result="blur" />
+              <feGaussianBlur stdDeviation="2.4" result="blur" />
               <feMerge>
                 <feMergeNode in="blur" />
                 <feMergeNode in="SourceGraphic" />
@@ -358,37 +393,37 @@ export default function MalaysiaCorridorMap({
             x="275"
             y="88"
             textAnchor="middle"
-            className="pointer-events-none fill-slate-400/70 text-[9px] italic tracking-wider dark:fill-slate-500/70"
+            className="pointer-events-none fill-[#A8A498] text-[8.5px] italic tracking-widest dark:fill-[#4B5046]"
           >
             South China Sea
           </text>
 
-          {/* Subtle Neighboring Landmasses (Thailand, Sumatra, Kalimantan, Brunei, SG) */}
+          {/* Warm Stone Neighboring Landmasses (Thailand, Sumatra, Kalimantan, Brunei, SG) */}
           <g className="pointer-events-none">
             {NEIGHBOR_LAND_PATHS.map((d, idx) => (
               <path
                 key={`nbr-${idx}`}
                 d={d}
-                className="fill-slate-200/55 stroke-slate-300/60 dark:fill-slate-900/55 dark:stroke-slate-800/70"
+                className="fill-[#EAE6DC] stroke-[#D7D2C5] dark:fill-[#171B14] dark:stroke-[#262B21]"
                 strokeWidth="0.7"
                 strokeLinejoin="round"
               />
             ))}
           </g>
 
-          {/* Render Base States First (non-enclaves) */}
+          {/* Base Malaysian States (Clean Cartographic Stone-White + Cobalt Active) */}
           {MALAYSIA_STATE_GEOMETRIES.filter((g) => !g.isEnclave).map((geo) => {
             const isHome = geo.code === homeState;
             const isCampus = geo.code === campusState;
             const isHovered = geo.code === hoveredState;
 
             const fillClass = isHome
-              ? "fill-emerald-400/60 stroke-emerald-600 dark:fill-emerald-500/45 dark:stroke-emerald-300"
+              ? "fill-[#020AFD]/14 stroke-[#020AFD] dark:fill-[#4F6BFF]/24 dark:stroke-[#7E96FF]"
               : isCampus
-                ? "fill-blue-400/60 stroke-blue-600 dark:fill-blue-500/45 dark:stroke-blue-300"
+                ? "fill-[#2563EB]/16 stroke-[#2563EB] dark:fill-[#6C8CFF]/26 dark:stroke-[#9DB2FF]"
                 : isHovered
-                  ? "fill-indigo-100 stroke-indigo-400 dark:fill-slate-700/90 dark:stroke-indigo-400"
-                  : "fill-white/95 stroke-slate-300/90 dark:fill-[#15233a] dark:stroke-slate-700/80";
+                  ? "fill-[#E5DFD0] stroke-[#737372] dark:fill-[#262C21] dark:stroke-[#8B915C]"
+                  : "fill-[#FBFBF8] stroke-[#C9C4B6] dark:fill-[#1D221A] dark:stroke-[#343B2E]";
 
             return (
               <path
@@ -398,20 +433,18 @@ export default function MalaysiaCorridorMap({
                 onMouseEnter={() => setHoveredState(geo.code)}
                 onMouseLeave={() => setHoveredState(null)}
                 filter={
-                  isHome
-                    ? `url(#${idPrefix}-emeraldGlow)`
-                    : isCampus
-                      ? `url(#${idPrefix}-blueGlow)`
-                      : undefined
+                  isHome || isCampus
+                    ? `url(#${idPrefix}-cobaltGlow)`
+                    : undefined
                 }
-                strokeWidth={isHome || isCampus ? 1.8 : isHovered ? 1.4 : 1.05}
+                strokeWidth={isHome || isCampus ? 1.6 : isHovered ? 1.3 : 0.95}
                 strokeLinejoin="round"
                 className={`cursor-pointer transition-colors duration-200 ${fillClass}`}
               />
             );
           })}
 
-          {/* Render Enclave / Island Federal Territories Above Base States */}
+          {/* Enclave / Island Federal Territories */}
           {MALAYSIA_STATE_GEOMETRIES.filter((g) => g.isEnclave).map((geo) => {
             const isHome = geo.code === homeState;
             const isCampus = geo.code === campusState;
@@ -441,20 +474,14 @@ export default function MalaysiaCorridorMap({
                       : geo.enclaveRadius ?? 4.2
                   }
                   filter={
-                    isHome
-                      ? `url(#${idPrefix}-emeraldGlow)`
-                      : isCampus
-                        ? `url(#${idPrefix}-blueGlow)`
-                        : undefined
+                    highlighted ? `url(#${idPrefix}-cobaltGlow)` : undefined
                   }
                   className={
-                    isHome
-                      ? "fill-emerald-500 stroke-white dark:stroke-slate-950"
-                      : isCampus
-                        ? "fill-blue-500 stroke-white dark:stroke-slate-950"
-                        : isHovered
-                          ? "fill-indigo-500 stroke-white dark:stroke-slate-950"
-                          : "fill-slate-300 stroke-slate-500 dark:fill-slate-600 dark:stroke-slate-400"
+                    isHome || isCampus
+                      ? "fill-[#020AFD] stroke-white dark:fill-[#4F6BFF] dark:stroke-[#0E110C]"
+                      : isHovered
+                        ? "fill-[#424E2D] stroke-white dark:fill-[#8B915C] dark:stroke-[#0E110C]"
+                        : "fill-[#D6D2C7] stroke-[#737372] dark:fill-[#383F32] dark:stroke-[#8B915C]"
                   }
                   strokeWidth={1.3}
                 />
@@ -462,35 +489,35 @@ export default function MalaysiaCorridorMap({
             );
           })}
 
-          {/* Ambient FlySiswa Flight Path when route is intra-peninsular */}
+          {/* Subtle Ambient FlySiswa Flight Path when route is intra-peninsular */}
           {!isInterRegion && zoomMode === "all" && (
-            <g opacity="0.72">
+            <g opacity="0.55">
               <path
                 d={flySiswaPath}
                 fill="none"
-                className="animate-flight-dash stroke-sky-500/70 dark:stroke-sky-400/60"
-                strokeWidth="1.45"
+                className="animate-flight-dash stroke-[#8B915C] dark:stroke-[#8B915C]/70"
+                strokeWidth="1.25"
                 strokeDasharray="4 5"
                 strokeLinecap="round"
               />
               <text
                 x={flyMidX}
-                y={flyMidY + 14}
+                y={flyMidY + 13}
                 textAnchor="middle"
-                className="pointer-events-none fill-slate-600 font-mono text-[8.5px] font-semibold dark:fill-slate-300"
+                className="pointer-events-none fill-[#737372] font-mono text-[8px] font-semibold dark:fill-[#9A9A96]"
               >
                 ✈ FlySiswa
               </text>
             </g>
           )}
 
-          {/* Active Corridor Glow + Traveling Pulse */}
+          {/* Active Electric Cobalt Route Arc */}
           {sameState ? (
             <motion.circle
               key={`pulse-${homeState}`}
               cx={homeGeo.labelX}
               cy={homeGeo.labelY}
-              r={16}
+              r={15}
               fill="none"
               stroke={`url(#${idPrefix}-corridorGrad)`}
               strokeWidth="2.4"
@@ -505,9 +532,9 @@ export default function MalaysiaCorridorMap({
                 d={arcPath}
                 fill="none"
                 stroke={`url(#${idPrefix}-corridorGrad)`}
-                strokeWidth={isFull ? 3.2 : 2.8}
+                strokeWidth={isFull || isEdgeCanvas ? 3.2 : 2.6}
                 strokeLinecap="round"
-                opacity="0.35"
+                opacity="0.32"
                 filter={`url(#${idPrefix}-arcGlow)`}
                 initial={{ pathLength: 0 }}
                 animate={{ pathLength: 1 }}
@@ -517,27 +544,40 @@ export default function MalaysiaCorridorMap({
                 d={arcPath}
                 fill="none"
                 stroke={`url(#${idPrefix}-corridorGrad)`}
-                strokeWidth={isFull ? 2.6 : 2.3}
-                strokeDasharray="10 12"
+                strokeWidth={isFull || isEdgeCanvas ? 2.5 : 2.1}
+                strokeLinecap="round"
+              />
+              <path
+                d={arcPath}
+                fill="none"
+                stroke="#FFFFFF"
+                strokeOpacity="0.65"
+                strokeWidth="1.2"
+                strokeDasharray="6 14"
                 strokeLinecap="round"
                 className="animate-corridor-flow"
               />
             </g>
           )}
 
-          {/* Breathing Node Rings + Labels for Home & Campus */}
+          {/* Electric Cobalt Pins + Clean Callout Labels for Home & Campus */}
           {[
             { geo: homeGeo, role: "home" as const },
             ...(!sameState ? [{ geo: campusGeo, role: "campus" as const }] : []),
           ].map(({ geo, role }) => {
             const isHome = role === "home";
+            const labelText =
+              isFull || isEdgeCanvas
+                ? `${getShortStateLabel(geo.code)} (${geo.code}) · ${isHome ? (lang === "ms" ? "Asal" : "Home") : lang === "ms" ? "Kampus" : "Campus"}`
+                : geo.code;
+
             return (
               <g key={`${role}-${geo.code}`} className="pointer-events-none">
                 <motion.circle
                   cx={geo.labelX}
                   cy={geo.labelY}
-                  r={isFull ? 11 : 9.5}
-                  className={isHome ? "fill-emerald-500/25" : "fill-blue-500/25"}
+                  r={isFull || isEdgeCanvas ? 10.5 : 9}
+                  className="fill-[#020AFD]/22 dark:fill-[#4F6BFF]/30"
                   animate={{ scale: [0.9, 1.35, 0.9], opacity: [0.7, 0.2, 0.7] }}
                   transition={{
                     duration: 2.5,
@@ -549,34 +589,28 @@ export default function MalaysiaCorridorMap({
                 <circle
                   cx={geo.labelX}
                   cy={geo.labelY}
-                  r={isFull ? 4.8 : 4.2}
-                  className={
-                    isHome
-                      ? "fill-emerald-500 stroke-white dark:stroke-slate-950"
-                      : "fill-blue-500 stroke-white dark:stroke-slate-950"
-                  }
+                  r={isFull || isEdgeCanvas ? 4.6 : 4}
+                  className="fill-[#020AFD] stroke-white dark:fill-[#4F6BFF] dark:stroke-[#0E110C]"
                   strokeWidth="1.8"
                 />
                 <text
                   x={geo.labelX}
-                  y={geo.labelY - 10}
+                  y={isHome ? geo.labelY - 10 : geo.labelY + 17}
                   textAnchor="middle"
-                  className="fill-slate-900 font-mono text-[10px] font-bold dark:fill-white"
+                  className="fill-[#0B0E08] font-sans text-[9.5px] font-bold dark:fill-[#F4F4F2]"
                   style={{ paintOrder: "stroke" }}
                   stroke="var(--bg-surface)"
-                  strokeWidth="3"
+                  strokeWidth="3.5"
                   strokeLinejoin="round"
                 >
-                  {isFull
-                    ? `${getShortStateLabel(geo.code)} (${isHome ? (lang === "ms" ? "Asal" : "Home") : (lang === "ms" ? "Kampus" : "Campus")})`
-                    : geo.code}
+                  {labelText}
                 </text>
               </g>
             );
           })}
 
-          {/* Subtle Regional Labels in Full Map Mode */}
-          {isFull &&
+          {/* Subtle Regional Labels in Full & Split-Pane Modes */}
+          {(isFull || isEdgeCanvas) &&
             CALLOUT_STATES.filter(
               (code) => code !== homeState && code !== campusState
             ).map((code) => {
@@ -587,12 +621,13 @@ export default function MalaysiaCorridorMap({
                   x={g.labelX}
                   y={g.labelY + 3}
                   textAnchor="middle"
-                  className="pointer-events-none fill-slate-600/85 font-sans text-[8.5px] font-semibold dark:fill-slate-300/80"
+                  className="pointer-events-none fill-[#737372]/85 font-sans text-[8px] font-semibold dark:fill-[#9A9A96]/75"
                 >
                   {getShortStateLabel(code)}
                 </text>
               );
             })}
+
           {/* Key Malaysian City Pins in Full Map View */}
           {isFull && (
             <g className="pointer-events-none">
@@ -602,14 +637,14 @@ export default function MalaysiaCorridorMap({
                     cx={city.x}
                     cy={city.y}
                     r={2.1}
-                    className="fill-slate-500 stroke-white dark:fill-slate-300 dark:stroke-slate-950"
+                    className="fill-[#737372] stroke-white dark:fill-[#9A9A96] dark:stroke-[#0E110C]"
                     strokeWidth="0.9"
                   />
                   <text
                     x={city.align === "right" ? city.x + 5 : city.x - 5}
                     y={city.y + 3}
                     textAnchor={city.align === "right" ? "start" : "end"}
-                    className="fill-slate-500 font-sans text-[7.5px] font-medium dark:fill-slate-400"
+                    className="fill-[#737372] font-sans text-[7.5px] font-medium dark:fill-[#9A9A96]"
                   >
                     {city.name}
                   </text>
@@ -619,23 +654,25 @@ export default function MalaysiaCorridorMap({
           )}
         </svg>
 
-        {/* Docked Frosted State Benefit Preview Card */}
+        {/* Docked State Benefit Preview Card (Clear of Bottom Floating Summary in Split-Pane) */}
         <AnimatePresence>
           {activePreviewState && previewBenefit && (
             <motion.div
               key={`${idPrefix}-${activePreviewState}-${previewBenefit.slug}`}
-              initial={{ opacity: 0, y: 16, scale: 0.98 }}
+              initial={{ opacity: 0, y: isEdgeCanvas ? -10 : 14, scale: 0.98 }}
               animate={{ opacity: 1, y: 0, scale: 1 }}
-              exit={{ opacity: 0, y: 12, scale: 0.98 }}
+              exit={{ opacity: 0, y: isEdgeCanvas ? -8 : 10, scale: 0.98 }}
               transition={{ type: "spring", stiffness: 360, damping: 28 }}
               onClick={() => {
                 setExpanded(false);
                 onSelectBenefit?.(previewBenefit);
               }}
-              className={`group absolute z-20 cursor-pointer overflow-hidden rounded-2xl border border-line-strong bg-surface/94 shadow-xl backdrop-blur-md dark:bg-surface/92 ${
+              className={`group absolute z-20 cursor-pointer overflow-hidden rounded-2xl border border-line-strong bg-surface/96 shadow-xl backdrop-blur-md ${
                 isFull
                   ? "inset-x-3 bottom-14 p-4 sm:inset-x-auto sm:left-4 sm:bottom-14 sm:w-88"
-                  : "inset-x-2 bottom-2 p-3"
+                  : isEdgeCanvas
+                    ? "left-3 right-12 top-13 p-3"
+                    : "inset-x-2 bottom-2 p-3"
               }`}
             >
               <AgencyLogoWatermark
@@ -643,24 +680,16 @@ export default function MalaysiaCorridorMap({
                 className={
                   isFull
                     ? "-bottom-4 -right-4 h-28 w-28 sm:h-30 sm:w-30"
-                    : "-bottom-4 -right-4 h-24 w-24 sm:h-24 sm:w-24"
+                    : "-bottom-4 -right-4 h-20 w-20"
                 }
               />
               <div className="relative z-10">
                 <div className="flex items-start justify-between gap-2">
                   <div className="min-w-0">
-                    <p
-                      className={`truncate font-bold text-ink ${
-                        isFull ? "text-xs" : "text-[11px]"
-                      }`}
-                    >
+                    <p className="truncate text-[11px] font-bold text-ink">
                       {previewBenefit.provider_name}
                     </p>
-                    <p
-                      className={`truncate text-ink-muted ${
-                        isFull ? "mt-0.5 text-[11px]" : "text-[10px]"
-                      }`}
-                    >
+                    <p className="truncate text-[10px] text-ink-muted">
                       {lang === "ms"
                         ? previewBenefit.title_ms
                         : previewBenefit.title_en}
@@ -681,27 +710,23 @@ export default function MalaysiaCorridorMap({
 
                 <div className="mt-2 flex items-end justify-between gap-2">
                   <div className="min-w-0">
-                    <p
-                      className={`truncate font-bold text-ink ${
-                        isFull ? "text-sm" : "text-xs"
-                      }`}
-                    >
+                    <p className="truncate text-xs font-bold text-[#020AFD] dark:text-[#7E96FF]">
                       {localizeValueHighlight(previewBenefit, lang)}
                     </p>
-                    <div className="mt-1.5 flex flex-wrap items-center gap-1">
-                      <span className="inline-flex items-center gap-1 rounded-md bg-emerald-500/12 px-1.5 py-0.5 text-[9px] font-semibold text-emerald-700 dark:text-emerald-300">
+                    <div className="mt-1 flex flex-wrap items-center gap-1">
+                      <span className="inline-flex items-center gap-1 rounded-md bg-[#424E2D]/12 px-1.5 py-0.5 text-[9px] font-semibold text-[#424E2D] dark:bg-[#8B915C]/20 dark:text-[#CFD5A2]">
                         <ShieldCheck className="h-2.5 w-2.5" />
                         <span>
                           {lang === "ms" ? "Rasmi Disahkan" : "Verified Official"}
                         </span>
                       </span>
-                      <span className="inline-flex items-center rounded-md border border-line bg-elevated/80 px-1.5 py-0.5 text-[9px] font-medium text-ink-secondary">
+                      <span className="inline-flex items-center rounded-md border border-[#CFC2A4]/50 bg-[#CFC2A4]/25 px-1.5 py-0.5 text-[9px] font-medium text-[#4A4331] dark:text-[#E5DBC4]">
                         {getShortStateLabel(activePreviewState)}
                       </span>
                     </div>
                   </div>
 
-                  <span className="inline-flex shrink-0 items-center gap-1 rounded-lg border border-line bg-surface/90 px-2.5 py-1.5 text-[10px] font-semibold text-ink shadow-2xs backdrop-blur-xs transition group-hover:border-indigo-500/40 group-hover:bg-indigo-600 group-hover:text-white">
+                  <span className="inline-flex shrink-0 items-center gap-1 rounded-lg border border-line bg-surface/90 px-2.5 py-1 text-[10px] font-semibold text-ink shadow-2xs transition group-hover:border-[#0B0E08] group-hover:bg-[#0B0E08] group-hover:text-white">
                     <span>{lang === "ms" ? "Lihat" : "View"}</span>
                     <ArrowUpRight className="h-3 w-3" />
                   </span>
@@ -711,137 +736,143 @@ export default function MalaysiaCorridorMap({
           )}
         </AnimatePresence>
 
-        {/* Bottom Floating Corridor Controls */}
-        <div className="absolute inset-x-2.5 bottom-2.5 z-10 flex items-center justify-between gap-2">
-          <div className="flex items-center gap-1.5">
-            {isInterRegion && (
-              <span className="inline-flex items-center gap-1.5 rounded-lg border border-sky-500/30 bg-surface/92 px-2.5 py-1 text-[11px] font-semibold text-sky-700 shadow-xs backdrop-blur-xs dark:text-sky-300">
-                <Plane className="h-3 w-3" />
-                <span>{lang === "ms" ? "FlySiswa" : "FlySiswa Route"}</span>
-              </span>
-            )}
+        {/* Bottom Floating Corridor Controls (Hidden in Split-Pane since they sit cleanly at Top-Left) */}
+        {!isEdgeCanvas && (
+          <div className="absolute inset-x-2.5 bottom-2.5 z-10 flex items-center justify-between gap-2">
+            <div className="flex items-center gap-1.5">
+              {isInterRegion && (
+                <span className="inline-flex items-center gap-1.5 rounded-lg border border-[#020AFD]/25 bg-surface/92 px-2.5 py-1 text-[11px] font-semibold text-[#020AFD] shadow-xs backdrop-blur-xs dark:text-[#A5B8FF]">
+                  <Plane className="h-3 w-3" />
+                  <span>{lang === "ms" ? "FlySiswa" : "FlySiswa Route"}</span>
+                </span>
+              )}
+              <button
+                type="button"
+                onClick={() =>
+                  setSelectTarget((prev) =>
+                    prev === "home" ? "campus" : "home"
+                  )
+                }
+                className="inline-flex items-center gap-1.5 rounded-lg border border-line bg-surface/92 px-2.5 py-1 text-[11px] font-semibold text-ink-secondary shadow-xs backdrop-blur-xs transition hover:border-line-strong hover:text-ink cursor-pointer"
+              >
+                <span
+                  className={`h-1.5 w-1.5 rounded-full ${
+                    selectTarget === "home" ? "bg-[#020AFD]" : "bg-[#424E2D]"
+                  }`}
+                />
+                <span>
+                  {selectTarget === "home"
+                    ? lang === "ms"
+                      ? "Klik: Asal"
+                      : "Click: Home"
+                    : lang === "ms"
+                      ? "Klik: Kampus"
+                      : "Click: Campus"}
+                </span>
+              </button>
+            </div>
+
             <button
               type="button"
-              onClick={() =>
-                setSelectTarget((prev) => (prev === "home" ? "campus" : "home"))
-              }
-              className="inline-flex items-center gap-1.5 rounded-lg border border-line bg-surface/92 px-2.5 py-1 text-[11px] font-semibold text-ink-secondary shadow-xs backdrop-blur-xs transition hover:border-line-strong hover:text-ink cursor-pointer"
+              onClick={onSwapStates}
+              className="inline-flex items-center gap-1.5 rounded-lg border border-line bg-surface/92 px-2.5 py-1 text-[11px] font-semibold text-ink shadow-xs backdrop-blur-xs transition hover:border-[#020AFD]/40 hover:text-[#020AFD] dark:hover:text-[#7E96FF] cursor-pointer"
             >
-              <span
-                className={`h-1.5 w-1.5 rounded-full ${
-                  selectTarget === "home" ? "bg-emerald-500" : "bg-blue-500"
-                }`}
-              />
-              <span>
-                {selectTarget === "home"
-                  ? lang === "ms"
-                    ? "Klik: Asal"
-                    : "Click: Home"
-                  : lang === "ms"
-                    ? "Klik: Kampus"
-                    : "Click: Campus"}
-              </span>
+              <span>{lang === "ms" ? "Tukar Laluan" : "Swap Route"}</span>
+              <ArrowLeftRight className="h-3 w-3" />
             </button>
           </div>
-
-          <button
-            type="button"
-            onClick={onSwapStates}
-            className="inline-flex items-center gap-1.5 rounded-lg border border-line bg-surface/92 px-2.5 py-1 text-[11px] font-semibold text-ink shadow-xs backdrop-blur-xs transition hover:border-indigo-500/40 hover:text-indigo-600 dark:hover:text-indigo-400 cursor-pointer"
-          >
-            <span>{lang === "ms" ? "Tukar Laluan" : "Swap Route"}</span>
-            <ArrowLeftRight className="h-3 w-3" />
-          </button>
-        </div>
+        )}
       </div>
     );
   }
 
   return (
     <>
-      <div className={splitPane ? "flex h-full flex-col p-4 bg-transparent" : "flex h-full flex-col justify-between rounded-2xl border border-line bg-surface p-5 shadow-xs"}>
-        {/* Header */}
-        <div className="flex items-start justify-between gap-2">
-          <div className="min-w-0">
-            <div className="flex flex-wrap items-center gap-1 text-sm font-bold tracking-tight text-ink sm:text-[15px]">
-              <span>{lang === "ms" ? "Asal:" : "Home:"}</span>
-              <button
-                type="button"
-                onClick={() => setSelectTarget("home")}
-                title={
-                  lang === "ms"
-                    ? "Klik untuk ubah negeri asal"
-                    : "Click to set home state on map"
-                }
-                className={`rounded-md px-1.5 py-0.5 transition cursor-pointer ${
-                  selectTarget === "home"
-                    ? "bg-emerald-500/14 text-emerald-700 ring-1 ring-emerald-500/30 dark:text-emerald-300"
-                    : "text-emerald-600 hover:bg-elevated dark:text-emerald-400"
-                }`}
-              >
-                {homeState}
-              </button>
-              <span className="px-0.5 text-ink-muted">⇄</span>
-              <span>{lang === "ms" ? "Kampus:" : "Campus:"}</span>
-              <button
-                type="button"
-                onClick={() => setSelectTarget("campus")}
-                title={
-                  lang === "ms"
-                    ? "Klik untuk ubah negeri kampus"
-                    : "Click to set campus state on map"
-                }
-                className={`rounded-md px-1.5 py-0.5 transition cursor-pointer ${
-                  selectTarget === "campus"
-                    ? "bg-blue-500/14 text-blue-700 ring-1 ring-blue-500/30 dark:text-blue-300"
-                    : "text-blue-600 hover:bg-elevated dark:text-blue-400"
-                }`}
-              >
-                {campusState}
-              </button>
+      {splitPane ? (
+        <div className="flex h-full w-full flex-col">
+          {renderMapCanvas(false)}
+        </div>
+      ) : (
+        <div className="flex h-full flex-col justify-between rounded-2xl border border-line bg-surface p-5 shadow-xs">
+          {/* Header (Mobile / Standalone Card) */}
+          <div className="flex items-start justify-between gap-2">
+            <div className="min-w-0">
+              <div className="flex flex-wrap items-center gap-1 text-sm font-bold tracking-tight text-ink sm:text-[15px]">
+                <span>{lang === "ms" ? "Asal:" : "Home:"}</span>
+                <button
+                  type="button"
+                  onClick={() => setSelectTarget("home")}
+                  title={
+                    lang === "ms"
+                      ? "Klik untuk ubah negeri asal"
+                      : "Click to set home state on map"
+                  }
+                  className={`rounded-md px-1.5 py-0.5 transition cursor-pointer ${
+                    selectTarget === "home"
+                      ? "bg-[#020AFD]/12 text-[#020AFD] ring-1 ring-[#020AFD]/30 dark:text-[#A5B8FF]"
+                      : "text-[#020AFD] hover:bg-elevated dark:text-[#7E96FF]"
+                  }`}
+                >
+                  {homeState}
+                </button>
+                <span className="px-0.5 text-ink-muted">⇄</span>
+                <span>{lang === "ms" ? "Kampus:" : "Campus:"}</span>
+                <button
+                  type="button"
+                  onClick={() => setSelectTarget("campus")}
+                  title={
+                    lang === "ms"
+                      ? "Klik untuk ubah negeri kampus"
+                      : "Click to set campus state on map"
+                  }
+                  className={`rounded-md px-1.5 py-0.5 transition cursor-pointer ${
+                    selectTarget === "campus"
+                      ? "bg-[#424E2D]/14 text-[#424E2D] ring-1 ring-[#424E2D]/30 dark:text-[#CFD5A2]"
+                      : "text-[#424E2D] hover:bg-elevated dark:text-[#CFD5A2]"
+                  }`}
+                >
+                  {campusState}
+                </button>
+              </div>
+              <p className="mt-1 truncate text-xs text-ink-muted">
+                {shortEdu} · {shortInst} · {profile.income_tier} ·{" "}
+                {getStateLabel(homeState)} {lang === "ms" ? "ke" : "to"}{" "}
+                {getStateLabel(campusState)}
+              </p>
             </div>
-            <p className="mt-1 truncate text-xs text-ink-muted">
-              {shortEdu} · {shortInst} · {profile.income_tier} ·{" "}
-              {getStateLabel(homeState)} {lang === "ms" ? "ke" : "to"}{" "}
-              {getStateLabel(campusState)}
-            </p>
+
+            <button
+              type="button"
+              onClick={onOpenProfile}
+              title={lang === "ms" ? "Ubah profil penuh" : "Edit full profile"}
+              className="inline-flex h-8 w-8 shrink-0 items-center justify-center rounded-full border border-line bg-elevated/70 text-ink-secondary transition hover:border-line-strong hover:text-ink cursor-pointer"
+            >
+              <SlidersHorizontal className="h-3.5 w-3.5" />
+            </button>
           </div>
 
-          <button
-            type="button"
-            onClick={onOpenProfile}
-            title={lang === "ms" ? "Ubah profil penuh" : "Edit full profile"}
-            className="inline-flex h-8 w-8 shrink-0 items-center justify-center rounded-full border border-line bg-elevated/70 text-ink-secondary transition hover:border-line-strong hover:text-ink cursor-pointer"
-          >
-            <SlidersHorizontal className="h-3.5 w-3.5" />
-          </button>
+          {renderMapCanvas(false)}
         </div>
+      )}
 
-        {renderMapCanvas(false)}
-      </div>
-
-      {/* Full-Screen Spacious Corridor Map Modal */}
-      <AnimatePresence>
-        {expanded && (
+      {/* Full-Screen Spacious Corridor Map Modal (Portaled to body to prevent sticky overlap) */}
+      {expanded &&
+        typeof document !== "undefined" &&
+        createPortal(
           <div
-            className="fixed inset-0 z-50 flex items-center justify-center p-2 sm:p-6"
+            className="fixed inset-0 z-[80] flex items-center justify-center p-2 sm:p-6"
             role="dialog"
             aria-modal="true"
             aria-label="Full Malaysia Corridor Map"
           >
-            <motion.div
-              initial={{ opacity: 0 }}
-              animate={{ opacity: 1 }}
-              exit={{ opacity: 0 }}
-              transition={{ duration: 0.18 }}
+            <div
               onClick={() => setExpanded(false)}
-              className="fixed inset-0 bg-slate-950/65 backdrop-blur-sm"
+              className="fixed inset-0 bg-[#0B0E08]/65 backdrop-blur-sm"
             />
 
             <motion.div
               initial={{ opacity: 0, scale: 0.96, y: 12 }}
               animate={{ opacity: 1, scale: 1, y: 0 }}
-              exit={{ opacity: 0, scale: 0.96, y: 10 }}
               transition={{ type: "spring", stiffness: 360, damping: 30 }}
               className="relative z-10 flex h-[88vh] w-full max-w-5xl flex-col overflow-hidden rounded-3xl border border-line-strong bg-surface p-3.5 shadow-2xl sm:p-5"
             >
@@ -871,9 +902,9 @@ export default function MalaysiaCorridorMap({
 
               {renderMapCanvas(true)}
             </motion.div>
-          </div>
+          </div>,
+          document.body
         )}
-      </AnimatePresence>
     </>
   );
 }
