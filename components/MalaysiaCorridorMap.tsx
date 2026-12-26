@@ -45,6 +45,7 @@ interface MalaysiaCorridorMapProps {
   lang: "en" | "ms";
   benefits?: MatchedBenefit[];
   onSelectBenefit?: (benefit: MatchedBenefit) => void;
+  splitPane?: boolean;
 }
 
 const STATE_KEYWORDS: Record<MalaysianState, string[]> = {
@@ -104,7 +105,8 @@ export default function MalaysiaCorridorMap({
   onOpenProfile,
   lang,
   benefits = [],
-  onSelectBenefit,
+    onSelectBenefit,
+  splitPane = false,
 }: MalaysiaCorridorMapProps) {
   const [selectTarget, setSelectTarget] = useState<"home" | "campus">("campus");
   const [hoveredState, setHoveredState] = useState<MalaysianState | null>(null);
@@ -193,6 +195,8 @@ export default function MalaysiaCorridorMap({
         className={`relative overflow-hidden rounded-xl border border-line/80 bg-[#eaf1f9] dark:bg-[#07101f] ${
           isFull
             ? "flex h-full min-h-[62vh] w-full flex-1 flex-col justify-center px-3 pt-12 pb-36 sm:pb-14"
+            : splitPane
+              ? "flex flex-1 flex-col justify-start px-3 pt-4 pb-44"
             : "mt-3.5 flex-1 px-2 pt-8 pb-11"
         }`}
       >
@@ -755,7 +759,7 @@ export default function MalaysiaCorridorMap({
 
   return (
     <>
-      <div className="flex h-full flex-col justify-between rounded-2xl border border-line bg-surface p-5 shadow-xs">
+      <div className={splitPane ? "flex h-full flex-col p-4 bg-transparent" : "flex h-full flex-col justify-between rounded-2xl border border-line bg-surface p-5 shadow-xs"}>
         {/* Header */}
         <div className="flex items-start justify-between gap-2">
           <div className="min-w-0">

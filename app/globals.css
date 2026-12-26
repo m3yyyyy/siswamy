@@ -4,34 +4,36 @@
 
 :root {
   color-scheme: light;
-  --bg-canvas: #f6f8fb;
+  --bg-canvas: #f4f4f2;
   --bg-surface: #ffffff;
-  --bg-elevated: #f1f5f9;
-  --bg-glass: rgba(255, 255, 255, 0.78);
-  --border-subtle: rgba(15, 23, 42, 0.08);
-  --border-strong: rgba(15, 23, 42, 0.16);
-  --text-primary: #0f172a;
-  --text-secondary: #475569;
-  --text-muted: #64748b;
-  --accent-emerald: #059669;
-  --accent-indigo: #4f46e5;
-  --accent-amber: #d97706;
+  --bg-elevated: #eae8e1;
+  --bg-glass: rgba(255, 255, 255, 0.86);
+  --border-subtle: rgba(11, 14, 8, 0.09);
+  --border-strong: rgba(11, 14, 8, 0.18);
+  --text-primary: #0b0e08;
+  --text-secondary: #43463f;
+  --text-muted: #737372;
+  --accent-emerald: #424e2d;
+  --accent-indigo: #020afd;
+  --accent-amber: #b45309;
+  --accent-sand: #cfc2a4;
 }
 
 .dark {
   color-scheme: dark;
-  --bg-canvas: #07090d;
-  --bg-surface: #0f131a;
-  --bg-elevated: #161c26;
-  --bg-glass: rgba(15, 19, 26, 0.78);
-  --border-subtle: rgba(255, 255, 255, 0.08);
-  --border-strong: rgba(255, 255, 255, 0.16);
-  --text-primary: #f8fafc;
-  --text-secondary: #cbd5e1;
-  --text-muted: #94a3b8;
-  --accent-emerald: #10b981;
-  --accent-indigo: #818cf8;
+  --bg-canvas: #0b0e08;
+  --bg-surface: #131610;
+  --bg-elevated: #1c2018;
+  --bg-glass: rgba(19, 22, 16, 0.84);
+  --border-subtle: rgba(255, 255, 255, 0.09);
+  --border-strong: rgba(255, 255, 255, 0.18);
+  --text-primary: #f4f4f2;
+  --text-secondary: #d1d1cf;
+  --text-muted: #9a9a96;
+  --accent-emerald: #8b915c;
+  --accent-indigo: #4f6bff;
   --accent-amber: #f59e0b;
+  --accent-sand: #cfc2a4;
 }
 
 @theme inline {
@@ -59,24 +61,24 @@ body {
   transition: background-color 200ms ease, color 200ms ease;
 }
 
-/* Subtle flagship radial lighting behind the hero bento */
+/* Subtle TheTrail topographic ambient glow */
 .flagship-mesh {
   background-image:
-    radial-gradient(60rem 30rem at 12% -6%, rgba(16, 185, 129, 0.11), transparent 60%),
-    radial-gradient(50rem 28rem at 88% -8%, rgba(79, 70, 229, 0.1), transparent 60%);
+    radial-gradient(56rem 28rem at 12% -6%, rgba(207, 194, 164, 0.24), transparent 62%),
+    radial-gradient(48rem 26rem at 88% -8%, rgba(2, 10, 253, 0.05), transparent 62%);
 }
 
 .dark .flagship-mesh {
   background-image:
-    radial-gradient(60rem 32rem at 12% -6%, rgba(16, 185, 129, 0.16), transparent 60%),
-    radial-gradient(52rem 30rem at 88% -8%, rgba(99, 102, 241, 0.16), transparent 60%);
+    radial-gradient(56rem 30rem at 12% -6%, rgba(139, 145, 92, 0.14), transparent 62%),
+    radial-gradient(50rem 28rem at 88% -8%, rgba(79, 107, 255, 0.14), transparent 62%);
 }
 
 /* Frosted specular surfaces */
 .glass-panel {
   background: var(--bg-glass);
-  backdrop-filter: blur(18px) saturate(160%);
-  -webkit-backdrop-filter: blur(18px) saturate(160%);
+  backdrop-filter: blur(18px) saturate(150%);
+  -webkit-backdrop-filter: blur(18px) saturate(150%);
   border: 1px solid var(--border-subtle);
 }
 

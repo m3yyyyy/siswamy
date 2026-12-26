@@ -5,7 +5,7 @@ import { Monitor, Moon, Sun } from "lucide-react";
 
 export type ThemePreference = "light" | "dark" | "system";
 
-const STORAGE_KEY = "siswamy_theme";
+const STORAGE_KEY = "siswamy_theme_v2";
 const listeners = new Set<() => void>();
 
 function emitChange() {
@@ -13,14 +13,14 @@ function emitChange() {
 }
 
 function readStoredTheme(): ThemePreference {
-  if (typeof window === "undefined") return "system";
+  if (typeof window === "undefined") return "light";
   try {
     const raw = window.localStorage.getItem(STORAGE_KEY);
     if (raw === "light" || raw === "dark" || raw === "system") return raw;
   } catch {
     // Ignore storage errors
   }
-  return "system";
+  return "light";
 }
 
 function applyThemeToDom(pref: ThemePreference) {
@@ -68,7 +68,7 @@ export function useTheme() {
   const theme = useSyncExternalStore<ThemePreference>(
     subscribe,
     readStoredTheme,
-    () => "system"
+    () => "light"
   );
   return { theme, setTheme: setThemePreference };
 }

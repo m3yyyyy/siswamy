@@ -993,7 +993,7 @@ export default function BenefitsHubClient() {
     <div className="flex min-h-screen flex-col pb-24 md:pb-12">
       {/* #1 Flagship Navbar with Live Profile Summary Pill */}
       <header className="glass-panel sticky top-0 z-30 border-x-0 border-t-0">
-        <div className="mx-auto flex max-w-7xl items-center justify-between gap-2 px-4 py-3 sm:px-6">
+        <div className="mx-auto flex max-w-[1440px] items-center justify-between gap-2 px-4 py-3 sm:px-6">
           {/* Brand + Verified Schemes */}
           <div className="flex min-w-0 items-center gap-2.5">
             <div className="flex h-9 w-9 shrink-0 items-center justify-center rounded-xl bg-indigo-600 bg-linear-to-br from-indigo-600 to-blue-700 text-white shadow-sm dark:from-emerald-500 dark:to-teal-600">
@@ -1089,7 +1089,7 @@ export default function BenefitsHubClient() {
         </div>
       </header>
 
-      <main className="mx-auto w-full max-w-7xl flex-1 px-4 pt-4 sm:px-6 sm:pt-6">
+      <main className="mx-auto w-full max-w-[1440px] flex-1 px-4 pt-4 sm:px-6 sm:pt-6">
         {/* Instant Inline Corridor Bar (1-Tap Home -> Campus + Income Tier) */}
         <section
           data-corridor-bar="true"
@@ -1308,26 +1308,8 @@ export default function BenefitsHubClient() {
           </AnimatePresence>
         </section>
 
-        {/* Desktop 3-Column Equal Hero Bento Grid (md+) */}
-        <section
-          ref={mapSectionRef}
-          className="hidden md:grid md:grid-cols-3 md:gap-4"
-        >
-          <MalaysiaCorridorMap
-            profile={profile}
-            onChangeHome={(state: MalaysianState) =>
-              updateField("home_state", state)
-            }
-            onChangeCampus={(state: MalaysianState) =>
-              updateField("campus_state", state)
-            }
-            onSwapStates={swapStates}
-            onOpenProfile={() => setProfileDrawerOpen(true)}
-            lang={lang}
-            benefits={benefits}
-            onSelectBenefit={setSelectedBenefit}
-          />
-
+        {/* Tablet Compact Bento (md to lg) */}
+        <section className="hidden md:grid md:grid-cols-2 md:gap-4 lg:hidden">
           <FreshieHeroCard
             checklist={checklist}
             lang={lang}
@@ -1349,8 +1331,99 @@ export default function BenefitsHubClient() {
           />
         </section>
 
+        {/* Desktop Split-Screen Map-First Workspace (lg+) */}
+        <div className="lg:grid lg:grid-cols-12 lg:items-start lg:gap-6">
+          {/* Left Sticky Malaysia Corridor Map + Floating Charcoal Quick Summary */}
+          <aside
+            ref={mapSectionRef}
+            className="hidden lg:sticky lg:top-20 lg:col-span-5 lg:block"
+          >
+            <div className="relative flex h-[calc(100vh-6.25rem)] min-h-[600px] max-h-[820px] flex-col overflow-hidden rounded-3xl border border-line bg-[#EAE8E1] shadow-sm dark:bg-[#11150F]">
+              <MalaysiaCorridorMap
+                splitPane
+                profile={profile}
+                onChangeHome={(state: MalaysianState) =>
+                  updateField("home_state", state)
+                }
+                onChangeCampus={(state: MalaysianState) =>
+                  updateField("campus_state", state)
+                }
+                onSwapStates={swapStates}
+                onOpenProfile={() => setProfileDrawerOpen(true)}
+                lang={lang}
+                benefits={benefits}
+                onSelectBenefit={setSelectedBenefit}
+              />
+
+              <div className="pointer-events-none absolute inset-x-3.5 bottom-3.5 z-20">
+                <div className="pointer-events-auto">
+                  <QuickSummaryCard
+                    variant="floatingDark"
+                    benefits={benefits}
+                    loading={loading}
+                    lang={lang}
+                    homeStateLabel={getStateName(profile.home_state)}
+                    campusStateLabel={getStateName(profile.campus_state)}
+                    shareUrl={shareDeepLink}
+                    closingSoonActive={selectedGroup === "CLOSING"}
+                    onToggleClosingSoon={() => {
+                      setActiveView("matches");
+                      setSelectedGroup((prev) =>
+                        prev === "CLOSING" ? "ALL" : "CLOSING"
+                      );
+                    }}
+                  />
+                </div>
+              </div>
+            </div>
+          </aside>
+
+          {/* Right Scrollable Benefits & Certs Explorer */}
+          <div className="min-w-0 lg:col-span-7">
+            <div className="hidden lg:mb-3 lg:flex lg:items-center lg:justify-between lg:gap-3">
+              <h1 className="text-lg font-bold tracking-tight text-ink">
+                {activeView === "checklist"
+                  ? lang === "ms"
+                    ? "Senarai Semak Freshie"
+                    : "Freshie Readiness Checklist"
+                  : activeView === "saved"
+                    ? lang === "ms"
+                      ? "Bantuan Disimpan & Tuntutan"
+                      : "Saved Benefits & Claim Tracker"
+                    : lang === "ms"
+                      ? "Teroka Bantuan & Sijil"
+                      : "Explore Benefits & Certs"}
+              </h1>
+
+              <div className="flex items-center gap-2">
+                <button
+                  type="button"
+                  onClick={() =>
+                    setActiveView((v) =>
+                      v === "checklist" ? "matches" : "checklist"
+                    )
+                  }
+                  className={`inline-flex items-center gap-1.5 rounded-full border px-3 py-1 text-xs font-semibold transition cursor-pointer ${
+                    activeView === "checklist"
+                      ? "border-[#020AFD] bg-[#020AFD] text-white dark:border-[#4F6BFF] dark:bg-[#4F6BFF]"
+                      : "border-line bg-surface text-ink-secondary hover:border-line-strong hover:text-ink"
+                  }`}
+                >
+                  <CheckCircle2 className="h-3.5 w-3.5" />
+                  <span>
+                    {lang === "ms" ? "Checklist" : "Checklist"} (
+                    {checklist.completedCount}/{checklist.totalCount})
+                  </span>
+                </button>
+                <span className="font-mono text-xs font-semibold text-ink-muted tabular-nums">
+                  {loading ? "—" : visibleBenefits.length}{" "}
+                  {lang === "ms" ? "padanan" : "matches"}
+                </span>
+              </div>
+            </div>
+
         {/* #4 Clean Breathing-Room Floating Search Bar + Quick-Fill Chips */}
-        <section className="mx-auto mt-5 max-w-2xl">
+        <section className="mx-auto mt-5 max-w-2xl lg:mx-0 lg:mt-0 lg:max-w-none">
           <div className="flex items-center gap-2.5 rounded-2xl border border-line-strong bg-surface px-4 py-2.5 shadow-sm transition focus-within:border-indigo-500/50 focus-within:ring-2 focus-within:ring-indigo-500/15">
             <Search className="h-4 w-4 shrink-0 text-ink-muted" />
             <input
@@ -1495,7 +1568,7 @@ export default function BenefitsHubClient() {
                     onClick={() => setSelectedGroup("ALL")}
                     className={`shrink-0 rounded-full px-3.5 py-1.5 text-xs font-semibold transition cursor-pointer ${
                       selectedGroup === "ALL"
-                        ? "bg-indigo-600 text-white shadow-xs dark:bg-indigo-500"
+                        ? "bg-[#020AFD] text-white shadow-xs dark:bg-[#4F6BFF]"
                         : "border border-line bg-surface text-ink-secondary hover:border-line-strong hover:text-ink"
                     }`}
                   >
@@ -1566,7 +1639,7 @@ export default function BenefitsHubClient() {
                         onClick={() => setSelectedGroup(id)}
                         className={`inline-flex shrink-0 items-center gap-1.5 rounded-full px-3.5 py-1.5 text-xs font-semibold transition cursor-pointer ${
                           active
-                            ? "bg-indigo-600 text-white shadow-xs dark:bg-indigo-500"
+                            ? "bg-[#020AFD] text-white shadow-xs dark:bg-[#4F6BFF]"
                             : "border border-line bg-surface text-ink-secondary hover:border-line-strong hover:text-ink"
                         }`}
                       >
@@ -1579,7 +1652,7 @@ export default function BenefitsHubClient() {
                             className={`rounded-full px-1.5 py-0.5 text-[9px] font-bold uppercase tracking-wider ${
                               active
                                 ? "bg-white/20 text-white"
-                                : "bg-indigo-500/15 text-indigo-600 dark:text-indigo-300"
+                                : "bg-[#020AFD]/12 text-[#020AFD] dark:bg-[#4F6BFF]/25 dark:text-[#A5B8FF]"
                             }`}
                           >
                             NEW
@@ -1653,7 +1726,7 @@ export default function BenefitsHubClient() {
 
             {/* #6 Crisp 4-Column Benefit Cards with Match-Reason Chips, Smart CTAs & Bottom Bookmark */}
             {loading ? (
-              <div className="grid grid-cols-1 gap-4 sm:grid-cols-2 lg:grid-cols-4">
+              <div className="grid grid-cols-1 gap-3.5 sm:grid-cols-2">
                 {Array.from({ length: 8 }).map((_, idx) => (
                   <div
                     key={idx}
@@ -1754,7 +1827,7 @@ export default function BenefitsHubClient() {
                         ease: [0.16, 1, 0.3, 1],
                       }}
                       onClick={() => setSelectedBenefit(benefit)}
-                      className="group relative flex cursor-pointer flex-col justify-between overflow-hidden rounded-2xl border border-line bg-surface p-4 shadow-xs transition hover:-translate-y-0.5 hover:border-indigo-500/40 hover:shadow-md"
+                      className="group relative flex cursor-pointer flex-col justify-between overflow-hidden rounded-2xl border border-line bg-surface p-4 shadow-2xs transition hover:-translate-y-0.5 hover:border-[#020AFD]/45 hover:shadow-md"
                     >
                       {/* Bottom-Right Blurred Agency Watermark */}
                       <AgencyLogoWatermark
@@ -1774,13 +1847,13 @@ export default function BenefitsHubClient() {
                         </div>
 
                         {/* Bold Value Highlight */}
-                        <p className="mt-3 line-clamp-2 text-[17px] font-bold leading-snug tracking-tight text-ink">
+                        <p className="mt-3 line-clamp-2 text-[17px] font-bold leading-snug tracking-tight text-[#020AFD] dark:text-[#7E96FF]">
                           {highlight}
                         </p>
 
                         {/* Verified + Match-Reason Chips + Deadline */}
                         <div className="mt-3 flex flex-wrap items-center gap-1.5">
-                          <span className="inline-flex items-center gap-1 rounded-md bg-emerald-500/12 px-2 py-0.5 text-[10px] font-semibold text-emerald-700 backdrop-blur-[2px] dark:text-emerald-300">
+                          <span className="inline-flex items-center gap-1 rounded-md bg-[#424E2D]/12 px-2 py-0.5 text-[10px] font-semibold text-[#424E2D] backdrop-blur-[2px] dark:bg-[#8B915C]/20 dark:text-[#CFD5A2]">
                             <ShieldCheck className="h-3 w-3" />
                             <span>
                               {benefit.status === "ACTIVE"
@@ -1794,7 +1867,7 @@ export default function BenefitsHubClient() {
                           {reasonTags.map((tag) => (
                             <span
                               key={tag}
-                              className="inline-flex items-center rounded-md border border-line bg-elevated/80 px-2 py-0.5 text-[10px] font-medium text-ink-secondary backdrop-blur-[2px]"
+                              className="inline-flex items-center rounded-md border border-[#CFC2A4]/50 bg-[#CFC2A4]/25 px-2 py-0.5 text-[10px] font-medium text-[#4A4331] backdrop-blur-[2px] dark:border-[#CFC2A4]/20 dark:bg-[#CFC2A4]/12 dark:text-[#E5DBC4]"
                             >
                               {tag}
                             </span>
@@ -1862,7 +1935,7 @@ export default function BenefitsHubClient() {
 
                       {/* Bottom Contextual CTA + Bookmark Button */}
                       <div className="relative z-10 mt-4 flex items-center gap-2 pt-1">
-                        <span className="flex-1 rounded-xl border border-line bg-surface/85 py-2 text-center text-xs font-semibold text-ink backdrop-blur-xs transition group-hover:border-indigo-500/40 group-hover:bg-indigo-600 group-hover:text-white dark:bg-elevated/75">
+                        <span className="flex-1 rounded-xl border border-line bg-surface/85 py-2 text-center text-xs font-semibold text-ink backdrop-blur-xs transition group-hover:border-[#0B0E08] group-hover:bg-[#0B0E08] group-hover:text-white dark:bg-elevated/75 dark:group-hover:border-[#F4F4F2] dark:group-hover:bg-[#F4F4F2] dark:group-hover:text-[#0B0E08]">
                           {ctaLabel}
                         </span>
                         <motion.button
@@ -1904,6 +1977,9 @@ export default function BenefitsHubClient() {
             )}
           </section>
         )}
+
+          </div>
+        </div>
 
         {/* Footer */}
         <footer className="mt-10 flex flex-wrap items-center justify-between gap-3 border-t border-line pt-6 text-[11px] text-ink-muted">

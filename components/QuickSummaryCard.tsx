@@ -22,6 +22,7 @@ interface QuickSummaryCardProps {
   homeStateLabel?: string;
   campusStateLabel?: string;
   shareUrl?: string;
+  variant?: "default" | "floatingDark";
 }
 
 export interface StackableSummary {
@@ -180,6 +181,7 @@ export default function QuickSummaryCard({
   homeStateLabel,
   campusStateLabel,
   shareUrl,
+  variant = "default",
 }: QuickSummaryCardProps) {
   const nowMs = useSyncExternalStore(
     subscribeNoop,
@@ -253,6 +255,115 @@ export default function QuickSummaryCard({
     playUiSound("success");
     setCopied(true);
     window.setTimeout(() => setCopied(false), 2200);
+  }
+
+  if (variant === "floatingDark") {
+    const threadsHref = `https://www.threads.net/intent/post?text=${encodeURIComponent(shareText)}`;
+
+    async function handleFloatingCopy() {
+      try {
+        await navigator.clipboard.writeText(shareText);
+      } catch {
+        // Ignore clipboard errors in restricted browsers
+      }
+      playUiSound("success");
+      setCopied(true);
+      window.setTimeout(() => setCopied(false), 2000);
+    }
+
+    return (
+      <div className="rounded-2xl border border-white/12 bg-[#0B0E08]/95 p-4 text-[#F4F4F2] shadow-2xl backdrop-blur-md">
+        <div className="flex items-center justify-between gap-2">
+          <div className="flex items-center gap-2 text-[11px] font-semibold text-white/75">
+            <span>{lang === "ms" ? "Ringkasan Pantas" : "Quick Summary"}</span>
+            <span className="text-white/35">·</span>
+            <span className="tabular-nums text-white">
+              {loading ? "—" : summary.matchedCount}{" "}
+              {lang === "ms" ? "Padanan" : "Matches"}
+            </span>
+          </div>
+
+          {closingSoonCount > 0 && (
+            <button
+              type="button"
+              onClick={onToggleClosingSoon}
+              className={`inline-flex items-center gap-1 rounded-full px-2 py-0.5 text-[10px] font-semibold transition cursor-pointer ${
+                closingSoonActive
+                  ? "bg-amber-400 text-[#0B0E08]"
+                  : "bg-amber-500/20 text-amber-300 hover:bg-amber-500/30"
+              }`}
+            >
+              <AlertTriangle className="h-3 w-3" />
+              <span>
+                {closingSoonCount}{" "}
+                {lang === "ms" ? "Segera" : "Closing"}
+              </span>
+            </button>
+          )}
+        </div>
+
+        <div className="mt-1.5 flex items-baseline gap-2">
+          <p className="font-mono text-2xl font-extrabold tracking-tight text-[#6C8CFF]">
+            {loading ? (
+              "RM—"
+            ) : (
+              <>
+                RM <AnimatedRm value={summary.stackableRm} />+
+              </>
+            )}
+          </p>
+        </div>
+
+        <p className="mt-0.5 text-[11px] text-white/70">
+          {lang === "ms"
+            ? "Tunai & Bantuan Boleh Digabung · Anggaran"
+            : "Stackable Cash & Aid · Estimated"}
+        </p>
+        {certCount > 0 && (
+          <p className="mt-0.5 text-[11px] font-medium text-[#CFC2A4]">
+            {lang === "ms"
+              ? `+ ${certCount} Sijil & Kemahiran Layak`
+              : `+ ${certCount} Free & Discounted Certs Eligible`}
+          </p>
+        )}
+
+        <div className="mt-3 grid grid-cols-2 gap-2">
+          <button
+            type="button"
+            onClick={handleFloatingCopy}
+            className="inline-flex items-center justify-center gap-1.5 rounded-xl bg-white px-3 py-2 text-xs font-bold text-[#0B0E08] transition hover:bg-[#F4F4F2] cursor-pointer"
+          >
+            {copied ? (
+              <Check className="h-3.5 w-3.5 text-emerald-600" />
+            ) : (
+              <Copy className="h-3.5 w-3.5" />
+            )}
+            <span>
+              {copied
+                ? lang === "ms"
+                  ? "Disalin!"
+                  : "Copied!"
+                : lang === "ms"
+                  ? "Salin Padanan"
+                  : "Copy Matches"}
+            </span>
+          </button>
+
+          <a
+            href={threadsHref}
+            target="_blank"
+            rel="noopener noreferrer"
+            className="relative inline-flex items-center justify-center gap-1.5 rounded-xl border border-white/18 bg-white/8 px-3 py-2 text-xs font-semibold text-white transition hover:border-[#6C8CFF]/70 hover:bg-white/14"
+          >
+            <Share2 className="h-3.5 w-3.5" />
+            <span>{lang === "ms" ? "Kongsi Threads" : "Share Threads"}</span>
+            <span className="absolute -right-1 -top-2 rounded-full bg-[#020AFD] px-1.5 py-0.5 text-[8px] font-bold uppercase tracking-wider text-white shadow-xs">
+              NEW
+            </span>
+          </a>
+        </div>
+      </div>
+    );
   }
 
   return (
