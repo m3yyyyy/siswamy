@@ -138,19 +138,25 @@ function buildCurvedRoute(
   const mx = (x1 + x2) / 2;
   const my = (y1 + y2) / 2;
 
-  const isCrossSea = Math.abs(dx) > 4.5;
-  let cx: number;
-  let cy: number;
-  if (isCrossSea) {
-    cx = mx;
-    cy = Math.max(y1, y2) + Math.min(2.6, Math.max(1.2, dist * 0.16));
-  } else {
-    cx = mx - Math.min(1.05, Math.max(0.35, dist * 0.24));
-    cy = my + 0.12;
+  // Perpendicular normal vector so every route bows smoothly regardless of direction
+  let nx = -dy / dist;
+  let ny = dx / dist;
+  if (Math.abs(dx) >= Math.abs(dy)) {
+    if (ny < 0) {
+      nx = -nx;
+      ny = -ny;
+    }
+  } else if (nx > 0) {
+    nx = -nx;
+    ny = -ny;
   }
 
+  const bend = Math.min(2.4, Math.max(0.28, dist * 0.2));
+  const cx = mx + nx * bend;
+  const cy = my + ny * bend;
+
   const pts: [number, number][] = [];
-  const steps = 48;
+  const steps = 64;
   for (let i = 0; i <= steps; i += 1) {
     const t = i / steps;
     const inv = 1 - t;
@@ -296,8 +302,8 @@ function createPinMarkerElement(
   alignRight: boolean,
   onClick?: () => void
 ): HTMLDivElement {
+  // Keep outer root without inline position so MapLibre's `.maplibregl-marker` stays `position: absolute`
   const root = document.createElement("div");
-  root.style.position = "relative";
   root.style.width = "16px";
   root.style.height = "16px";
   root.style.cursor = onClick ? "pointer" : "default";
@@ -309,6 +315,12 @@ function createPinMarkerElement(
     });
   }
 
+  const inner = document.createElement("div");
+  inner.style.position = "relative";
+  inner.style.width = "100%";
+  inner.style.height = "100%";
+  root.appendChild(inner);
+
   const halo = document.createElement("span");
   halo.style.position = "absolute";
   halo.style.inset = "-7px";
@@ -319,7 +331,7 @@ function createPinMarkerElement(
   halo.style.boxShadow = isDark
     ? "0 0 14px rgba(79, 107, 255, 0.65)"
     : "0 0 12px rgba(2, 10, 253, 0.45)";
-  root.appendChild(halo);
+  inner.appendChild(halo);
 
   const dot = document.createElement("span");
   dot.style.position = "absolute";
@@ -328,7 +340,7 @@ function createPinMarkerElement(
   dot.style.background = isDark ? "#4F6BFF" : "#020AFD";
   dot.style.border = `2.5px solid ${isDark ? "#0E110C" : "#FFFFFF"}`;
   dot.style.boxShadow = "0 2px 6px rgba(11, 14, 8, 0.28)";
-  root.appendChild(dot);
+  inner.appendChild(dot);
 
   const pill = document.createElement("div");
   pill.style.position = "absolute";
@@ -374,7 +386,7 @@ function createPinMarkerElement(
   pill.appendChild(strong);
   pill.appendChild(sep);
   pill.appendChild(role);
-  root.appendChild(pill);
+  inner.appendChild(pill);
 
   return root;
 }
