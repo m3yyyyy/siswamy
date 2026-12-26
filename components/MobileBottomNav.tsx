@@ -50,20 +50,20 @@ export default function MobileBottomNav({
               type="button"
               onClick={() => onChangeTab(item.id)}
               className={`relative flex flex-col items-center justify-center gap-0.5 rounded-xl py-1.5 text-[11px] font-medium transition cursor-pointer ${
-                active ? "text-emerald-600 dark:text-emerald-400" : "text-ink-muted"
+                active ? "text-[#020AFD] dark:text-[#7E96FF]" : "text-ink-muted"
               }`}
             >
               {active && (
                 <motion.span
                   layoutId="siswamy-mobile-nav-pill"
                   transition={{ type: "spring", stiffness: 420, damping: 32 }}
-                  className="absolute inset-0 rounded-xl bg-emerald-500/12 ring-1 ring-emerald-500/25"
+                  className="absolute inset-0 rounded-xl bg-[#020AFD]/10 ring-1 ring-[#020AFD]/25 dark:bg-[#4F6BFF]/20 dark:ring-[#4F6BFF]/35"
                 />
               )}
               <span className="relative flex items-center justify-center">
                 <Icon className="h-4 w-4" />
                 {item.badge !== undefined && item.badge > 0 && (
-                  <span className="absolute -right-2.5 -top-1.5 flex h-4 min-w-4 items-center justify-center rounded-full bg-emerald-600 px-1 font-mono text-[10px] font-bold text-white">
+                  <span className="absolute -right-2.5 -top-1.5 flex h-4 min-w-4 items-center justify-center rounded-full bg-[#020AFD] px-1 font-mono text-[10px] font-bold text-white dark:bg-[#4F6BFF]">
                     {item.badge}
                   </span>
                 )}

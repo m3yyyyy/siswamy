@@ -1156,6 +1156,19 @@ export default function BenefitsHubClient() {
               </button>
             </div>
 
+            {/* Telegram Reminder Bot */}
+            <a
+              href="https://t.me/siswamy_reminders_bot"
+              target="_blank"
+              rel="noopener noreferrer"
+              title="@siswamy_reminders_bot"
+              aria-label="Telegram reminder bot"
+              className="hidden h-8 items-center justify-center gap-1.5 rounded-full border border-line bg-surface px-2.5 text-xs font-medium text-ink-secondary shadow-2xs transition hover:border-[#020AFD]/40 hover:text-ink md:inline-flex"
+            >
+              <Send className="h-3.5 w-3.5 text-[#020AFD] dark:text-[#7E96FF]" />
+              <span className="hidden 2xl:inline">@siswamy_reminders_bot</span>
+            </a>
+
             {/* Profile Drawer Button */}
             <button
               type="button"
@@ -1504,7 +1517,7 @@ export default function BenefitsHubClient() {
 
         {/* #4 Clean Breathing-Room Floating Search Bar + Quick-Fill Chips */}
         <section className="mx-auto mt-5 max-w-2xl lg:mx-0 lg:mt-0 lg:max-w-none">
-          <div className="flex items-center gap-2.5 rounded-2xl border border-line-strong bg-surface px-4 py-2.5 shadow-sm transition focus-within:border-indigo-500/50 focus-within:ring-2 focus-within:ring-indigo-500/15">
+          <div className="flex items-center gap-2.5 rounded-2xl border border-line-strong bg-surface px-4 py-2.5 shadow-2xs transition focus-within:border-[#020AFD]/50 focus-within:ring-2 focus-within:ring-[#020AFD]/12 dark:focus-within:border-[#4F6BFF]/50 dark:focus-within:ring-[#4F6BFF]/18">
             <Search className="h-4 w-4 shrink-0 text-ink-muted" />
             <input
               type="search"
@@ -1540,7 +1553,7 @@ export default function BenefitsHubClient() {
             </button>
           </div>
 
-          <div className="mt-2.5 flex flex-nowrap items-center gap-1.5 overflow-x-auto pb-0.5 no-scrollbar sm:flex-wrap sm:justify-center sm:overflow-visible sm:pb-0">
+          <div className="mt-2.5 flex flex-nowrap items-center gap-1.5 overflow-x-auto pb-0.5 no-scrollbar sm:flex-wrap sm:justify-center lg:justify-start sm:overflow-visible sm:pb-0">
             {QUICK_SEARCH_CHIPS.map((chip) => (
               <button
                 key={chip.label}
@@ -1555,7 +1568,7 @@ export default function BenefitsHubClient() {
                     setSearchQuery(chip.query);
                   }
                 }}
-                className="shrink-0 rounded-full border border-line bg-surface px-2.5 py-0.5 text-[11px] font-medium text-ink-secondary transition hover:border-indigo-500/40 hover:text-indigo-600 dark:hover:text-indigo-400 cursor-pointer"
+                className="shrink-0 rounded-full border border-line bg-surface px-2.5 py-0.5 text-[11px] font-medium text-ink-secondary transition hover:border-[#020AFD]/40 hover:text-[#020AFD] dark:hover:text-[#7E96FF] cursor-pointer"
               >
                 {chip.label}
               </button>
@@ -1796,6 +1809,31 @@ export default function BenefitsHubClient() {
               </div>
             )}
 
+            {/* Certification Faculty Sub-Filter Chips */}
+            {activeView === "matches" && selectedGroup === "CERTIFICATIONS" && (
+              <div className="flex flex-wrap items-center gap-1.5">
+                {CERT_FACULTY_OPTIONS.map((fac) => {
+                  const count = certFacultyCounts[fac.id];
+                  if (fac.id !== "ALL" && count === 0) return null;
+                  const active = certFaculty === fac.id;
+                  return (
+                    <button
+                      key={fac.id}
+                      type="button"
+                      onClick={() => setCertFaculty(fac.id)}
+                      className={`rounded-full px-3 py-1 text-[11px] font-semibold transition cursor-pointer ${
+                        active
+                          ? "border border-[#020AFD] bg-[#020AFD]/10 text-[#020AFD] dark:border-[#6C8CFF] dark:bg-[#4F6BFF]/20 dark:text-[#A5B8FF]"
+                          : "border border-line bg-surface text-ink-secondary hover:border-line-strong hover:text-ink"
+                      }`}
+                    >
+                      {lang === "ms" ? fac.ms : fac.en} ({count})
+                    </button>
+                  );
+                })}
+              </div>
+            )}
+
             {/* Error State */}
             {error && (
               <div className="flex items-center gap-2.5 rounded-2xl border border-rose-500/30 bg-rose-500/10 px-4 py-3 text-xs text-rose-700 dark:text-rose-300">
@@ -1851,7 +1889,7 @@ export default function BenefitsHubClient() {
                     <button
                       type="button"
                       onClick={() => setActiveView("matches")}
-                      className="rounded-full bg-indigo-600 px-4 py-2 text-xs font-semibold text-white hover:bg-indigo-500 cursor-pointer"
+                      className="rounded-full bg-[#020AFD] px-4 py-2 text-xs font-semibold text-white hover:bg-[#020AFD]/90 dark:bg-[#4F6BFF] cursor-pointer"
                     >
                       {lang === "ms" ? "Teroka Padanan" : "Explore Matches"}
                     </button>
@@ -1870,7 +1908,7 @@ export default function BenefitsHubClient() {
                       <button
                         type="button"
                         onClick={() => setProfileDrawerOpen(true)}
-                        className="inline-flex items-center gap-1.5 rounded-full bg-indigo-600 px-4 py-2 text-xs font-semibold text-white hover:bg-indigo-500 cursor-pointer"
+                        className="inline-flex items-center gap-1.5 rounded-full bg-[#020AFD] px-4 py-2 text-xs font-semibold text-white hover:bg-[#020AFD]/90 dark:bg-[#4F6BFF] cursor-pointer"
                       >
                         <SlidersHorizontal className="h-3.5 w-3.5" />
                         <span>{lang === "ms" ? "Ubah Profil" : "Edit Profile"}</span>
@@ -1916,14 +1954,21 @@ export default function BenefitsHubClient() {
                       />
 
                       <div className="relative z-10">
-                        {/* Flush-Left Provider + Title */}
-                        <div className="min-w-0">
-                          <p className="truncate text-xs font-bold tracking-tight text-ink">
-                            {shortProvider}
-                          </p>
-                          <h3 className="mt-0.5 line-clamp-2 text-[11px] leading-snug text-ink-muted">
-                            {title}
-                          </h3>
+                        {/* Provider Icon + Title */}
+                        <div className="flex items-start gap-2.5">
+                          <AgencyLogo
+                            slug={benefit.slug}
+                            providerName={benefit.provider_name}
+                            size="sm"
+                          />
+                          <div className="min-w-0 flex-1">
+                            <p className="truncate text-xs font-bold tracking-tight text-ink">
+                              {shortProvider}
+                            </p>
+                            <h3 className="mt-0.5 line-clamp-2 text-[11px] leading-snug text-ink-muted">
+                              {title}
+                            </h3>
+                          </div>
                         </div>
 
                         {/* Bold Value Highlight */}
@@ -2148,7 +2193,7 @@ export default function BenefitsHubClient() {
 
       {loading && benefits.length > 0 && (
         <div className="fixed bottom-20 right-4 z-30 inline-flex items-center gap-2 rounded-full border border-line bg-surface/95 px-3 py-1.5 text-xs font-medium text-ink shadow-lg backdrop-blur-xs md:bottom-5">
-          <Loader2 className="h-3.5 w-3.5 animate-spin text-indigo-500" />
+          <Loader2 className="h-3.5 w-3.5 animate-spin text-[#020AFD] dark:text-[#7E96FF]" />
           <span>{lang === "ms" ? "Mengemas kini..." : "Updating matches..."}</span>
         </div>
       )}
