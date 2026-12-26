@@ -11,6 +11,7 @@ import {
   Share2,
 } from "lucide-react";
 import type { MatchedBenefit } from "@/lib/benefits/types";
+import { playUiSound } from "@/lib/ui/sound";
 
 interface QuickSummaryCardProps {
   benefits: MatchedBenefit[];
@@ -244,6 +245,7 @@ export default function QuickSummaryCard({
       document.execCommand("copy");
       document.body.removeChild(ta);
     }
+    playUiSound("success");
     setCopied(true);
     window.setTimeout(() => setCopied(false), 2200);
   }

@@ -1,5 +1,7 @@
 "use client";
 
+import { playUiSound } from "@/lib/ui/sound";
+
 import Link from "next/link";
 import { useEffect, useState, useSyncExternalStore } from "react";
 import { motion } from "motion/react";
@@ -89,8 +91,13 @@ export function useFreshieDoneIds() {
 
   function toggleId(id: string) {
     const set = new Set(ids);
-    if (set.has(id)) set.delete(id);
-    else set.add(id);
+    if (set.has(id)) {
+      set.delete(id);
+      playUiSound("unpop");
+    } else {
+      set.add(id);
+      playUiSound("pop");
+    }
     writeDoneIds([...set]);
   }
 

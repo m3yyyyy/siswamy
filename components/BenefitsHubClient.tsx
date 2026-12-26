@@ -39,7 +39,9 @@ import QuickSummaryCard, {
 } from "@/components/QuickSummaryCard";
 import ReportBenefitModal from "@/components/ReportBenefitModal";
 import SpotlightSearchModal from "@/components/SpotlightSearchModal";
+import SoundToggle from "@/components/SoundToggle";
 import { ThemeToggle } from "@/components/ThemeProvider";
+import { playUiSound } from "@/lib/ui/sound";
 import {
   getEducationLabel,
   getInstitutionLabel,
@@ -390,8 +392,13 @@ function useSavedSlugs() {
 
   function toggleSlug(slug: string) {
     const set = new Set(slugs);
-    if (set.has(slug)) set.delete(slug);
-    else set.add(slug);
+    if (set.has(slug)) {
+      set.delete(slug);
+      playUiSound("unpop");
+    } else {
+      set.add(slug);
+      playUiSound("pop");
+    }
     writeSavedSlugs([...set]);
   }
 
@@ -404,6 +411,15 @@ export default function BenefitsHubClient() {
     "matches"
   );
   const [profile, setProfile] = useState<StudentProfile>(DEFAULT_PROFILE);
+  const prevCorridorRef = useRef(`${DEFAULT_PROFILE.home_state}-${DEFAULT_PROFILE.campus_state}`);
+
+  useEffect(() => {
+    const nextCorridor = `${profile.home_state}-${profile.campus_state}`;
+    if (prevCorridorRef.current !== nextCorridor) {
+      prevCorridorRef.current = nextCorridor;
+      playUiSound("corridor");
+    }
+  }, [profile.home_state, profile.campus_state]);
   const [benefits, setBenefits] = useState<MatchedBenefit[]>([]);
   const [totalCatalog, setTotalCatalog] = useState(0);
   const [loading, setLoading] = useState(true);
@@ -690,7 +706,7 @@ export default function BenefitsHubClient() {
             {/* Compact single-tap EN/BM on mobile */}
             <button
               type="button"
-              onClick={() => setLang((prev) => (prev === "en" ? "ms" : "en"))}
+              onClick={() => { playUiSound("switch"); setLang((prev) => (prev === "en" ? "ms" : "en")); }}
               aria-label="Switch language"
               className="inline-flex h-8 items-center justify-center rounded-full border border-line bg-surface px-2.5 text-xs font-bold text-ink shadow-2xs sm:hidden cursor-pointer"
             >
@@ -705,7 +721,7 @@ export default function BenefitsHubClient() {
             >
               <button
                 type="button"
-                onClick={() => setLang("en")}
+                onClick={() => { if (lang !== "en") playUiSound("switch"); setLang("en"); }}
                 className={`rounded-full px-2.5 py-1 transition cursor-pointer ${
                   lang === "en"
                     ? "bg-surface text-ink shadow-xs ring-1 ring-line"
@@ -716,7 +732,7 @@ export default function BenefitsHubClient() {
               </button>
               <button
                 type="button"
-                onClick={() => setLang("ms")}
+                onClick={() => { if (lang !== "ms") playUiSound("switch"); setLang("ms"); }}
                 className={`rounded-full px-2.5 py-1 transition cursor-pointer ${
                   lang === "ms"
                     ? "bg-surface text-ink shadow-xs ring-1 ring-line"
@@ -727,6 +743,7 @@ export default function BenefitsHubClient() {
               </button>
             </div>
 
+            <SoundToggle lang={lang} />
             <ThemeToggle compact />
 
             <a
