@@ -38,7 +38,7 @@ export default function MobileBottomNav({
   return (
     <nav
       aria-label="Mobile navigation"
-      className="fixed inset-x-0 bottom-0 z-40 px-3 pb-[max(0.75rem,env(safe-area-inset-bottom))] pt-2 md:hidden"
+      className="fixed inset-x-0 bottom-0 z-40 bg-linear-to-t from-canvas via-canvas/95 to-transparent px-3 pb-[max(0.75rem,env(safe-area-inset-bottom))] pt-4 md:hidden"
     >
       <div className="glass-panel mx-auto grid max-w-md grid-cols-4 rounded-2xl p-1.5 shadow-xl">
         {items.map((item) => {

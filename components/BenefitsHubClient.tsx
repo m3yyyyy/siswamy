@@ -1199,25 +1199,25 @@ export default function BenefitsHubClient() {
         {/* Instant Inline Corridor Bar (1-Tap Home -> Campus + Income Tier) */}
         <section
           data-corridor-bar="true"
-          className="mb-4 flex flex-wrap items-center justify-between gap-2.5 rounded-2xl border border-line bg-surface/95 px-3.5 py-2.5 shadow-xs backdrop-blur-xs lg:hidden"
+          className="mb-3 flex items-center justify-between gap-2 rounded-2xl border border-line bg-surface/95 px-2.5 py-2 shadow-2xs backdrop-blur-xs lg:hidden"
         >
-          <div className="flex flex-wrap items-center gap-2">
-            <span className="hidden text-[11px] font-semibold text-ink-muted sm:inline">
-              {lang === "ms" ? "Koridor Anda:" : "Your Corridor:"}
-            </span>
-
-            <label className="inline-flex items-center gap-1.5 rounded-xl border border-line bg-elevated/70 px-2.5 py-1.5 text-xs font-semibold text-ink transition focus-within:border-indigo-500/50">
+          <div className="flex min-w-0 items-center gap-1.5">
+            <label className="relative inline-flex items-center gap-1 rounded-xl border border-line bg-elevated/75 px-2 py-1 text-xs font-semibold text-ink cursor-pointer">
               <span className="h-2 w-2 shrink-0 rounded-full bg-[#020AFD] dark:bg-[#4F6BFF]" />
-              <span className="sr-only">
-                {lang === "ms" ? "Negeri Asal" : "Home State"}
+              <span className="whitespace-nowrap sm:hidden">
+                {profile.home_state}
               </span>
+              <span className="hidden whitespace-nowrap sm:inline">
+                {getStateName(profile.home_state)} ({profile.home_state})
+              </span>
+              <ChevronDown className="h-3 w-3 shrink-0 text-ink-muted" />
               <select
                 aria-label={lang === "ms" ? "Negeri Asal" : "Home State"}
                 value={profile.home_state}
                 onChange={(e) =>
                   updateField("home_state", e.target.value as MalaysianState)
                 }
-                className="bg-transparent text-xs font-semibold text-ink focus:outline-none cursor-pointer"
+                className="absolute inset-0 h-full w-full cursor-pointer opacity-0"
               >
                 {STATE_OPTIONS.map((st) => (
                   <option key={st.code} value={st.code} className="bg-surface text-ink">
@@ -1232,23 +1232,27 @@ export default function BenefitsHubClient() {
               onClick={swapStates}
               title={lang === "ms" ? "Tukar negeri asal & kampus" : "Swap home & campus state"}
               aria-label={lang === "ms" ? "Tukar negeri asal & kampus" : "Swap home & campus state"}
-              className="inline-flex h-7 w-7 items-center justify-center rounded-full border border-line bg-surface text-ink-muted transition hover:border-indigo-500/40 hover:text-ink cursor-pointer"
+              className="inline-flex h-7 w-7 shrink-0 items-center justify-center rounded-full border border-line bg-surface text-ink-muted transition hover:border-[#020AFD]/40 hover:text-ink cursor-pointer"
             >
-              <ArrowLeftRight className="h-3.5 w-3.5" />
+              <ArrowLeftRight className="h-3 w-3" />
             </button>
 
-            <label className="inline-flex items-center gap-1.5 rounded-xl border border-line bg-elevated/70 px-2.5 py-1.5 text-xs font-semibold text-ink transition focus-within:border-indigo-500/50">
+            <label className="relative inline-flex items-center gap-1 rounded-xl border border-line bg-elevated/75 px-2 py-1 text-xs font-semibold text-ink cursor-pointer">
               <span className="h-2 w-2 shrink-0 rounded-full bg-[#424E2D] dark:bg-[#8B915C]" />
-              <span className="sr-only">
-                {lang === "ms" ? "Negeri Kampus" : "Campus State"}
+              <span className="whitespace-nowrap sm:hidden">
+                {profile.campus_state}
               </span>
+              <span className="hidden whitespace-nowrap sm:inline">
+                {getStateName(profile.campus_state)} ({profile.campus_state})
+              </span>
+              <ChevronDown className="h-3 w-3 shrink-0 text-ink-muted" />
               <select
                 aria-label={lang === "ms" ? "Negeri Kampus" : "Campus State"}
                 value={profile.campus_state}
                 onChange={(e) =>
                   updateField("campus_state", e.target.value as MalaysianState)
                 }
-                className="bg-transparent text-xs font-semibold text-ink focus:outline-none cursor-pointer"
+                className="absolute inset-0 h-full w-full cursor-pointer opacity-0"
               >
                 {STATE_OPTIONS.map((st) => (
                   <option key={st.code} value={st.code} className="bg-surface text-ink">
@@ -1258,10 +1262,9 @@ export default function BenefitsHubClient() {
               </select>
             </label>
 
-            <label className="inline-flex items-center rounded-xl border border-line bg-elevated/70 px-2.5 py-1.5 text-xs font-semibold text-ink transition focus-within:border-indigo-500/50">
-              <span className="sr-only">
-                {lang === "ms" ? "Kategori Pendapatan" : "Income Tier"}
-              </span>
+            <label className="relative inline-flex items-center gap-0.5 rounded-xl border border-line bg-elevated/75 px-2 py-1 font-mono text-xs font-bold text-ink cursor-pointer">
+              <span>{profile.income_tier}</span>
+              <ChevronDown className="h-3 w-3 shrink-0 text-ink-muted" />
               <select
                 aria-label={lang === "ms" ? "Kategori Pendapatan" : "Income Tier"}
                 value={profile.income_tier}
@@ -1271,7 +1274,7 @@ export default function BenefitsHubClient() {
                     e.target.value as StudentProfile["income_tier"]
                   )
                 }
-                className="bg-transparent font-mono text-xs font-bold text-ink focus:outline-none cursor-pointer"
+                className="absolute inset-0 h-full w-full cursor-pointer opacity-0"
               >
                 <option value="B40" className="bg-surface text-ink">B40</option>
                 <option value="M40" className="bg-surface text-ink">M40</option>
@@ -1280,23 +1283,16 @@ export default function BenefitsHubClient() {
             </label>
           </div>
 
-          <div className="flex items-center gap-2.5">
-            <span className="inline-flex items-center gap-1.5 text-xs font-semibold text-emerald-600 dark:text-emerald-400">
-              <span className="h-2 w-2 rounded-full bg-emerald-500" />
+          <div className="flex shrink-0 items-center gap-1.5">
+            <span className="inline-flex items-center gap-1 text-[11px] font-semibold text-ink-secondary">
+              <span className="h-1.5 w-1.5 rounded-full bg-emerald-500" />
               <span className="tabular-nums">
-                {loading ? "—" : benefits.length}{" "}
-                {lang === "ms" ? "padanan aktif" : "active matches"}
+                {loading ? "—" : benefits.length}
+              </span>
+              <span className="hidden sm:inline">
+                {lang === "ms" ? "padanan" : "matches"}
               </span>
             </span>
-
-            <button
-              type="button"
-              onClick={() => setProfileDrawerOpen(true)}
-              className="hidden items-center gap-1 rounded-full border border-line bg-elevated/70 px-2.5 py-1 text-[11px] font-semibold text-ink-secondary transition hover:border-indigo-500/40 hover:text-ink sm:inline-flex cursor-pointer"
-            >
-              <SlidersHorizontal className="h-3 w-3" />
-              <span>{lang === "ms" ? "Profil Penuh" : "Full Profile"}</span>
-            </button>
           </div>
         </section>
 
@@ -1373,7 +1369,7 @@ export default function BenefitsHubClient() {
                 animate={{ opacity: 1, y: 0 }}
                 exit={{ opacity: 0, y: -8 }}
                 transition={{ duration: 0.2, ease: [0.16, 1, 0.3, 1] }}
-                className="h-[340px] w-full overflow-hidden rounded-2xl border border-line shadow-sm"
+                className="h-[280px] w-full overflow-hidden rounded-2xl border border-line shadow-sm"
               >
                 <CartographicCorridorMap
                   compact

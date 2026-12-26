@@ -404,7 +404,7 @@ export default function CartographicCorridorMap(
     compact = false,
   } = props;
   const boundsPadding = compact
-    ? { top: 48, bottom: 22, left: 14, right: 14 }
+    ? { top: 44, bottom: 16, left: 10, right: 10 }
     : { top: 52, bottom: 190, left: 20, right: 20 };
   const containerRef = useRef<HTMLDivElement>(null);
   const mapRef = useRef<MapLibreMap | null>(null);
@@ -490,7 +490,7 @@ export default function CartographicCorridorMap(
           fitBoundsOptions: {
             padding: boundsPadding,
           },
-          minZoom: 3.8,
+          minZoom: compact ? 2.4 : 3.2,
           maxZoom: 9.5,
           dragRotate: false,
           pitchWithRotate: false,
@@ -598,10 +598,14 @@ export default function CartographicCorridorMap(
                   "case",
                   ["==", ["get", "isActive"], 1],
                   0,
+                  ["==", ["get", "isHovered"], 1],
+                  1.5,
+                  ["==", ["get", "isEnclave"], 1],
+                  0,
                   1.5,
                 ],
               },
-            });
+            }, "corridor-route-glow");
           }
 
           setMapReady(true);
