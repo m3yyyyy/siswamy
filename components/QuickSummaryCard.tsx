@@ -296,12 +296,12 @@ export default function QuickSummaryCard({
     }
 
     return (
-      <div className="rounded-2xl border border-white/12 bg-[#0B0E08]/95 p-4 text-[#F4F4F2] shadow-2xl backdrop-blur-md">
+      <div className="rounded-2xl border border-line-strong bg-white/95 p-4 text-ink shadow-xl backdrop-blur-md dark:border-white/12 dark:bg-[#0B0E08]/95 dark:text-[#F4F4F2] dark:shadow-2xl">
         <div className="flex items-center justify-between gap-2">
-          <div className="flex items-center gap-2 text-[11px] font-semibold text-white/75">
+          <div className="flex items-center gap-2 text-[11px] font-semibold text-ink-secondary dark:text-white/75">
             <span>{lang === "ms" ? "Ringkasan Pantas" : "Quick Summary"}</span>
-            <span className="text-white/35">·</span>
-            <span className="tabular-nums text-white">
+            <span className="text-ink-muted/60 dark:text-white/35">·</span>
+            <span className="tabular-nums text-ink dark:text-white">
               {loading ? "—" : summary.matchedCount}{" "}
               {lang === "ms" ? "Padanan" : "Matches"}
             </span>
@@ -313,8 +313,8 @@ export default function QuickSummaryCard({
               onClick={onToggleClosingSoon}
               className={`inline-flex items-center gap-1 rounded-full px-2 py-0.5 text-[10px] font-semibold transition cursor-pointer ${
                 closingSoonActive
-                  ? "bg-amber-400 text-[#0B0E08]"
-                  : "bg-amber-500/20 text-amber-300 hover:bg-amber-500/30"
+                  ? "bg-amber-500 text-white dark:bg-amber-400 dark:text-[#0B0E08]"
+                  : "bg-amber-500/15 text-amber-800 hover:bg-amber-500/25 dark:bg-amber-500/20 dark:text-amber-300 dark:hover:bg-amber-500/30"
               }`}
             >
               <AlertTriangle className="h-3 w-3" />
@@ -327,7 +327,7 @@ export default function QuickSummaryCard({
         </div>
 
         <div className="mt-1.5 flex items-baseline gap-2">
-          <p className="font-mono text-2xl font-extrabold tracking-tight text-[#6C8CFF]">
+          <p className="font-mono text-2xl font-extrabold tracking-tight text-[#020AFD] dark:text-[#6C8CFF]">
             {loading ? (
               "RM—"
             ) : (
@@ -338,13 +338,13 @@ export default function QuickSummaryCard({
           </p>
         </div>
 
-        <p className="mt-0.5 text-[11px] text-white/70">
+        <p className="mt-0.5 text-[11px] text-ink-muted dark:text-white/70">
           {lang === "ms"
             ? "Tunai & Bantuan Boleh Digabung · Anggaran"
             : "Stackable Cash & Aid · Estimated"}
         </p>
         {certCount > 0 && (
-          <p className="mt-0.5 text-[11px] font-medium text-[#CFC2A4]">
+          <p className="mt-0.5 text-[11px] font-medium text-[#424E2D] dark:text-[#CFC2A4]">
             {lang === "ms"
               ? `+ ${certCount} Sijil & Kemahiran Layak`
               : `+ ${certCount} Free & Discounted Certs Eligible`}
@@ -355,10 +355,10 @@ export default function QuickSummaryCard({
           <button
             type="button"
             onClick={handleFloatingCopy}
-            className="inline-flex items-center justify-center gap-1.5 rounded-xl bg-white px-3 py-2 text-xs font-bold text-[#0B0E08] transition hover:bg-[#F4F4F2] cursor-pointer"
+            className="inline-flex items-center justify-center gap-1.5 rounded-xl bg-[#0B0E08] px-3 py-2 text-xs font-bold text-white transition hover:bg-[#0B0E08]/90 dark:bg-white dark:text-[#0B0E08] dark:hover:bg-[#F4F4F2] cursor-pointer"
           >
             {copied ? (
-              <Check className="h-3.5 w-3.5 text-emerald-600" />
+              <Check className="h-3.5 w-3.5 text-emerald-400 dark:text-emerald-600" />
             ) : (
               <Copy className="h-3.5 w-3.5" />
             )}
@@ -377,7 +377,7 @@ export default function QuickSummaryCard({
             href={threadsHref}
             target="_blank"
             rel="noopener noreferrer"
-            className="relative inline-flex items-center justify-center gap-1.5 rounded-xl border border-white/18 bg-white/8 px-3 py-2 text-xs font-semibold text-white transition hover:border-[#6C8CFF]/70 hover:bg-white/14"
+            className="relative inline-flex items-center justify-center gap-1.5 rounded-xl border border-line-strong bg-elevated/70 px-3 py-2 text-xs font-semibold text-ink transition hover:border-[#020AFD]/50 hover:bg-elevated dark:border-white/18 dark:bg-white/8 dark:text-white dark:hover:border-[#6C8CFF]/70 dark:hover:bg-white/14"
           >
             <Share2 className="h-3.5 w-3.5" />
             <span>{lang === "ms" ? "Kongsi Threads" : "Share Threads"}</span>

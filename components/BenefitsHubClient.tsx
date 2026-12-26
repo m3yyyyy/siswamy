@@ -1298,7 +1298,7 @@ export default function BenefitsHubClient() {
 
         {/* #7 Mobile TheTrail Charcoal Summary Strip + Interactive MapLibre Map (< md) */}
         <section className="space-y-3 md:hidden">
-          <div className="flex items-center justify-between gap-3 rounded-2xl border border-white/12 bg-[#0B0E08] px-4 py-3 text-[#F4F4F2] shadow-md">
+          <div className="flex items-center justify-between gap-3 rounded-2xl border border-line bg-surface px-4 py-3 text-ink shadow-xs dark:border-white/12 dark:bg-[#0B0E08] dark:text-[#F4F4F2] dark:shadow-md">
             {/* Mini Cobalt Ring + Grounded Cash Headline */}
             <div className="flex items-center gap-3">
               <button
@@ -1314,7 +1314,7 @@ export default function BenefitsHubClient() {
                     r={miniRadius}
                     fill="none"
                     strokeWidth="3.5"
-                    stroke="rgba(255,255,255,0.16)"
+                    className="stroke-slate-200 dark:stroke-white/16"
                   />
                   <circle
                     cx="19"
@@ -1323,23 +1323,23 @@ export default function BenefitsHubClient() {
                     fill="none"
                     strokeWidth="3.5"
                     strokeLinecap="round"
-                    stroke="#6C8CFF"
+                    className="stroke-[#020AFD] dark:stroke-[#6C8CFF]"
                     strokeDasharray={miniCirc}
                     strokeDashoffset={miniOffset}
                   />
                 </svg>
-                <span className="absolute font-mono text-[10px] font-bold text-white">
+                <span className="absolute font-mono text-[10px] font-bold text-ink dark:text-white">
                   {checklist.completedCount}/{checklist.totalCount}
                 </span>
               </button>
 
               <div>
-                <p className="font-mono text-lg font-extrabold leading-tight tracking-tight text-[#6C8CFF]">
+                <p className="font-mono text-lg font-extrabold leading-tight tracking-tight text-[#020AFD] dark:text-[#6C8CFF]">
                   {loading
                     ? "RM—"
                     : `RM ${Math.round(stackableSummary.stackableRm).toLocaleString("en-MY")}+`}
                 </p>
-                <p className="text-[11px] text-white/70">
+                <p className="text-[11px] text-ink-muted dark:text-white/70">
                   {lang === "ms"
                     ? "Tunai & Bantuan Boleh Digabung"
                     : "Stackable Cash & Aid"}
@@ -1352,8 +1352,8 @@ export default function BenefitsHubClient() {
               onClick={() => setMobileMapOpen((prev) => !prev)}
               className={`inline-flex items-center gap-1.5 rounded-full border px-3 py-1.5 text-[11px] font-semibold transition cursor-pointer ${
                 mobileMapOpen
-                  ? "border-[#4F6BFF] bg-[#020AFD] text-white shadow-xs"
-                  : "border-white/18 bg-white/10 text-white hover:bg-white/16"
+                  ? "border-[#020AFD] bg-[#020AFD] text-white shadow-xs dark:border-[#4F6BFF]"
+                  : "border-line bg-elevated/80 text-ink hover:border-line-strong dark:border-white/18 dark:bg-white/10 dark:text-white dark:hover:bg-white/16"
               }`}
             >
               <MapPin className="h-3.5 w-3.5" />
