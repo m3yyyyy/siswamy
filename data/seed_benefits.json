@@ -19,8 +19,8 @@
       "estimated_value_rm": 5000,
       "application_steps": [
         {
-          "step_en": "Confirm active JKM OKU card registration and enrollment at an accredited IPTA, IPTS, Polytechnic, or Community College.",
-          "step_ms": "Pastikan pendaftaran kad OKU JKM aktif dan pengajian di IPTA, IPTS, Politeknik, atau Kolej Komuniti diiktiraf."
+          "step_en": "Confirm active JKM OKU card registration and enrollment at an accredited IPTA, IPTS, Polytechnic or Community College.",
+          "step_ms": "Pastikan pendaftaran kad OKU JKM aktif dan pengajian di IPTA, IPTS, Politeknik atau Kolej Komuniti diiktiraf."
         },
         {
           "step_en": "Submit your application through your institution's HEP/BKOKU coordinator and track via biasiswa.mohe.gov.my.",
@@ -319,8 +319,8 @@
       "provider_type": "STATE",
       "title_en": "Hadiah Pengajian IPT Selangor (HPIPT RM1,000)",
       "title_ms": "Hadiah Pengajian IPT Selangor (HPIPT RM1,000)",
-      "summary_en": "One-off RM1,000 registration grant for Selangor-born or long-term resident students entering Year 1 of a recognized full-time Certificate, Diploma, or Degree programme at local IPTA or IPTS.",
-      "summary_ms": "Geran pendaftaran sekali bayar RM1,000 untuk anak negeri atau pemastautin tetap Selangor yang memasuki Tahun 1 pengajian Sijil, Diploma, atau Ijazah sepenuh masa di IPTA/IPTS tempatan.",
+      "summary_en": "One-off RM1,000 registration grant for Selangor-born or long-term resident students entering Year 1 of a recognized full-time Certificate, Diploma or Degree programme at local IPTA or IPTS.",
+      "summary_ms": "Geran pendaftaran sekali bayar RM1,000 untuk anak negeri atau pemastautin tetap Selangor yang memasuki Tahun 1 pengajian Sijil, Diploma atau Ijazah sepenuh masa di IPTA/IPTS tempatan.",
       "value_highlight": "RM1,000 One-Off Grant",
       "estimated_value_rm": 1000,
       "application_steps": [
@@ -428,8 +428,8 @@
       "provider_type": "ZAKAT",
       "title_en": "MAIK Kelantan IPT Study Aid (Bantuan IPT Zakat)",
       "title_ms": "Bantuan Pengajian IPT MAIK Kelantan",
-      "summary_en": "Zakat-funded higher education aid for Kelantan Muslim students studying full-time in recognized local IPTA, IPTS, Polytechnics, or overseas institutions (available to Year 1 and continuing students based on Had Kifayah review).",
-      "summary_ms": "Bantuan zakat pendidikan tinggi untuk pelajar Islam Kelantan yang mengikuti pengajian sepenuh masa di IPTA, IPTS, Politeknik, atau luar negara (layak untuk Tahun 1 dan pelajar semasa mengikut Had Kifayah).",
+      "summary_en": "Zakat-funded higher education aid for Kelantan Muslim students studying full-time in recognized local IPTA, IPTS, Polytechnics or overseas institutions (available to Year 1 and continuing students based on Had Kifayah review).",
+      "summary_ms": "Bantuan zakat pendidikan tinggi untuk pelajar Islam Kelantan yang mengikuti pengajian sepenuh masa di IPTA, IPTS, Politeknik atau luar negara (layak untuk Tahun 1 dan pelajar semasa mengikut Had Kifayah).",
       "value_highlight": "One-Off / Continuing Zakat IPT Aid",
       "estimated_value_rm": 1000,
       "application_steps": [
@@ -753,8 +753,8 @@
       "provider_type": "STATE",
       "title_en": "YPJ Skim Bantuan Pendaftaran IPT (Johor)",
       "title_ms": "Skim Bantuan Pendaftaran IPT Yayasan Pelajaran Johor (YPJ)",
-      "summary_en": "One-off initial registration grant for Johorean students entering recognized full-time Certificate, Diploma, or Degree studies at local IPTA/IPTS/Polytechnics.",
-      "summary_ms": "Bantuan pendaftaran sekali bayar bagi anak Johor yang memasuki pengajian Sijil, Diploma, atau Ijazah sepenuh masa di IPTA/IPTS/Politeknik.",
+      "summary_en": "One-off initial registration grant for Johorean students entering recognized full-time Certificate, Diploma or Degree studies at local IPTA/IPTS/Polytechnics.",
+      "summary_ms": "Bantuan pendaftaran sekali bayar bagi anak Johor yang memasuki pengajian Sijil, Diploma atau Ijazah sepenuh masa di IPTA/IPTS/Politeknik.",
       "value_highlight": "RM500–RM1,000 Registration Aid",
       "estimated_value_rm": 750,
       "application_steps": [
@@ -1073,8 +1073,8 @@
       "provider_type": "STATE",
       "title_en": "Yayasan Perak IPT Initial Assistance (Bantuan Awal IPT)",
       "title_ms": "Bantuan Awal IPT Yayasan Perak",
-      "summary_en": "One-off state grant (~RM500–RM1,000 by study level) for Perak-born students entering Year 1 of full-time Certificate, Diploma, or Degree studies.",
-      "summary_ms": "Bantuan awal sekali bayar (~RM500–RM1,000 mengikut peringkat) bagi anak Perak yang memasuki Tahun 1 pengajian Sijil, Diploma, atau Ijazah sepenuh masa.",
+      "summary_en": "One-off state grant (~RM500–RM1,000 by study level) for Perak-born students entering Year 1 of full-time Certificate, Diploma or Degree studies.",
+      "summary_ms": "Bantuan awal sekali bayar (~RM500–RM1,000 mengikut peringkat) bagi anak Perak yang memasuki Tahun 1 pengajian Sijil, Diploma atau Ijazah sepenuh masa.",
       "value_highlight": "RM500–RM1,000 One-Off Grant",
       "estimated_value_rm": 750,
       "application_steps": [
@@ -1282,8 +1282,8 @@
       "provider_type": "STATE",
       "title_en": "Yayasan Terengganu Bantuan Persediaan IPT",
       "title_ms": "Bantuan Persediaan IPT Yayasan Terengganu",
-      "summary_en": "State preparation grant for eligible Terengganu students entering local or overseas IPTs (Foundation, Diploma, or Degree), separate from MAIDAM Zakat aid.",
-      "summary_ms": "Bantuan persediaan negeri bagi pelajar Terengganu yang memasuki IPT dalam atau luar negara (Asasi, Diploma, atau Ijazah), berasingan daripada zakat MAIDAM.",
+      "summary_en": "State preparation grant for eligible Terengganu students entering local or overseas IPTs (Foundation, Diploma or Degree), separate from MAIDAM Zakat aid.",
+      "summary_ms": "Bantuan persediaan negeri bagi pelajar Terengganu yang memasuki IPT dalam atau luar negara (Asasi, Diploma atau Ijazah), berasingan daripada zakat MAIDAM.",
       "value_highlight": "One-Off State Prep Grant",
       "estimated_value_rm": 750,
       "application_steps": [
@@ -2237,8 +2237,8 @@
       "provider_type": "FEDERAL",
       "title_en": "FLYsiswa Digital Flight Voucher (RM400)",
       "title_ms": "Baucar Penerbangan Digital FLYsiswa (RM400)",
-      "summary_en": "Digital flight subsidy voucher (historically RM300–RM400) for eligible public university, polytechnic, community college, matriculation and IPG students travelling by air between Peninsular Malaysia and Sabah, Sarawak, or Labuan.",
-      "summary_ms": "Baucar subsidi tiket penerbangan digital (lazimnya RM300–RM400) bagi pelajar UA, Politeknik, Kolej Komuniti, Matrikulasi dan IPG yang berulang-alik antara Semenanjung Malaysia dengan Sabah, Sarawak, atau Labuan.",
+      "summary_en": "Digital flight subsidy voucher (historically RM300–RM400) for eligible public university, polytechnic, community college, matriculation and IPG students travelling by air between Peninsular Malaysia and Sabah, Sarawak or Labuan.",
+      "summary_ms": "Baucar subsidi tiket penerbangan digital (lazimnya RM300–RM400) bagi pelajar UA, Politeknik, Kolej Komuniti, Matrikulasi dan IPG yang berulang-alik antara Semenanjung Malaysia dengan Sabah, Sarawak atau Labuan.",
       "value_highlight": "RM400 Flight Voucher",
       "estimated_value_rm": 400,
       "application_steps": [
@@ -2543,8 +2543,8 @@
       "estimated_value_rm": 600,
       "application_steps": [
         {
-          "step_en": "Visit the official Malaysia Education Store pages for Apple, Samsung, or Lenovo and click Student Verification.",
-          "step_ms": "Layari halaman Kedai Pendidikan rasmi Malaysia untuk Apple, Samsung, atau Lenovo."
+          "step_en": "Visit the official Malaysia Education Store pages for Apple, Samsung or Lenovo and click Student Verification.",
+          "step_ms": "Layari halaman Kedai Pendidikan rasmi Malaysia untuk Apple, Samsung atau Lenovo."
         },
         {
           "step_en": "Verify via UNiDAYS or your .edu.my email before checkout (keep proof ready for spot audits).",
@@ -2743,7 +2743,7 @@
           "step_ms": "Cari premis Menu Rahmah di portal KPDN atau kunjungi pantri Foodbank Siswa HEP kampus."
         },
         {
-          "step_en": "Apply directly to your university's Tabung Kebajikan Pelajar if facing urgent medical, bereavement, or disaster expenses.",
+          "step_en": "Apply directly to your university's Tabung Kebajikan Pelajar if facing urgent medical, bereavement or disaster expenses.",
           "step_ms": "Mohon terus ke Tabung Kebajikan Pelajar universiti jika menghadapi kecemasan perubatan atau bencana."
         }
       ],
@@ -3529,8 +3529,8 @@
       "provider_type": "FEDERAL",
       "title_en": "JPA JKPJ Engineering & Science Track (Japan, Korea, France, Germany)",
       "title_ms": "Program Khas Jepun, Korea, Perancis & Jerman JPA (JKPJ)",
-      "summary_en": "Specialized federal scholarship funding language preparation and overseas engineering, science, or technology degrees in Japan, South Korea, France, or Germany.",
-      "summary_ms": "Biasiswa khas persekutuan merangkumi persediaan bahasa dan ijazah kejuruteraan/sains/teknologi di Jepun, Korea Selatan, Perancis, atau Jerman.",
+      "summary_en": "Specialized federal scholarship funding language preparation and overseas engineering, science or technology degrees in Japan, South Korea, France or Germany.",
+      "summary_ms": "Biasiswa khas persekutuan merangkumi persediaan bahasa dan ijazah kejuruteraan/sains/teknologi di Jepun, Korea Selatan, Perancis atau Jerman.",
       "value_highlight": "Prep + Overseas Tech/Eng Degree",
       "estimated_value_rm": 200000,
       "application_steps": [
@@ -3929,8 +3929,8 @@
           "step_ms": "Daftar secara dalam talian melalui aplikasi KTMB Mobile (KITS) atau di kaunter KTMB."
         },
         {
-          "step_en": "Upload MyKad, birth certificate, or JKM OKU card plus school verification where applicable.",
-          "step_ms": "Muat naik MyKad, sijil lahir, atau kad OKU JKM bersama pengesahan sekolah jika berkenaan."
+          "step_en": "Upload MyKad, birth certificate or JKM OKU card plus school verification where applicable.",
+          "step_ms": "Muat naik MyKad, sijil lahir atau kad OKU JKM bersama pengesahan sekolah jika berkenaan."
         }
       ],
       "required_documents": [
@@ -4437,14 +4437,14 @@
       "provider_type": "ZAKAT",
       "title_en": "LZS Higher Education Dermasiswa (BDPT Selangor)",
       "title_ms": "Bantuan Dermasiswa Pengajian Tinggi LZS (BDPT Selangor)",
-      "summary_en": "Zakat-funded higher education assistance covering IPT entry preparation and tuition fees for registered Selangor asnaf fakir, miskin, or mualaf students enrolled at LZS panel institutions (with partner universities adding living/hostel support).",
-      "summary_ms": "Bantuan zakat pendidikan tinggi merangkumi wang persediaan masuk IPT dan yuran pengajian bagi asnaf fakir, miskin, atau mualaf berdaftar dengan LZS di panel pusat pengajian LZS.",
+      "summary_en": "Zakat-funded higher education assistance covering IPT entry preparation and tuition fees for registered Selangor asnaf fakir, miskin or mualaf students enrolled at LZS panel institutions (with partner universities adding living/hostel support).",
+      "summary_ms": "Bantuan zakat pendidikan tinggi merangkumi wang persediaan masuk IPT dan yuran pengajian bagi asnaf fakir, miskin atau mualaf berdaftar dengan LZS di panel pusat pengajian LZS.",
       "value_highlight": "Prep + Tuition (Asnaf LZS)",
       "estimated_value_rm": 5000,
       "application_steps": [
         {
-          "step_en": "Confirm active registration as asnaf fakir, miskin, or mualaf with Lembaga Zakat Selangor (MAIS).",
-          "step_ms": "Sahkan pendaftaran aktif sebagai asnaf fakir, miskin, atau mualaf dengan Lembaga Zakat Selangor (MAIS)."
+          "step_en": "Confirm active registration as asnaf fakir, miskin or mualaf with Lembaga Zakat Selangor (MAIS).",
+          "step_ms": "Sahkan pendaftaran aktif sebagai asnaf fakir, miskin atau mualaf dengan Lembaga Zakat Selangor (MAIS)."
         },
         {
           "step_en": "Obtain an offer letter from an LZS panel higher learning institution (and apply for recognized funding such as PTPTN if requested by the partner uni).",
@@ -4561,8 +4561,8 @@
           "step_ms": "Semak syarat kelayakan dan senarai borang di portal rasmi bantuan pendidikan MAIWP (maiwp.gov.my/portal-main/bantuan-pendidikan)."
         },
         {
-          "step_en": "Check Had Kifayah eligibility for Kuala Lumpur, Putrajaya, or Labuan residency (or PPZ-MAIWP zakat-payer pathway where applicable).",
-          "step_ms": "Sahkan kelayakan Had Kifayah pemastautin KL, Putrajaya, atau Labuan (atau laluan pembayar zakat PPZ-MAIWP jika berkaitan)."
+          "step_en": "Check Had Kifayah eligibility for Kuala Lumpur, Putrajaya or Labuan residency (or PPZ-MAIWP zakat-payer pathway where applicable).",
+          "step_ms": "Sahkan kelayakan Had Kifayah pemastautin KL, Putrajaya atau Labuan (atau laluan pembayar zakat PPZ-MAIWP jika berkaitan)."
         },
         {
           "step_en": "Submit before registration or within 1 month of registering for the new semester; diploma/degree students may separately apply for MAIWP laptop aid.",
@@ -4667,8 +4667,8 @@
       "provider_type": "ZAKAT",
       "title_en": "MAIDAM Terengganu Initial IPT Aid (Dalam & Luar Negara)",
       "title_ms": "Bantuan Awal Pengajian IPT MAIDAM Terengganu",
-      "summary_en": "Non-repayable initial Zakat study grant for first-time Terengganu Muslim entrants into Certificate, Pre-Diploma, Foundation/Matriculation, Diploma, or Degree programmes (local or overseas)—plus separate ongoing Bantuan IPT and post-graduation flight reimbursement.",
-      "summary_ms": "Bantuan awal pengajian zakat tanpa bayar balik bagi pelajar Islam Terengganu kemasukan pertama Sijil, Pra-Diploma, Asasi/Matrikulasi, Diploma, atau Ijazah (dalam/luar negara), selain Bantuan IPT berkala dan tambang penerbangan tamat belajar.",
+      "summary_en": "Non-repayable initial Zakat study grant for first-time Terengganu Muslim entrants into Certificate, Pre-Diploma, Foundation/Matriculation, Diploma or Degree programmes (local or overseas)—plus separate ongoing Bantuan IPT and post-graduation flight reimbursement.",
+      "summary_ms": "Bantuan awal pengajian zakat tanpa bayar balik bagi pelajar Islam Terengganu kemasukan pertama Sijil, Pra-Diploma, Asasi/Matrikulasi, Diploma atau Ijazah (dalam/luar negara), selain Bantuan IPT berkala dan tambang penerbangan tamat belajar.",
       "value_highlight": "One-Off Zakat IPT Grant",
       "estimated_value_rm": 1000,
       "application_steps": [
@@ -4888,8 +4888,8 @@
       "provider_type": "ZAKAT",
       "title_en": "LZNK Skim Agihan Awal IPT (Kedah)",
       "title_ms": "Skim Agihan Awal IPT LZNK (Kedah)",
-      "summary_en": "One-off Zakat fisabilillah initial IPT assistance for Muslim Kedah residents aged 18+ entering Year 1 of a full-time Certificate, Diploma, or Degree programme (minimum 1 year, MQA/KPM recognized, local or overseas).",
-      "summary_ms": "Agihan awal zakat fisabilillah sekali bayar untuk pelajar Islam bermastautin di Kedah berumur 18+ yang memasuki Tahun 1 Sijil, Diploma, atau Ijazah sepenuh masa (minimum 1 tahun, diiktiraf MQA/KPM, dalam atau luar negara).",
+      "summary_en": "One-off Zakat fisabilillah initial IPT assistance for Muslim Kedah residents aged 18+ entering Year 1 of a full-time Certificate, Diploma or Degree programme (minimum 1 year, MQA/KPM recognized, local or overseas).",
+      "summary_ms": "Agihan awal zakat fisabilillah sekali bayar untuk pelajar Islam bermastautin di Kedah berumur 18+ yang memasuki Tahun 1 Sijil, Diploma atau Ijazah sepenuh masa (minimum 1 tahun, diiktiraf MQA/KPM, dalam atau luar negara).",
       "value_highlight": "One-Off Zakat IPT Grant",
       "estimated_value_rm": 600,
       "application_steps": [
@@ -5096,8 +5096,8 @@
       "provider_type": "CORPORATE",
       "title_en": "Yayasan UEM Undergraduate Global Scholarship (SPM)",
       "title_ms": "Biasiswa Global Prasiswazah Yayasan UEM (SPM)",
-      "summary_en": "Full GLC scholarship for SPM leavers covering pre-university study at KYUEM followed by an undergraduate degree at top global universities in Engineering, IT/Data/CS, Business/Finance/Accounting, or Environmental Studies.",
-      "summary_ms": "Biasiswa penuh GLC untuk lepasan SPM merangkumi pra-universiti di KYUEM diikuti ijazah sarjana muda di universiti terkemuka luar negara dalam bidang Kejuruteraan, IT/Data, Perniagaan/Perakaunan, atau Alam Sekitar.",
+      "summary_en": "Full GLC scholarship for SPM leavers covering pre-university study at KYUEM followed by an undergraduate degree at top global universities in Engineering, IT/Data/CS, Business/Finance/Accounting or Environmental Studies.",
+      "summary_ms": "Biasiswa penuh GLC untuk lepasan SPM merangkumi pra-universiti di KYUEM diikuti ijazah sarjana muda di universiti terkemuka luar negara dalam bidang Kejuruteraan, IT/Data, Perniagaan/Perakaunan atau Alam Sekitar.",
       "value_highlight": "Full KYUEM + Global Degree",
       "estimated_value_rm": 100000,
       "application_steps": [
@@ -5195,14 +5195,14 @@
       "provider_type": "CORPORATE",
       "title_en": "Yayasan UEM Wira Scholarship (IPTA Degree)",
       "title_ms": "Biasiswa Wira Yayasan UEM (Ijazah IPTA)",
-      "summary_en": "Undergraduate sponsorship for STPM, Matriculation and Foundation students pursuing Business/Finance/Accounting, Engineering, IT/Computer Science/Data, or Environmental Studies at Malaysian public universities (IPTAs).",
-      "summary_ms": "Biasiswa prasiswazah untuk pelajar lepasan STPM, Matrikulasi dan Asasi dalam bidang Perniagaan/Perakaunan, Kejuruteraan, IT/Sains Komputer/Data, atau Alam Sekitar di Universiti Awam (IPTA).",
+      "summary_en": "Undergraduate sponsorship for STPM, Matriculation and Foundation students pursuing Business/Finance/Accounting, Engineering, IT/Computer Science/Data or Environmental Studies at Malaysian public universities (IPTAs).",
+      "summary_ms": "Biasiswa prasiswazah untuk pelajar lepasan STPM, Matrikulasi dan Asasi dalam bidang Perniagaan/Perakaunan, Kejuruteraan, IT/Sains Komputer/Data atau Alam Sekitar di Universiti Awam (IPTA).",
       "value_highlight": "Full IPTA Degree (3-Yr Bond)",
       "estimated_value_rm": 35000,
       "application_steps": [
         {
-          "step_en": "Confirm min CGPA 3.50 in STPM, Matriculation, or Foundation plus admission pathway to a Malaysian IPTA.",
-          "step_ms": "Pastikan PNGK minimum 3.50 dalam STPM, Matrikulasi, atau Asasi bagi pengajian di IPTA."
+          "step_en": "Confirm min CGPA 3.50 in STPM, Matriculation or Foundation plus admission pathway to a Malaysian IPTA.",
+          "step_ms": "Pastikan PNGK minimum 3.50 dalam STPM, Matrikulasi atau Asasi bagi pengajian di IPTA."
         },
         {
           "step_en": "Apply online at uem.com.my/yayasan-scholarship when the Wira intake opens (check email: scholarship.info@uemnet.com).",
@@ -5805,14 +5805,14 @@
       "provider_type": "FEDERAL",
       "title_en": "PTPK Skills Training Loan (SKM / DKM / DLKM)",
       "title_ms": "Pinjaman Latihan Kemahiran PTPK (SKM / DKM / DLKM)",
-      "summary_en": "Shariah-compliant federal TVET training loan covering approved tuition fees (per January 2026 fee caps) plus up to RM400/month living allowance for Malaysian trainees aged 15–50 taking full-time SKM, DKM, or DLKM courses at PTPK-registered training providers.",
+      "summary_en": "Shariah-compliant federal TVET training loan covering approved tuition fees (per January 2026 fee caps) plus up to RM400/month living allowance for Malaysian trainees aged 15–50 taking full-time SKM, DKM or DLKM courses at PTPK-registered training providers.",
       "summary_ms": "Pinjaman latihan kemahiran TVET persekutuan patuh syariah merangkumi yuran pengajian (mengikut kadar baharu Jan 2026) serta elaun sara hidup sehingga RM400/bulan untuk pelatih berumur 15–50 tahun di pusat latihan berdaftar PTPK.",
       "value_highlight": "Tuition + RM400/mo Loan",
       "estimated_value_rm": 10000,
       "application_steps": [
         {
-          "step_en": "Enroll in a JPK-accredited SKM, DKM, or DLKM course at a PTPK-registered training provider.",
-          "step_ms": "Daftar dalam kursus SKM, DKM, atau DLKM yang diiktiraf JPK di penyedia latihan berdaftar PTPK."
+          "step_en": "Enroll in a JPK-accredited SKM, DKM or DLKM course at a PTPK-registered training provider.",
+          "step_ms": "Daftar dalam kursus SKM, DKM atau DLKM yang diiktiraf JPK di penyedia latihan berdaftar PTPK."
         },
         {
           "step_en": "Apply through your training centre on e-SMART@PTPK (smart.ptpk.gov.my) with a qualified guarantor (age 21–50, permanent job, income >= RM700/mo).",
@@ -6664,8 +6664,8 @@
           "step_ms": "Log masuk ke learn.microsoft.com/en-us/credentials/ dan sahkan status pelajar dalam Profil Pensijilan menggunakan e-mel .edu.my."
         },
         {
-          "step_en": "Take any Microsoft Applied Skills live-lab assessment at RM0, or book Pearson VUE exams with academic pricing auto-applied at checkout.",
-          "step_ms": "Ambil penilaian makmal langsung Microsoft Applied Skills secara RM0, atau tempah peperiksaan Pearson VUE dengan harga akademik secara automatik."
+          "step_en": "Take any Microsoft Applied Skills live-lab assessment at RM0 or book Pearson VUE exams with academic pricing auto-applied at checkout.",
+          "step_ms": "Ambil penilaian makmal langsung Microsoft Applied Skills secara RM0 atau tempah peperiksaan Pearson VUE dengan harga akademik secara automatik."
         }
       ],
       "required_documents": [
@@ -7689,8 +7689,8 @@
       "estimated_value_rm": 350,
       "application_steps": [
         {
-          "step_en": "Create a free student account at theforage.com and filter simulations by Law, Banking, Consulting, or Tech.",
-          "step_ms": "Cipta akaun pelajar percuma di theforage.com dan tapis simulasi mengikut Undang-Undang, Perbankan, Perundingan, atau Teknologi."
+          "step_en": "Create a free student account at theforage.com and filter simulations by Law, Banking, Consulting or Tech.",
+          "step_ms": "Cipta akaun pelajar percuma di theforage.com dan tapis simulasi mengikut Undang-Undang, Perbankan, Perundingan atau Teknologi."
         },
         {
           "step_en": "Complete the guided real-world tasks (typically 3–6 hours) and compare your work with model answers to unlock your official certificate.",
@@ -8323,8 +8323,8 @@
       "estimated_value_rm": 600,
       "application_steps": [
         {
-          "step_en": "Create a free Unity ID at learn.unity.com and enroll in a guided Pathway (Essentials, Creative Core, or Junior Programmer).",
-          "step_ms": "Cipta Unity ID percuma di learn.unity.com dan sertai Laluan berpandu (Essentials, Creative Core, atau Junior Programmer)."
+          "step_en": "Create a free Unity ID at learn.unity.com and enroll in a guided Pathway (Essentials, Creative Core or Junior Programmer).",
+          "step_ms": "Cipta Unity ID percuma di learn.unity.com dan sertai Laluan berpandu (Essentials, Creative Core atau Junior Programmer)."
         },
         {
           "step_en": "Complete the hands-on 3D/C# projects to earn your verifiable badge; optionally verify student status via SheerID for the Unity Student Plan.",

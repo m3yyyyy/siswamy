@@ -147,7 +147,7 @@ export async function POST(req: Request) {
           "Linked to SiswaMY Deadline Reminders!",
           `Home state: ${homeState ?? "not set"} | Campus state: ${campusState ?? "not set"}`,
           "",
-          "Send /state <HOME> <CAMPUS> anytime to update, or /stop to pause.",
+          "Send /state <HOME> <CAMPUS> anytime to update or /stop to pause.",
         ].join("\n");
       }
     } else {

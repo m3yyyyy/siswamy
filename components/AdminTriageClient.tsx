@@ -558,7 +558,7 @@ void loadTriage(filter);
               <p className="text-xs text-slate-500">
                 {data?.watchlist_showing_fallback
                   ? `No benefits exceed ${data.stale_days_threshold} days or have broken links — showing 10 oldest verified records.`
-                  : `Showing benefits older than ${data?.stale_days_threshold ?? 60} days, inactive (EXPIRED/PAUSED), or returning HTTP errors.`}
+                  : `Showing benefits older than ${data?.stale_days_threshold ?? 60} days, inactive (EXPIRED/PAUSED) or returning HTTP errors.`}
               </p>
             </div>
           </div>
