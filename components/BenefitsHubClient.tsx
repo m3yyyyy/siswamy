@@ -673,7 +673,7 @@ export default function BenefitsHubClient() {
                   SiswaMY
                 </span>
                 <span className="hidden rounded-full bg-emerald-500/12 px-2.5 py-0.5 text-[11px] font-semibold text-emerald-700 dark:text-emerald-300 sm:inline-block">
-                  {totalCatalog || 74}{" "}
+                  {totalCatalog || 83}{" "}
                   {lang === "ms" ? "Skim Disahkan" : "Verified Schemes"}
                 </span>
               </div>
@@ -901,6 +901,8 @@ export default function BenefitsHubClient() {
             benefits={benefits}
             loading={loading}
             lang={lang}
+            homeStateLabel={getStateName(profile.home_state)}
+            campusStateLabel={getStateName(profile.campus_state)}
             closingSoonActive={selectedGroup === "CLOSING"}
             onToggleClosingSoon={() => {
               setActiveView("matches");
@@ -922,8 +924,8 @@ export default function BenefitsHubClient() {
               }}
               placeholder={
                 lang === "ms"
-                  ? `Cari ${totalCatalog || 74} bantuan, geran, zakat atau subsidi...`
-                  : `Search ${totalCatalog || 74} benefits, grants, subsidies...`
+                  ? `Cari ${totalCatalog || 83} bantuan, geran, zakat atau subsidi...`
+                  : `Search ${totalCatalog || 83} benefits, grants, subsidies...`
               }
               className="w-full bg-transparent text-sm text-ink placeholder:text-ink-muted focus:outline-none"
             />

@@ -2,7 +2,7 @@
   "metadata": {
     "generated_at": "2026-12-27",
     "version": "1.0.0",
-    "total_benefits": 74,
+    "total_benefits": 83,
     "notes": "Fresh local base seed for SiswaMY Benefits Hub. Verify exact annual caps and intake windows on official portals."
   },
   "benefits": [
@@ -6983,7 +6983,7 @@
         "Transkrip Akademik Terkini",
         "Kod Accelerate Kampus"
       ],
-      "official_url": "https://www.accaglobal.com/my/en/student/getting-started/acca-accelerate.html",
+      "official_url": "https://www.accaglobal.com/my/en.html",
       "verification_method": "UNIVERSITY_PARTNER",
       "warnings_en": "Typically requires Year 2/3 (or Sem 5+) enrollment with min CGPA ~3.0 at an ACCA Accelerate partner university in Malaysia.",
       "warnings_ms": "Lazimnya memerlukan status pelajar Tahun 2/3 (atau Sem 5+) dengan min CGPA ~3.0 di universiti rakan kongsi ACCA Accelerate Malaysia.",
@@ -7672,6 +7672,959 @@
           "typical_months": [],
           "notes_en": "Open year-round with unlimited free course access and exam retakes.",
           "notes_ms": "Dibuka sepanjang tahun dengan akses kursus dan ulangan peperiksaan percuma."
+        }
+      ]
+    },
+    {
+      "slug": "forage-virtual-job-simulations",
+      "category": "CERTIFICATIONS_UPSKILLING",
+      "provider_name": "Forage",
+      "provider_type": "CORPORATE",
+      "title_en": "Forage Free Virtual Job Simulations (Law, Finance & Consulting)",
+      "title_ms": "Simulasi Kerja Maya Percuma Forage (Undang-Undang, Kewangan & Perundingan)",
+      "summary_en": "100% free self-paced virtual work simulations built with top global firms including Clifford Chance, Linklaters, JPMorgan, BCG, PwC, and Deloitte—earning verified completion certificates you can list on your resume and LinkedIn.",
+      "summary_ms": "Simulasi tugasan kerja maya kendiri 100% percuma bersama firma global terkemuka termasuk Clifford Chance, Linklaters, JPMorgan, BCG, PwC, dan Deloitte—lengkap dengan sijil pengesahan untuk resume dan LinkedIn.",
+      "value_highlight": "Free Law, Finance & Big-4 Certs",
+      "value_highlight_ms": "Sijil Percuma Firma Guaman, Bank & Big-4",
+      "estimated_value_rm": 350,
+      "application_steps": [
+        {
+          "step_en": "Create a free student account at theforage.com and filter simulations by Law, Banking, Consulting, or Tech.",
+          "step_ms": "Cipta akaun pelajar percuma di theforage.com dan tapis simulasi mengikut Undang-Undang, Perbankan, Perundingan, atau Teknologi."
+        },
+        {
+          "step_en": "Complete the guided real-world tasks (typically 3–6 hours) and compare your work with model answers to unlock your official certificate.",
+          "step_ms": "Siapkan tugasan dunia sebenar berpandu (lazimnya 3–6 jam) dan bandingkan jawapan contoh untuk mendapatkan sijil rasmi."
+        }
+      ],
+      "required_documents": [
+        "Free Student Account"
+      ],
+      "required_documents_ms": [
+        "Akaun Pelajar Percuma"
+      ],
+      "official_url": "https://www.theforage.com/",
+      "verification_method": "FREE_ACCOUNT",
+      "warnings_en": "Simulations count as verified extracurricular / virtual experience certificates rather than formal employment; list them under Certifications or Virtual Experience on your CV.",
+      "warnings_ms": "Simulasi diiktiraf sebagai sijil pengalaman maya dan bukan pekerjaan rasmi; senaraikan di bawah bahagian Pensijilan atau Pengalaman Maya pada resume.",
+      "status": "ACTIVE",
+      "is_emergency_resource": false,
+      "search_keywords": [
+        "forage",
+        "law",
+        "undang-undang",
+        "finance",
+        "consulting",
+        "big 4",
+        "pwc",
+        "deloitte",
+        "jpmorgan",
+        "bcg",
+        "clifford chance",
+        "internship"
+      ],
+      "rules": {
+        "education_levels": [
+          "DIPLOMA",
+          "DEGREE",
+          "MASTERS",
+          "PHD"
+        ],
+        "institution_types": [
+          "IPTA",
+          "IPTS",
+          "POLYTECHNIC",
+          "COMMUNITY_COLLEGE",
+          "MATRIC_IPG",
+          "PUBLIC_TVET",
+          "OVERSEAS"
+        ],
+        "student_stages": [
+          "PROSPECTIVE",
+          "FRESHIE_YR1",
+          "CURRENT",
+          "FINAL_YEAR"
+        ],
+        "study_modes": [
+          "FULL_TIME",
+          "PART_TIME"
+        ],
+        "state_mode": "NONE",
+        "eligible_states": [],
+        "requires_inter_region_travel": false,
+        "income_tiers": [],
+        "max_household_income_rm": null,
+        "age_min": null,
+        "age_max": null,
+        "requires_malaysian_citizen": false,
+        "requires_muslim": false,
+        "requires_bumiputera": false,
+        "requires_oku": false,
+        "requires_ekasih": false,
+        "requires_str_household": false,
+        "requires_working_or_epf": false,
+        "requires_edu_email": false,
+        "ignores_income_if_oku": false
+      },
+      "deadlines": [
+        {
+          "type": "ALWAYS_OPEN",
+          "open_date": null,
+          "close_date": null,
+          "relative_days_limit": null,
+          "typical_months": [],
+          "notes_en": "Open year-round with unlimited free simulations and self-paced deadlines.",
+          "notes_ms": "Dibuka sepanjang tahun dengan akses simulasi percuma tanpa had."
+        }
+      ]
+    },
+    {
+      "slug": "wipo-academy-dl101-ip-cert",
+      "category": "CERTIFICATIONS_UPSKILLING",
+      "provider_name": "WIPO Academy (United Nations)",
+      "provider_type": "CORPORATE",
+      "title_en": "WIPO Academy DL-101 Intellectual Property Certificate (UN)",
+      "title_ms": "Sijil Harta Intelek WIPO Academy DL-101 (Pertubuhan Bangsa-Bangsa Bersatu)",
+      "summary_en": "100% free official United Nations (WIPO) general course on Intellectual Property covering copyright, patents, trademarks, and industrial designs—ideal for Law, Engineering, Tech, and Creative students.",
+      "summary_ms": "Kursus umum Harta Intelek rasmi Pertubuhan Bangsa-Bangsa Bersatu (WIPO) 100% percuma merangkumi hak cipta, paten, cap dagangan, dan reka bentuk industri—sesuai untuk pelajar Undang-Undang, Kejuruteraan, Teknologi, dan Kreatif.",
+      "value_highlight": "Free Official UN IP Certificate",
+      "value_highlight_ms": "Sijil Rasmi Harta Intelek PBB Percuma",
+      "estimated_value_rm": 400,
+      "application_steps": [
+        {
+          "step_en": "Register a free account on the WIPO eLearning Center (welc.wipo.int).",
+          "step_ms": "Daftar akaun percuma di WIPO eLearning Center (welc.wipo.int)."
+        },
+        {
+          "step_en": "Enroll in the free DL-101 General Course on Intellectual Property during an open session and pass the final online exam to download your UN certificate.",
+          "step_ms": "Daftar kursus percuma DL-101 General Course on Intellectual Property semasa sesi dibuka dan lulus peperiksaan akhir dalam talian untuk muat turun sijil PBB."
+        }
+      ],
+      "required_documents": [
+        "Free WIPO Account"
+      ],
+      "required_documents_ms": [
+        "Akaun WIPO Percuma"
+      ],
+      "official_url": "https://welc.wipo.int/",
+      "verification_method": "FREE_ACCOUNT",
+      "warnings_en": "DL-101 runs in scheduled multi-week sessions multiple times per year; register early before each session closes.",
+      "warnings_ms": "Kursus DL-101 dijalankan mengikut sesi berjadual beberapa kali setahun; daftar awal sebelum sesi ditutup.",
+      "status": "ACTIVE",
+      "is_emergency_resource": false,
+      "search_keywords": [
+        "wipo",
+        "un",
+        "intellectual property",
+        "harta intelek",
+        "patent",
+        "copyright",
+        "law",
+        "undang-undang",
+        "creative",
+        "engineering"
+      ],
+      "rules": {
+        "education_levels": [
+          "FOUNDATION",
+          "MATRICULATION",
+          "TVET_CERT",
+          "DIPLOMA",
+          "DEGREE",
+          "MASTERS",
+          "PHD"
+        ],
+        "institution_types": [
+          "IPTA",
+          "IPTS",
+          "POLYTECHNIC",
+          "COMMUNITY_COLLEGE",
+          "MATRIC_IPG",
+          "PUBLIC_TVET",
+          "OVERSEAS"
+        ],
+        "student_stages": [
+          "PROSPECTIVE",
+          "FRESHIE_YR1",
+          "CURRENT",
+          "FINAL_YEAR"
+        ],
+        "study_modes": [
+          "FULL_TIME",
+          "PART_TIME"
+        ],
+        "state_mode": "NONE",
+        "eligible_states": [],
+        "requires_inter_region_travel": false,
+        "income_tiers": [],
+        "max_household_income_rm": null,
+        "age_min": null,
+        "age_max": null,
+        "requires_malaysian_citizen": false,
+        "requires_muslim": false,
+        "requires_bumiputera": false,
+        "requires_oku": false,
+        "requires_ekasih": false,
+        "requires_str_household": false,
+        "requires_working_or_epf": false,
+        "requires_edu_email": false,
+        "ignores_income_if_oku": false
+      },
+      "deadlines": [
+        {
+          "type": "INTAKE_BASED",
+          "open_date": null,
+          "close_date": null,
+          "relative_days_limit": null,
+          "typical_months": [
+            1,
+            4,
+            7,
+            10
+          ],
+          "notes_en": "Multiple free global sessions open every year on the WIPO eLearning Center.",
+          "notes_ms": "Beberapa sesi global percuma dibuka setiap tahun di WIPO eLearning Center."
+        }
+      ]
+    },
+    {
+      "slug": "who-academy-openwho-health-certs",
+      "category": "CERTIFICATIONS_UPSKILLING",
+      "provider_name": "World Health Organization (WHO)",
+      "provider_type": "CORPORATE",
+      "title_en": "WHO Academy Free Public Health & Clinical Certificates",
+      "title_ms": "Sijil Kesihatan Awam & Klinikal Percuma Akademi WHO",
+      "summary_en": "100% free self-paced courses and verifiable World Health Organization certificates covering infection prevention, clinical emergencies, mental health, and global public health—tailored for Medical, Nursing, Pharmacy, and Allied Health students.",
+      "summary_ms": "Kursus kendiri dan sijil rasmi Pertubuhan Kesihatan Sedunia (WHO) 100% percuma merangkumi kawalan jangkitan, kecemasan klinikal, kesihatan mental, dan kesihatan awam—sesuai untuk pelajar Perubatan, Kejururawatan, Farmasi, dan Sains Kesihatan.",
+      "value_highlight": "100% Free Official WHO Certs",
+      "value_highlight_ms": "Sijil Rasmi WHO 100% Percuma",
+      "estimated_value_rm": 350,
+      "application_steps": [
+        {
+          "step_en": "Sign up for a free learner account on the WHO Academy platform (whoacademy.org).",
+          "step_ms": "Daftar akaun pelajar percuma di platform WHO Academy (whoacademy.org)."
+        },
+        {
+          "step_en": "Complete any accredited health module and pass the end-of-course assessment to claim your official WHO digital certificate.",
+          "step_ms": "Tamatkan mana-mana modul kesihatan dan lulus penilaian akhir kursus untuk mendapatkan sijil digital rasmi WHO."
+        }
+      ],
+      "required_documents": [
+        "Free WHO Academy Account"
+      ],
+      "required_documents_ms": [
+        "Akaun Percuma WHO Academy"
+      ],
+      "official_url": "https://whoacademy.org/",
+      "verification_method": "FREE_ACCOUNT",
+      "warnings_en": "WHO transitioned many OpenWHO tracks into the unified WHO Academy platform—use your real full name on signup so certificates match your CV.",
+      "warnings_ms": "WHO telah menyatukan banyak kursus OpenWHO ke platform WHO Academy—gunakan nama penuh sebenar semasa pendaftaran bagi paparan sijil.",
+      "status": "ACTIVE",
+      "is_emergency_resource": false,
+      "search_keywords": [
+        "who",
+        "world health organization",
+        "medicine",
+        "perubatan",
+        "nursing",
+        "kejururawatan",
+        "pharmacy",
+        "farmasi",
+        "allied health",
+        "public health"
+      ],
+      "rules": {
+        "education_levels": [
+          "FORM_6",
+          "MATRICULATION",
+          "FOUNDATION",
+          "TVET_CERT",
+          "DIPLOMA",
+          "DEGREE",
+          "MASTERS",
+          "PHD"
+        ],
+        "institution_types": [
+          "IPTA",
+          "IPTS",
+          "POLYTECHNIC",
+          "COMMUNITY_COLLEGE",
+          "MATRIC_IPG",
+          "PUBLIC_TVET",
+          "OVERSEAS"
+        ],
+        "student_stages": [
+          "PROSPECTIVE",
+          "FRESHIE_YR1",
+          "CURRENT",
+          "FINAL_YEAR"
+        ],
+        "study_modes": [
+          "FULL_TIME",
+          "PART_TIME"
+        ],
+        "state_mode": "NONE",
+        "eligible_states": [],
+        "requires_inter_region_travel": false,
+        "income_tiers": [],
+        "max_household_income_rm": null,
+        "age_min": null,
+        "age_max": null,
+        "requires_malaysian_citizen": false,
+        "requires_muslim": false,
+        "requires_bumiputera": false,
+        "requires_oku": false,
+        "requires_ekasih": false,
+        "requires_str_household": false,
+        "requires_working_or_epf": false,
+        "requires_edu_email": false,
+        "ignores_income_if_oku": false
+      },
+      "deadlines": [
+        {
+          "type": "ALWAYS_OPEN",
+          "open_date": null,
+          "close_date": null,
+          "relative_days_limit": null,
+          "typical_months": [],
+          "notes_en": "Self-paced health courses and certificates are free year-round.",
+          "notes_ms": "Kursus kesihatan kendiri dan sijil dibuka secara percuma sepanjang tahun."
+        }
+      ]
+    },
+    {
+      "slug": "nida-good-clinical-practice-gcp",
+      "category": "CERTIFICATIONS_UPSKILLING",
+      "provider_name": "NIDA Clinical Trials Network (NIH)",
+      "provider_type": "CORPORATE",
+      "title_en": "NIDA Good Clinical Practice (GCP) Research Certification",
+      "title_ms": "Pensijilan Amalan Klinikal Baik (GCP) NIDA untuk Penyelidikan",
+      "summary_en": "Free 12-module Good Clinical Practice (GCP) certificate from the US National Institute on Drug Abuse (NIH)—widely accepted for clinical attachments, hospital ethics submissions, and Medical, Pharmacy, Biomedical, and Psychology FYPs.",
+      "summary_ms": "Sijil Amalan Klinikal Baik (GCP) 12 modul percuma daripada Institut Kebangsaan NIH AS—diiktiraf secara meluas untuk latihan klinikal, kelulusan etika hospital, serta Projek Tahun Akhir (FYP) Perubatan, Farmasi, Bioperubatan, dan Psikologi.",
+      "value_highlight": "Free GCP Clinical Research Cert",
+      "value_highlight_ms": "Sijil Penyelidikan Klinikal GCP Percuma",
+      "estimated_value_rm": 500,
+      "application_steps": [
+        {
+          "step_en": "Register a free account at gcp.nidatraining.org.",
+          "step_ms": "Daftar akaun percuma di gcp.nidatraining.org."
+        },
+        {
+          "step_en": "Complete all 12 Good Clinical Practice modules (~6 hours total) and score at least 80% on each quiz to download your 3-year GCP certificate.",
+          "step_ms": "Tamatkan kesemua 12 modul Good Clinical Practice (~6 jam) dan capai sekurang-kurangnya 80% bagi setiap kuiz untuk muat turun sijil GCP sah 3 tahun."
+        }
+      ],
+      "required_documents": [
+        "Free Account (Email Only)"
+      ],
+      "required_documents_ms": [
+        "Akaun Percuma (Emel Sahaja)"
+      ],
+      "official_url": "https://gcp.nidatraining.org/",
+      "verification_method": "FREE_ACCOUNT",
+      "warnings_en": "GCP certificate is valid for 3 years. Note that some Malaysian clinical trials specifically require MOH Malaysia GCP; check with your supervisor if conducting an interventional hospital trial.",
+      "warnings_ms": "Sijil GCP ini sah selama 3 tahun. Sesetengah kajian klinikal tempatan memerlukan GCP KKM Malaysia; semak dengan penyelia jika melibatkan kajian intervensi hospital.",
+      "status": "ACTIVE",
+      "is_emergency_resource": false,
+      "search_keywords": [
+        "gcp",
+        "good clinical practice",
+        "nida",
+        "nih",
+        "clinical research",
+        "medical",
+        "pharmacy",
+        "biomedical",
+        "psychology",
+        "fyp"
+      ],
+      "rules": {
+        "education_levels": [
+          "DIPLOMA",
+          "DEGREE",
+          "MASTERS",
+          "PHD"
+        ],
+        "institution_types": [
+          "IPTA",
+          "IPTS",
+          "POLYTECHNIC",
+          "COMMUNITY_COLLEGE",
+          "MATRIC_IPG",
+          "PUBLIC_TVET",
+          "OVERSEAS"
+        ],
+        "student_stages": [
+          "FRESHIE_YR1",
+          "CURRENT",
+          "FINAL_YEAR"
+        ],
+        "study_modes": [
+          "FULL_TIME",
+          "PART_TIME"
+        ],
+        "state_mode": "NONE",
+        "eligible_states": [],
+        "requires_inter_region_travel": false,
+        "income_tiers": [],
+        "max_household_income_rm": null,
+        "age_min": null,
+        "age_max": null,
+        "requires_malaysian_citizen": false,
+        "requires_muslim": false,
+        "requires_bumiputera": false,
+        "requires_oku": false,
+        "requires_ekasih": false,
+        "requires_str_household": false,
+        "requires_working_or_epf": false,
+        "requires_edu_email": false,
+        "ignores_income_if_oku": false
+      },
+      "deadlines": [
+        {
+          "type": "ALWAYS_OPEN",
+          "open_date": null,
+          "close_date": null,
+          "relative_days_limit": null,
+          "typical_months": [],
+          "notes_en": "Self-paced online training open 24/7 year-round; certificate valid for 3 years.",
+          "notes_ms": "Latihan dalam talian kendiri dibuka sepanjang tahun; sijil sah selama 3 tahun."
+        }
+      ]
+    },
+    {
+      "slug": "unicef-agora-un-certificates",
+      "category": "CERTIFICATIONS_UPSKILLING",
+      "provider_name": "UNICEF Agora",
+      "provider_type": "CORPORATE",
+      "title_en": "UNICEF Agora Free UN Courses & Certificates (Education, Psych & Health)",
+      "title_ms": "Kursus & Sijil Percuma PBB UNICEF Agora (Pendidikan, Psikologi & Kesihatan)",
+      "summary_en": "100% free self-paced courses with official UNICEF certificates covering child psychology, inclusive education, nutrition, public health, M&E, and humanitarian work—great for Education, Psychology, Social Science, and Health majors.",
+      "summary_ms": "Kursus kendiri 100% percuma berserta sijil rasmi UNICEF merangkumi psikologi kanak-kanak, pendidikan inklusif, pemakanan, kesihatan awam, dan kerja kemanusiaan—sesuai untuk pelajar Pendidikan, Psikologi, Sains Sosial, dan Kesihatan.",
+      "value_highlight": "Free Official UNICEF Certificates",
+      "value_highlight_ms": "Sijil Rasmi UNICEF Percuma",
+      "estimated_value_rm": 300,
+      "application_steps": [
+        {
+          "step_en": "Visit agora.unicef.org and register as a Guest / Public Learner for free.",
+          "step_ms": "Layari agora.unicef.org dan daftar secara percuma sebagai Pelajar Awam / Tetamu."
+        },
+        {
+          "step_en": "Browse the open catalogue, complete the self-paced modules and assessment, and download your UNICEF certificate.",
+          "step_ms": "Pilih kursus daripada katalog terbuka, tamatkan modul dan penilaian, kemudian muat turun sijil UNICEF anda."
+        }
+      ],
+      "required_documents": [
+        "Free UNICEF Agora Account"
+      ],
+      "required_documents_ms": [
+        "Akaun Percuma UNICEF Agora"
+      ],
+      "official_url": "https://agora.unicef.org/",
+      "verification_method": "FREE_ACCOUNT",
+      "warnings_en": "Select 'Guest / Public' during login—UNICEF staff SSO is only for internal UN employees.",
+      "warnings_ms": "Pilih pilihan 'Guest / Public' semasa log masuk—pautan SSO staf UNICEF khusus untuk kakitangan PBB sahaja.",
+      "status": "ACTIVE",
+      "is_emergency_resource": false,
+      "search_keywords": [
+        "unicef",
+        "agora",
+        "un",
+        "education",
+        "pendidikan",
+        "psychology",
+        "psikologi",
+        "social science",
+        "nutrition",
+        "ngo"
+      ],
+      "rules": {
+        "education_levels": [
+          "FORM_6",
+          "MATRICULATION",
+          "FOUNDATION",
+          "TVET_CERT",
+          "DIPLOMA",
+          "DEGREE",
+          "MASTERS",
+          "PHD"
+        ],
+        "institution_types": [
+          "IPTA",
+          "IPTS",
+          "POLYTECHNIC",
+          "COMMUNITY_COLLEGE",
+          "MATRIC_IPG",
+          "PUBLIC_TVET",
+          "OVERSEAS"
+        ],
+        "student_stages": [
+          "PROSPECTIVE",
+          "FRESHIE_YR1",
+          "CURRENT",
+          "FINAL_YEAR"
+        ],
+        "study_modes": [
+          "FULL_TIME",
+          "PART_TIME"
+        ],
+        "state_mode": "NONE",
+        "eligible_states": [],
+        "requires_inter_region_travel": false,
+        "income_tiers": [],
+        "max_household_income_rm": null,
+        "age_min": null,
+        "age_max": null,
+        "requires_malaysian_citizen": false,
+        "requires_muslim": false,
+        "requires_bumiputera": false,
+        "requires_oku": false,
+        "requires_ekasih": false,
+        "requires_str_household": false,
+        "requires_working_or_epf": false,
+        "requires_edu_email": false,
+        "ignores_income_if_oku": false
+      },
+      "deadlines": [
+        {
+          "type": "ALWAYS_OPEN",
+          "open_date": null,
+          "close_date": null,
+          "relative_days_limit": null,
+          "typical_months": [],
+          "notes_en": "Open year-round with hundreds of free self-paced UN courses.",
+          "notes_ms": "Dibuka sepanjang tahun dengan ratusan kursus kendiri PBB percuma."
+        }
+      ]
+    },
+    {
+      "slug": "esri-training-gis-moocs",
+      "category": "CERTIFICATIONS_UPSKILLING",
+      "provider_name": "Esri Academy",
+      "provider_type": "CORPORATE",
+      "title_en": "Esri Training MOOCs (Free GIS Certificates + Temporary ArcGIS Access)",
+      "title_ms": "MOOC Latihan Esri (Sijil GIS Percuma + Akses Sementara ArcGIS)",
+      "summary_en": "Free 4-to-6-week guided MOOCs in Spatial Data Science, Cartography, Imagery, and GIS—including free temporary ArcGIS Pro / Online software access during the course and an official Esri certificate upon completion.",
+      "summary_ms": "Kursus MOOC berpandu 4 hingga 6 minggu percuma dalam Sains Data Ruangan, Kartografi, Imej Satelit, dan GIS—termasuk akses perisian ArcGIS Pro / Online percuma sepanjang kursus serta sijil rasmi Esri.",
+      "value_highlight": "Free GIS Cert + ArcGIS Pro Access",
+      "value_highlight_ms": "Sijil GIS Percuma + Akses ArcGIS Pro",
+      "estimated_value_rm": 650,
+      "application_steps": [
+        {
+          "step_en": "Visit esri.com/training/mooc/ and create a free Esri account.",
+          "step_ms": "Layari esri.com/training/mooc/ dan cipta akaun Esri percuma."
+        },
+        {
+          "step_en": "Register for an upcoming 4–6 week MOOC session, complete the weekly hands-on ArcGIS exercises, and download your official Esri certificate.",
+          "step_ms": "Daftar untuk sesi MOOC 4–6 minggu yang akan datang, siapkan latihan praktikal ArcGIS mingguan, dan muat turun sijil rasmi Esri."
+        }
+      ],
+      "required_documents": [
+        "Free Esri Account"
+      ],
+      "required_documents_ms": [
+        "Akaun Esri Percuma"
+      ],
+      "official_url": "https://www.esri.com/training/mooc/",
+      "verification_method": "FREE_ACCOUNT",
+      "warnings_en": "Temporary ArcGIS software access is active only while your registered MOOC session is running—complete all sections before the final week closes.",
+      "warnings_ms": "Akses perisian ArcGIS sementara hanya aktif sepanjang tempoh sesi MOOC berlangsung—siapkan semua tugasan sebelum minggu terakhir ditutup.",
+      "status": "ACTIVE",
+      "is_emergency_resource": false,
+      "search_keywords": [
+        "esri",
+        "arcgis",
+        "gis",
+        "cartography",
+        "architecture",
+        "seni bina",
+        "urban planning",
+        "perancang bandar",
+        "geomatics",
+        "civil engineering",
+        "spatial"
+      ],
+      "rules": {
+        "education_levels": [
+          "FOUNDATION",
+          "MATRICULATION",
+          "TVET_CERT",
+          "DIPLOMA",
+          "DEGREE",
+          "MASTERS",
+          "PHD"
+        ],
+        "institution_types": [
+          "IPTA",
+          "IPTS",
+          "POLYTECHNIC",
+          "COMMUNITY_COLLEGE",
+          "MATRIC_IPG",
+          "PUBLIC_TVET",
+          "OVERSEAS"
+        ],
+        "student_stages": [
+          "PROSPECTIVE",
+          "FRESHIE_YR1",
+          "CURRENT",
+          "FINAL_YEAR"
+        ],
+        "study_modes": [
+          "FULL_TIME",
+          "PART_TIME"
+        ],
+        "state_mode": "NONE",
+        "eligible_states": [],
+        "requires_inter_region_travel": false,
+        "income_tiers": [],
+        "max_household_income_rm": null,
+        "age_min": null,
+        "age_max": null,
+        "requires_malaysian_citizen": false,
+        "requires_muslim": false,
+        "requires_bumiputera": false,
+        "requires_oku": false,
+        "requires_ekasih": false,
+        "requires_str_household": false,
+        "requires_working_or_epf": false,
+        "requires_edu_email": false,
+        "ignores_income_if_oku": false
+      },
+      "deadlines": [
+        {
+          "type": "INTAKE_BASED",
+          "open_date": null,
+          "close_date": null,
+          "relative_days_limit": null,
+          "typical_months": [
+            1,
+            2,
+            4,
+            8,
+            9,
+            10
+          ],
+          "notes_en": "Guided MOOC cohorts run several times per year—check esri.com/training/mooc/ for the next start date.",
+          "notes_ms": "Kohort MOOC berpandu berjalan beberapa kali setahun—semak tarikh mula seterusnya di esri.com/training/mooc/."
+        }
+      ]
+    },
+    {
+      "slug": "unity-learn-pathways-student-plan",
+      "category": "CERTIFICATIONS_UPSKILLING",
+      "provider_name": "Unity Technologies",
+      "provider_type": "CORPORATE",
+      "title_en": "Unity Learn Pathways Badges & Free Unity Student Plan",
+      "title_ms": "Lencana Laluan Unity Learn & Pelan Pelajar Unity Percuma",
+      "summary_en": "100% free portfolio-ready training pathways (Unity Essentials, Creative Core, Junior Programmer, VR/AR) with verifiable digital badges, paired with the free Unity Student software plan via SheerID for Multimedia, Game Dev, and CS students.",
+      "summary_ms": "Laluan latihan portfolio 100% percuma (Unity Essentials, Creative Core, Junior Programmer, VR/AR) berserta lencana digital yang disahkan, digabungkan dengan pelan perisian Unity Student percuma melalui SheerID untuk pelajar Multimedia, Pembangunan Permainan, dan Sains Komputer.",
+      "value_highlight": "Free Unity Badges + Student Software",
+      "value_highlight_ms": "Lencana Unity Percuma + Perisian Pelajar",
+      "estimated_value_rm": 600,
+      "application_steps": [
+        {
+          "step_en": "Create a free Unity ID at learn.unity.com and enroll in a guided Pathway (Essentials, Creative Core, or Junior Programmer).",
+          "step_ms": "Cipta Unity ID percuma di learn.unity.com dan sertai Laluan berpandu (Essentials, Creative Core, atau Junior Programmer)."
+        },
+        {
+          "step_en": "Complete the hands-on 3D/C# projects to earn your verifiable badge; optionally verify student status via SheerID for the Unity Student Plan.",
+          "step_ms": "Siapkan projek praktikal 3D/C# untuk memperoleh lencana disahkan; sahkan status pelajar melalui SheerID jika mahu Pelan Pelajar Unity."
+        }
+      ],
+      "required_documents": [
+        "Free Unity ID",
+        "Student ID via SheerID (Optional for Unity Student Plan)"
+      ],
+      "required_documents_ms": [
+        "Unity ID Percuma",
+        "Kad Pelajar melalui SheerID (Pilihan untuk Pelan Pelajar)"
+      ],
+      "official_url": "https://learn.unity.com/",
+      "verification_method": "FREE_ACCOUNT",
+      "warnings_en": "Unity Learn Pathways and verifiable badges are 100% free; formal Pearson VUE Unity Certified User/Associate exams are paid separately.",
+      "warnings_ms": "Laluan Unity Learn dan lencana disahkan adalah 100% percuma; peperiksaan formal Pearson VUE Unity Certified User/Associate berbayar secara berasingan.",
+      "status": "ACTIVE",
+      "is_emergency_resource": false,
+      "search_keywords": [
+        "unity",
+        "game dev",
+        "3d",
+        "multimedia",
+        "vr",
+        "ar",
+        "animation",
+        "creative",
+        "csharp",
+        "portfolio"
+      ],
+      "rules": {
+        "education_levels": [
+          "FORM_6",
+          "MATRICULATION",
+          "FOUNDATION",
+          "TVET_CERT",
+          "DIPLOMA",
+          "DEGREE",
+          "MASTERS",
+          "PHD"
+        ],
+        "institution_types": [
+          "IPTA",
+          "IPTS",
+          "POLYTECHNIC",
+          "COMMUNITY_COLLEGE",
+          "MATRIC_IPG",
+          "PUBLIC_TVET",
+          "OVERSEAS"
+        ],
+        "student_stages": [
+          "PROSPECTIVE",
+          "FRESHIE_YR1",
+          "CURRENT",
+          "FINAL_YEAR"
+        ],
+        "study_modes": [
+          "FULL_TIME",
+          "PART_TIME"
+        ],
+        "state_mode": "NONE",
+        "eligible_states": [],
+        "requires_inter_region_travel": false,
+        "income_tiers": [],
+        "max_household_income_rm": null,
+        "age_min": null,
+        "age_max": null,
+        "requires_malaysian_citizen": false,
+        "requires_muslim": false,
+        "requires_bumiputera": false,
+        "requires_oku": false,
+        "requires_ekasih": false,
+        "requires_str_household": false,
+        "requires_working_or_epf": false,
+        "requires_edu_email": false,
+        "ignores_income_if_oku": false
+      },
+      "deadlines": [
+        {
+          "type": "ALWAYS_OPEN",
+          "open_date": null,
+          "close_date": null,
+          "relative_days_limit": null,
+          "typical_months": [],
+          "notes_en": "Self-paced Unity Learn pathways are free year-round.",
+          "notes_ms": "Laluan pembelajaran kendiri Unity Learn percuma sepanjang tahun."
+        }
+      ]
+    },
+    {
+      "slug": "canva-design-school-certs",
+      "category": "CERTIFICATIONS_UPSKILLING",
+      "provider_name": "Canva Design School",
+      "provider_type": "CORPORATE",
+      "title_en": "Canva Design School Official Free Certifications",
+      "title_ms": "Pensijilan Rasmi Percuma Canva Design School",
+      "summary_en": "100% free short courses and official Canva certificates covering Graphic Design Essentials, Marketing with Canva, Presentations, and AI-assisted visual communication—ideal for Creative, Mass Comm, Marketing, and Education students.",
+      "summary_ms": "Kursus ringkas dan sijil rasmi Canva 100% percuma merangkumi Asas Reka Bentuk Grafik, Pemasaran bersama Canva, Pembentangan, dan komunikasi visual AI—sesuai untuk pelajar Kreatif, Komunikasi Massa, Pemasaran, dan Pendidikan.",
+      "value_highlight": "100% Free Official Canva Certs",
+      "value_highlight_ms": "Sijil Rasmi Canva 100% Percuma",
+      "estimated_value_rm": 200,
+      "application_steps": [
+        {
+          "step_en": "Visit canva.com/designschool/ and sign in with any free Canva account.",
+          "step_ms": "Layari canva.com/designschool/ dan log masuk menggunakan mana-mana akaun Canva percuma."
+        },
+        {
+          "step_en": "Complete a certification track (~1–2 hours) and pass the short quiz to unlock your shareable Canva certificate badge.",
+          "step_ms": "Tamatkan trek pensijilan (~1–2 jam) dan lulus kuiz ringkas untuk mendapatkan lencana sijil Canva."
+        }
+      ],
+      "required_documents": [
+        "Free Canva Account"
+      ],
+      "required_documents_ms": [
+        "Akaun Canva Percuma"
+      ],
+      "official_url": "https://www.canva.com/designschool/",
+      "verification_method": "FREE_ACCOUNT",
+      "warnings_en": "Design School courses and certificates are free on standard Canva accounts without needing Canva Pro.",
+      "warnings_ms": "Kursus dan sijil Design School percuma pada akaun Canva biasa tanpa memerlukan langganan Canva Pro.",
+      "status": "ACTIVE",
+      "is_emergency_resource": false,
+      "search_keywords": [
+        "canva",
+        "design",
+        "graphic design",
+        "rekabentuk",
+        "mass comm",
+        "marketing",
+        "social media",
+        "creative",
+        "presentation"
+      ],
+      "rules": {
+        "education_levels": [
+          "FORM_6",
+          "MATRICULATION",
+          "FOUNDATION",
+          "TVET_CERT",
+          "DIPLOMA",
+          "DEGREE",
+          "MASTERS",
+          "PHD"
+        ],
+        "institution_types": [
+          "IPTA",
+          "IPTS",
+          "POLYTECHNIC",
+          "COMMUNITY_COLLEGE",
+          "MATRIC_IPG",
+          "PUBLIC_TVET",
+          "OVERSEAS"
+        ],
+        "student_stages": [
+          "PROSPECTIVE",
+          "FRESHIE_YR1",
+          "CURRENT",
+          "FINAL_YEAR"
+        ],
+        "study_modes": [
+          "FULL_TIME",
+          "PART_TIME"
+        ],
+        "state_mode": "NONE",
+        "eligible_states": [],
+        "requires_inter_region_travel": false,
+        "income_tiers": [],
+        "max_household_income_rm": null,
+        "age_min": null,
+        "age_max": null,
+        "requires_malaysian_citizen": false,
+        "requires_muslim": false,
+        "requires_bumiputera": false,
+        "requires_oku": false,
+        "requires_ekasih": false,
+        "requires_str_household": false,
+        "requires_working_or_epf": false,
+        "requires_edu_email": false,
+        "ignores_income_if_oku": false
+      },
+      "deadlines": [
+        {
+          "type": "ALWAYS_OPEN",
+          "open_date": null,
+          "close_date": null,
+          "relative_days_limit": null,
+          "typical_months": [],
+          "notes_en": "Self-paced design courses and certificates are free year-round.",
+          "notes_ms": "Kursus reka bentuk kendiri dan sijil percuma sepanjang tahun."
+        }
+      ]
+    },
+    {
+      "slug": "autodesk-education-cad-bim-plan",
+      "category": "TECH_CLOUD_AI_PERKS",
+      "provider_name": "Autodesk Education",
+      "provider_type": "CORPORATE",
+      "title_en": "Autodesk Education Plan (Free AutoCAD, Revit, Fusion & Maya)",
+      "title_ms": "Pelan Pendidikan Autodesk (AutoCAD, Revit, Fusion & Maya Percuma)",
+      "summary_en": "1-year renewable 100% free professional license for AutoCAD, Revit, Fusion, Civil 3D, Inventor, 3ds Max, and Maya for verified university and TVET students—essential for Engineering, Architecture, Quantity Surveying, and Interior Design.",
+      "summary_ms": "Lesen profesional 100% percuma (diperbaharui setiap tahun) untuk AutoCAD, Revit, Fusion, Civil 3D, Inventor, 3ds Max, dan Maya bagi pelajar IPT dan TVET yang disahkan—wajib untuk pelajar Kejuruteraan, Seni Bina, Ukur Bahan, dan Reka Bentuk Dalaman.",
+      "value_highlight": "Free Pro AutoCAD, Revit & Fusion",
+      "value_highlight_ms": "AutoCAD, Revit & Fusion Pro Percuma",
+      "estimated_value_rm": 4500,
+      "application_steps": [
+        {
+          "step_en": "Create an Autodesk account at autodesk.com/education/edu-software/overview using your university email.",
+          "step_ms": "Cipta akaun Autodesk di autodesk.com/education/edu-software/overview menggunakan e-mel universiti anda."
+        },
+        {
+          "step_en": "Verify your active enrollment through SheerID (upload your dated student card or confirmation letter) to unlock 1-year free downloads across all Autodesk suites.",
+          "step_ms": "Sahkan pendaftaran aktif anda melalui SheerID (muat naik kad pelajar bertarikh atau surat pengesahan) untuk muat turun percuma selama 1 tahun bagi semua perisian Autodesk."
+        }
+      ],
+      "required_documents": [
+        ".edu.my Email",
+        "Dated Student Card or Enrollment Letter (via SheerID)"
+      ],
+      "required_documents_ms": [
+        "Emel .edu.my",
+        "Kad Pelajar Bertarikh atau Surat Pengesahan (melalui SheerID)"
+      ],
+      "official_url": "https://www.autodesk.com/education/edu-software/overview",
+      "verification_method": "SHEERID",
+      "warnings_en": "Educational licenses are strictly for academic learning and portfolio work (not commercial client jobs) and renew yearly while enrolled.",
+      "warnings_ms": "Lesen pendidikan khusus untuk pembelajaran akademik dan portfolio sahaja (bukan kerja komersial) dan boleh diperbaharui setiap tahun semasa masih belajar.",
+      "status": "ACTIVE",
+      "is_emergency_resource": false,
+      "search_keywords": [
+        "autodesk",
+        "autocad",
+        "revit",
+        "fusion 360",
+        "maya",
+        "3ds max",
+        "civil 3d",
+        "bim",
+        "cad",
+        "architecture",
+        "seni bina",
+        "engineering",
+        "kejuruteraan"
+      ],
+      "rules": {
+        "education_levels": [
+          "FOUNDATION",
+          "MATRICULATION",
+          "TVET_CERT",
+          "DIPLOMA",
+          "DEGREE",
+          "MASTERS",
+          "PHD"
+        ],
+        "institution_types": [
+          "IPTA",
+          "IPTS",
+          "POLYTECHNIC",
+          "COMMUNITY_COLLEGE",
+          "MATRIC_IPG",
+          "PUBLIC_TVET",
+          "OVERSEAS"
+        ],
+        "student_stages": [
+          "FRESHIE_YR1",
+          "CURRENT",
+          "FINAL_YEAR"
+        ],
+        "study_modes": [
+          "FULL_TIME",
+          "PART_TIME"
+        ],
+        "state_mode": "NONE",
+        "eligible_states": [],
+        "requires_inter_region_travel": false,
+        "income_tiers": [],
+        "max_household_income_rm": null,
+        "age_min": null,
+        "age_max": null,
+        "requires_malaysian_citizen": false,
+        "requires_muslim": false,
+        "requires_bumiputera": false,
+        "requires_oku": false,
+        "requires_ekasih": false,
+        "requires_str_household": false,
+        "requires_working_or_epf": false,
+        "requires_edu_email": false,
+        "ignores_income_if_oku": false
+      },
+      "deadlines": [
+        {
+          "type": "ALWAYS_OPEN",
+          "open_date": null,
+          "close_date": null,
+          "relative_days_limit": null,
+          "typical_months": [],
+          "notes_en": "Open year-round; renew your SheerID eligibility every 12 months while still enrolled.",
+          "notes_ms": "Dibuka sepanjang tahun; perbaharui pengesahan SheerID setiap 12 bulan selagi masih belajar."
         }
       ]
     }

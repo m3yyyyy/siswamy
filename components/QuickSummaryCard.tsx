@@ -1,8 +1,15 @@
 "use client";
 
-import { useEffect, useMemo, useRef, useSyncExternalStore } from "react";
+import { useEffect, useMemo, useRef, useState, useSyncExternalStore } from "react";
 import { animate } from "motion/react";
-import { AlertTriangle, ArrowUpRight, Send } from "lucide-react";
+import {
+  AlertTriangle,
+  ArrowUpRight,
+  Check,
+  Copy,
+  Send,
+  Share2,
+} from "lucide-react";
 import type { MatchedBenefit } from "@/lib/benefits/types";
 
 interface QuickSummaryCardProps {
@@ -11,6 +18,8 @@ interface QuickSummaryCardProps {
   lang: "en" | "ms";
   closingSoonActive: boolean;
   onToggleClosingSoon: () => void;
+  homeStateLabel?: string;
+  campusStateLabel?: string;
 }
 
 export interface StackableSummary {
@@ -166,19 +175,78 @@ export default function QuickSummaryCard({
   lang,
   closingSoonActive,
   onToggleClosingSoon,
+  homeStateLabel,
+  campusStateLabel,
 }: QuickSummaryCardProps) {
   const nowMs = useSyncExternalStore(
     subscribeNoop,
     getClientNowMs,
     getServerNowMs
   );
+  const [copied, setCopied] = useState(false);
 
   const summary = useMemo(() => calculateStackableSummary(benefits), [benefits]);
+
+  const certCount = useMemo(
+    () =>
+      benefits.filter((b) => b.category === "CERTIFICATIONS_UPSKILLING").length,
+    [benefits]
+  );
 
   const closingSoonCount = useMemo(
     () => benefits.filter((b) => isClosingOrUpcoming(b, nowMs).match).length,
     [benefits, nowMs]
   );
+
+  const shareText = useMemo(() => {
+    const rmText = Math.round(summary.stackableRm).toLocaleString("en-MY");
+    const corridor =
+      homeStateLabel && campusStateLabel
+        ? `${homeStateLabel} → ${campusStateLabel}`
+        : lang === "ms"
+          ? "Koridor Pelajar Malaysia"
+          : "Malaysia Student Corridor";
+
+    if (lang === "ms") {
+      const certNote =
+        certCount > 0 ? ` (termasuk ${certCount} sijil percuma/diskaun)` : "";
+      return `Koridor ${corridor}: aku layak ${summary.matchedCount} manfaat pelajar ~RM${rmText}+${certNote} kat SiswaMY.\n\nCuba check koridor korang secara percuma (tak perlu login): https://siswamy.vercel.app`;
+    }
+
+    const certNote =
+      certCount > 0 ? ` (incl. ${certCount} free/discounted certs)` : "";
+    return `${corridor} corridor: I matched ${summary.matchedCount} Malaysian student benefits (~RM${rmText}+${certNote}) on SiswaMY.\n\nCheck what you qualify for free (no sign-up): https://siswamy.vercel.app`;
+  }, [
+    summary.matchedCount,
+    summary.stackableRm,
+    certCount,
+    homeStateLabel,
+    campusStateLabel,
+    lang,
+  ]);
+
+  const threadsShareUrl = useMemo(
+    () => `https://www.threads.net/intent/post?text=${encodeURIComponent(shareText)}`,
+    [shareText]
+  );
+
+  async function handleCopyShare() {
+    if (loading) return;
+    try {
+      await navigator.clipboard.writeText(shareText);
+    } catch {
+      const ta = document.createElement("textarea");
+      ta.value = shareText;
+      ta.style.position = "fixed";
+      ta.style.opacity = "0";
+      document.body.appendChild(ta);
+      ta.select();
+      document.execCommand("copy");
+      document.body.removeChild(ta);
+    }
+    setCopied(true);
+    window.setTimeout(() => setCopied(false), 2200);
+  }
 
   return (
     <div className="flex h-full flex-col justify-between rounded-2xl border border-line bg-surface p-5 shadow-xs">
@@ -200,8 +268,8 @@ export default function QuickSummaryCard({
           </p>
           <p className="mt-1 text-xs font-medium text-ink-secondary">
             {lang === "ms"
-              ? "Tunai & Bantuan Boleh Digabung · Anggaran"
-              : "Stackable Cash & Aid · Estimated total"}
+              ? "Tunai, Sijil & Bantuan Boleh Digabung · Anggaran"
+              : "Stackable Aid, Perks & Certs · Estimated value"}
           </p>
           {summary.majorAidCount > 0 && (
             <p className="mt-0.5 text-[11px] text-ink-muted">
@@ -233,6 +301,47 @@ export default function QuickSummaryCard({
           </span>
           <ArrowUpRight className="h-3.5 w-3.5 shrink-0 opacity-75" />
         </button>
+
+        {/* Share My Matches Row */}
+        <div className="grid grid-cols-2 gap-2">
+          <button
+            type="button"
+            onClick={handleCopyShare}
+            disabled={loading}
+            className={`inline-flex items-center justify-center gap-1.5 rounded-xl border px-2.5 py-2 text-[11px] font-semibold transition cursor-pointer disabled:opacity-50 ${
+              copied
+                ? "border-emerald-500/40 bg-emerald-500/12 text-emerald-700 dark:text-emerald-300"
+                : "border-line bg-elevated/60 text-ink-secondary hover:border-line-strong hover:text-ink"
+            }`}
+          >
+            {copied ? (
+              <Check className="h-3.5 w-3.5 shrink-0" />
+            ) : (
+              <Copy className="h-3.5 w-3.5 shrink-0" />
+            )}
+            <span className="truncate">
+              {copied
+                ? lang === "ms"
+                  ? "Disalin!"
+                  : "Copied!"
+                : lang === "ms"
+                  ? "Salin Padanan"
+                  : "Copy Matches"}
+            </span>
+          </button>
+
+          <a
+            href={threadsShareUrl}
+            target="_blank"
+            rel="noopener noreferrer"
+            className="inline-flex items-center justify-center gap-1.5 rounded-xl border border-line bg-elevated/60 px-2.5 py-2 text-[11px] font-semibold text-ink-secondary transition hover:border-line-strong hover:text-ink"
+          >
+            <Share2 className="h-3.5 w-3.5 shrink-0" />
+            <span className="truncate">
+              {lang === "ms" ? "Kongsi Threads" : "Share Threads"}
+            </span>
+          </a>
+        </div>
       </div>
 
       {/* Calm Bottom Telegram Status Link */}
