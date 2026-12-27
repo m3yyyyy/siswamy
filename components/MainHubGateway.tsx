@@ -1,10 +1,11 @@
 "use client";
 
+import type { MouseEvent } from "react";
 import Link from "next/link";
 import { usePathname, useRouter } from "next/navigation";
 import { useEffect, useMemo, useRef, useState } from "react";
-import { motion } from "motion/react";
-import { ArrowRight, GraduationCap, Send } from "lucide-react";
+import { AnimatePresence, animate, motion } from "motion/react";
+import { ArrowRight, GraduationCap, MapPin, Send } from "lucide-react";
 import SoundToggle from "@/components/SoundToggle";
 import { ThemeToggle } from "@/components/ThemeProvider";
 import {
@@ -12,46 +13,197 @@ import {
   NEIGHBOR_LAND_PATHS,
   STATE_GEOMETRY_MAP,
 } from "@/lib/benefits/malaysiaMapPaths";
+import type { MalaysianState } from "@/lib/benefits/types";
 import { playUiSound } from "@/lib/ui/sound";
 
 const LANG_STORAGE_KEY = "siswamy_lang_v1";
 
-const FLOATING_CERT_LOGOS: Array<{
+interface CertLogoItem {
   name: string;
   src: string;
-  pos: string;
-}> = [
+}
+
+const MARQUEE_ROW_1: CertLogoItem[] = [
   {
     "name": "AWS",
-    "src": "/logos/aws-student-rewards-builder-center.svg",
-    "pos": "top-[15%] left-[12%]"
+    "src": "/logos/aws-student-rewards-builder-center.svg"
   },
   {
     "name": "Oracle",
-    "src": "/logos/oracle-oci-ai-free-certifications.svg",
-    "pos": "top-[10%] left-[47%]"
-  },
-  {
-    "name": "Microsoft",
-    "src": "/logos/microsoft-applied-skills-academic-certs.png",
-    "pos": "top-[17%] right-[11%]"
-  },
-  {
-    "name": "ACCA",
-    "src": "/logos/acca-accelerate-malaysia.svg",
-    "pos": "bottom-[14%] left-[14%]"
+    "src": "/logos/oracle-oci-ai-free-certifications.svg"
   },
   {
     "name": "Google",
-    "src": "/logos/google-career-certificates-gemilang-my.png",
-    "pos": "bottom-[13%] right-[13%]"
+    "src": "/logos/google-career-certificates-gemilang-my.png"
+  },
+  {
+    "name": "Microsoft",
+    "src": "/logos/microsoft-applied-skills-academic-certs.png"
+  },
+  {
+    "name": "MongoDB",
+    "src": "/logos/mongodb-associate-student-cert.svg"
+  },
+  {
+    "name": "freeCodeCamp",
+    "src": "/logos/freecodecamp-microsoft-csharp-certs.png"
+  },
+  {
+    "name": "Huawei",
+    "src": "/logos/huawei-ict-academy-hcia.svg"
+  },
+  {
+    "name": "SolidWorks",
+    "src": "/logos/solidworks-skillforce-cswa-my.png"
+  },
+  {
+    "name": "Esri GIS",
+    "src": "/logos/esri-training-gis-moocs.svg"
+  },
+  {
+    "name": "ACCA",
+    "src": "/logos/acca-accelerate-malaysia.svg"
   },
   {
     "name": "CFA",
-    "src": "/logos/cfa-program-student-access-scholarships.png",
-    "pos": "bottom-[27%] right-[7%] hidden xl:flex"
+    "src": "/logos/cfa-program-student-access-scholarships.png"
   }
 ];
+const MARQUEE_ROW_2: CertLogoItem[] = [
+  {
+    "name": "MICPA",
+    "src": "/logos/micpa-student-sponsorship-programme.svg"
+  },
+  {
+    "name": "PMI",
+    "src": "/logos/pmi-student-membership-capm.png"
+  },
+  {
+    "name": "WHO",
+    "src": "/logos/who-academy-openwho-health-certs.svg"
+  },
+  {
+    "name": "UNICEF",
+    "src": "/logos/unicef-agora-un-certificates.svg"
+  },
+  {
+    "name": "WIPO",
+    "src": "/logos/wipo-academy-dl101-ip-cert.svg"
+  },
+  {
+    "name": "HubSpot",
+    "src": "/logos/hubspot-academy-marketing-crm-certs.png"
+  },
+  {
+    "name": "Unity",
+    "src": "/logos/unity-learn-pathways-student-plan.svg"
+  },
+  {
+    "name": "Canva",
+    "src": "/logos/canva-design-school-certs.png"
+  },
+  {
+    "name": "Forage",
+    "src": "/logos/forage-virtual-job-simulations.svg"
+  },
+  {
+    "name": "Yayasan Peneraju",
+    "src": "/logos/yayasan-peneraju-tech-pro-certs.svg"
+  },
+  {
+    "name": "Rakyat Digital",
+    "src": "/logos/rakyat-digital-coursera-pass.png"
+  }
+];
+
+interface RollingCorridor {
+  from: MalaysianState;
+  to: MalaysianState;
+  labelEn: string;
+  labelMs: string;
+  highlightEn: string;
+  highlightMs: string;
+  viewBox: [number, number, number, number];
+  bowFactor: number;
+  isFlight: boolean;
+}
+
+const ROLLING_CORRIDORS: RollingCorridor[] = [
+  {
+    from: "KTN",
+    to: "SGR",
+    labelEn: "Kelantan → Selangor",
+    labelMs: "Kelantan → Selangor",
+    highlightEn: "Zakat + State Grants",
+    highlightMs: "Zakat + Geran Negeri",
+    viewBox: [-18, -32, 315, 315],
+    bowFactor: -0.26,
+    isFlight: false,
+  },
+  {
+    from: "SBH",
+    to: "WPKL",
+    labelEn: "Sabah → Kuala Lumpur",
+    labelMs: "Sabah → Kuala Lumpur",
+    highlightEn: "FlySiswa RM400 + BKNS",
+    highlightMs: "FlySiswa RM400 + BKNS",
+    viewBox: [-10, -88, 700, 442],
+    bowFactor: -0.22,
+    isFlight: true,
+  },
+  {
+    from: "PNG",
+    to: "JHR",
+    labelEn: "Penang → Johor",
+    labelMs: "P. Pinang → Johor",
+    highlightEn: "IPT Aid + Transit",
+    highlightMs: "Bantuan IPT + Transit",
+    viewBox: [-8, -22, 310, 310],
+    bowFactor: -0.24,
+    isFlight: false,
+  },
+  {
+    from: "SWK",
+    to: "SGR",
+    labelEn: "Sarawak → Selangor",
+    labelMs: "Sarawak → Selangor",
+    highlightEn: "FlySiswa + Yayasan Sarawak",
+    highlightMs: "FlySiswa + Yayasan Sarawak",
+    viewBox: [-10, -82, 695, 438],
+    bowFactor: -0.25,
+    isFlight: true,
+  },
+];
+
+const BENEFIT_SHORTCUTS: Array<{
+  en: string;
+  ms: string;
+  href: string;
+}> = [
+  { en: "Zakat", ms: "Zakat", href: "/benefits?tab=cash" },
+  { en: "FlySiswa", ms: "FlySiswa", href: "/benefits?tab=transit" },
+  { en: "PTPTN", ms: "PTPTN", href: "/benefits?tab=scholarships" },
+  { en: "State Grants", ms: "Geran Negeri", href: "/benefits?tab=cash" },
+  { en: "Transit Passes", ms: "Pas Transit", href: "/benefits?tab=transit" },
+];
+
+const CERT_SHORTCUTS: Array<{
+  en: string;
+  ms: string;
+  href: string;
+}> = [
+  { en: "Tech & Cloud", ms: "Tech & Awan", href: "/certs?faculty=TECH_CLOUD" },
+  { en: "Finance", ms: "Kewangan", href: "/certs?faculty=FINANCE_ACC" },
+  { en: "Engineering", ms: "Kejuruteraan", href: "/certs?faculty=ENG_ARCH" },
+  { en: "Creative", ms: "Kreatif", href: "/certs?faculty=CREATIVE_GAME" },
+  { en: "Health & Edu", ms: "Kesihatan & Edu", href: "/certs?faculty=HEALTH_EDU" },
+];
+
+function updateSpotlightVars(e: MouseEvent<HTMLElement>) {
+  const rect = e.currentTarget.getBoundingClientRect();
+  e.currentTarget.style.setProperty("--mx", `${e.clientX - rect.left}px`);
+  e.currentTarget.style.setProperty("--my", `${e.clientY - rect.top}px`);
+}
 
 export default function MainHubGateway() {
   const router = useRouter();
@@ -59,53 +211,91 @@ export default function MainHubGateway() {
   const [lang, setLang] = useState<"en" | "ms">("en");
   const [hovered, setHovered] = useState<"benefits" | "certs" | null>(null);
   const [entering, setEntering] = useState<"benefits" | "certs" | null>(null);
+  const [corridorIndex, setCorridorIndex] = useState(0);
+
+  const svgRef = useRef<SVGSVGElement | null>(null);
+  const currentViewBoxRef = useRef<[number, number, number, number]>(
+    ROLLING_CORRIDORS[0].viewBox
+  );
   const navTimerRef = useRef<number | null>(null);
   const resetTimerRef = useRef<number | null>(null);
 
-  // Build accurate framing around Peninsular Malaysia + Western Borneo from real state paths
-  const mapBackdrop = useMemo(() => {
-    const ktn = STATE_GEOMETRY_MAP.KTN;
-    const sgr = STATE_GEOMETRY_MAP.SGR;
-    const pls = STATE_GEOMETRY_MAP.PLS;
-    const jhr = STATE_GEOMETRY_MAP.JHR;
+  const activeCorridor = ROLLING_CORRIDORS[corridorIndex];
 
-    const penMinX = Math.min(pls.labelX, sgr.labelX, ktn.labelX, jhr.labelX);
-    const penMaxX = Math.max(pls.labelX, sgr.labelX, ktn.labelX, jhr.labelX);
-    const penMinY = Math.min(pls.labelY, sgr.labelY, ktn.labelY, jhr.labelY);
-    const penMaxY = Math.max(pls.labelY, sgr.labelY, ktn.labelY, jhr.labelY);
+  // Auto-roll Malaysian student corridors every 3.8s (pauses gently while entering)
+  useEffect(() => {
+    if (entering) return;
+    const reduced =
+      typeof window !== "undefined" &&
+      window.matchMedia("(prefers-reduced-motion: reduce)").matches;
+    if (reduced) return;
 
-    const penW = Math.max(120, penMaxX - penMinX);
-    const penH = Math.max(160, penMaxY - penMinY);
+    const timer = window.setInterval(() => {
+      setCorridorIndex((prev) => (prev + 1) % ROLLING_CORRIDORS.length);
+    }, 3800);
+    return () => window.clearInterval(timer);
+  }, [entering]);
 
-    // Frame Peninsular Malaysia cleanly on the left flank so centered copy stays crisp
-    const vx = penMinX - penW * 0.42;
-    const vy = penMinY - penH * 0.46;
-    const vw = penW * 3.65;
-    const vh = penH * 2.1;
+  // Smoothly interpolate SVG viewBox camera between Peninsular & Full-Malaysia views
+  useEffect(() => {
+    const svgEl = svgRef.current;
+    if (!svgEl) return;
 
-    const dx = sgr.labelX - ktn.labelX;
-    const dy = sgr.labelY - ktn.labelY;
+    const fromVb = [...currentViewBoxRef.current] as [number, number, number, number];
+    const toVb = activeCorridor.viewBox;
+
+    const reduced =
+      typeof window !== "undefined" &&
+      window.matchMedia("(prefers-reduced-motion: reduce)").matches;
+
+    if (reduced) {
+      currentViewBoxRef.current = [...toVb];
+      svgEl.setAttribute("viewBox", toVb.join(" "));
+      return;
+    }
+
+    const controls = animate(0, 1, {
+      duration: 1.05,
+      ease: [0.22, 1, 0.36, 1],
+      onUpdate: (t) => {
+        const next: [number, number, number, number] = [
+          fromVb[0] + (toVb[0] - fromVb[0]) * t,
+          fromVb[1] + (toVb[1] - fromVb[1]) * t,
+          fromVb[2] + (toVb[2] - fromVb[2]) * t,
+          fromVb[3] + (toVb[3] - fromVb[3]) * t,
+        ];
+        currentViewBoxRef.current = next;
+        svgEl.setAttribute("viewBox", next.map((n) => n.toFixed(1)).join(" "));
+      },
+    });
+
+    return () => controls.stop();
+  }, [activeCorridor]);
+
+  // Compute current corridor arc geometry
+  const corridorGeom = useMemo(() => {
+    const fromGeo = STATE_GEOMETRY_MAP[activeCorridor.from];
+    const toGeo = STATE_GEOMETRY_MAP[activeCorridor.to];
+    const dx = toGeo.labelX - fromGeo.labelX;
+    const dy = toGeo.labelY - fromGeo.labelY;
     const dist = Math.hypot(dx, dy);
-    const mx = (ktn.labelX + sgr.labelX) / 2;
-    const my = (ktn.labelY + sgr.labelY) / 2;
-    // Gentle westward bow across the Peninsular corridor
-    const cx = mx - dist * 0.24;
-    const cy = my - dist * 0.06;
 
-    const arcPath = `M ${ktn.labelX} ${ktn.labelY} Q ${cx} ${cy} ${sgr.labelX} ${sgr.labelY}`;
-    const strokeBase = Math.max(0.8, vw * 0.0022);
+    const mx = (fromGeo.labelX + toGeo.labelX) / 2;
+    const my = (fromGeo.labelY + toGeo.labelY) / 2;
 
-    return {
-      viewBox: `${vx} ${vy} ${vw} ${vh}`,
-      ktn,
-      sgr,
-      arcPath,
-      strokeBase,
-      vw,
-    };
-  }, []);
+    // Curve cleanly north over South China Sea for flights, gently west for Peninsular
+    const cx = activeCorridor.isFlight ? mx : mx + dist * activeCorridor.bowFactor;
+    const cy = activeCorridor.isFlight
+      ? Math.min(fromGeo.labelY, toGeo.labelY) - Math.min(72, dist * 0.16)
+      : my - dist * 0.05;
 
-  // Always reset split state cleanly on route return, browser Back (bfcache), or tab restore
+    const arcPath = `M ${fromGeo.labelX} ${fromGeo.labelY} Q ${cx} ${cy} ${toGeo.labelX} ${toGeo.labelY}`;
+    const strokeBase = activeCorridor.isFlight ? 1.45 : 0.9;
+
+    return { fromGeo, toGeo, arcPath, strokeBase };
+  }, [activeCorridor]);
+
+  // Reset split state cleanly on Back navigation (bfcache), route return or tab visibility
   useEffect(() => {
     setEntering(null);
     setHovered(null);
@@ -173,11 +363,11 @@ export default function MainHubGateway() {
     }
   }
 
-  function handleEnter(target: "benefits" | "certs") {
+  function handleEnter(target: "benefits" | "certs", customHref?: string) {
     if (entering) return;
     playUiSound("tick");
     setEntering(target);
-    const href = target === "benefits" ? "/benefits" : "/certs";
+    const href = customHref ?? (target === "benefits" ? "/benefits" : "/certs");
     const reduced =
       typeof window !== "undefined" &&
       window.matchMedia("(prefers-reduced-motion: reduce)").matches;
@@ -191,7 +381,6 @@ export default function MainHubGateway() {
       router.push(href);
     }, 150);
 
-    // Safety net so returning via browser cache can never remain stuck
     resetTimerRef.current = window.setTimeout(() => {
       setEntering(null);
       setHovered(null);
@@ -220,7 +409,7 @@ export default function MainHubGateway() {
             ? "md:flex-[0.85] opacity-85"
             : "md:flex-1 opacity-100";
 
-  const { viewBox, ktn, sgr, arcPath, strokeBase } = mapBackdrop;
+  const { fromGeo, toGeo, arcPath, strokeBase } = corridorGeom;
 
   return (
     <div className="flex min-h-[100dvh] flex-col overflow-x-clip bg-canvas">
@@ -298,7 +487,7 @@ export default function MainHubGateway() {
 
       {/* Full-Bleed 50/50 Adaptive Tonal Split Canvas */}
       <main className="flex flex-1 flex-col divide-y divide-line md:flex-row md:divide-x md:divide-y-0">
-        {/* LEFT HALF: Student Benefits & Aid (Real Malaysia Coastline & Corridor Backdrop) */}
+        {/* LEFT HALF: Rolling Malaysia Map + Student Benefits & Aid */}
         <section
           role="button"
           tabIndex={0}
@@ -309,6 +498,7 @@ export default function MainHubGateway() {
           }
           onMouseEnter={() => setHovered("benefits")}
           onMouseLeave={() => setHovered(null)}
+          onMouseMove={updateSpotlightVars}
           onClick={() => handleEnter("benefits")}
           onKeyDown={(e) => {
             if (e.key === "Enter" || e.key === " ") {
@@ -316,45 +506,54 @@ export default function MainHubGateway() {
               handleEnter("benefits");
             }
           }}
-          className={`group relative flex min-h-[44dvh] min-w-0 flex-1 cursor-pointer items-center justify-center overflow-hidden bg-[#F7F5EE] px-6 py-12 text-center outline-none transition-[flex-grow,opacity,background-color] duration-300 ease-[cubic-bezier(0.16,1,0.3,1)] focus-visible:ring-2 focus-visible:ring-inset focus-visible:ring-[#020AFD] dark:bg-[#11140E] md:min-h-0 ${leftPaneClass}`}
+          className={`group relative flex min-h-[46dvh] min-w-0 flex-1 cursor-pointer items-center justify-center overflow-hidden bg-[#F7F5EE] px-6 py-12 text-center outline-none transition-[flex-grow,opacity,background-color] duration-300 ease-[cubic-bezier(0.16,1,0.3,1)] focus-visible:ring-2 focus-visible:ring-inset focus-visible:ring-[#020AFD] dark:bg-[#11140E] md:min-h-0 ${leftPaneClass}`}
         >
-          {/* Real Malaysia Vector Coastline & Glowing KTN -> SGR Corridor Arc */}
+          {/* Rolling Real Malaysia Vector Map & Animated Route Arc */}
           <svg
+            ref={svgRef}
             aria-hidden="true"
-            viewBox={viewBox}
+            viewBox={ROLLING_CORRIDORS[0].viewBox.join(" ")}
             fill="none"
-            preserveAspectRatio="xMinYMid slice"
-            className="pointer-events-none absolute inset-0 h-full w-full text-[#C7BFA8] transition-transform duration-500 ease-[cubic-bezier(0.16,1,0.3,1)] group-hover:scale-[1.025] dark:text-[#424E2D]"
+            preserveAspectRatio="xMidYMid slice"
+            className="pointer-events-none absolute inset-0 h-full w-full text-[#C7BFA8] dark:text-[#424E2D]"
           >
             {NEIGHBOR_LAND_PATHS.map((d, idx) => (
               <path
                 key={idx}
                 d={d}
                 fill="currentColor"
-                fillOpacity="0.16"
+                fillOpacity="0.14"
                 stroke="currentColor"
-                strokeOpacity="0.28"
-                strokeWidth={strokeBase * 0.8}
+                strokeOpacity="0.24"
+                strokeWidth={strokeBase * 0.75}
               />
             ))}
 
             {MALAYSIA_STATE_GEOMETRIES.filter((g) => !g.isEnclave).map((geo) => {
-              const isEndpoint = geo.code === "KTN" || geo.code === "SGR";
+              const isEndpoint =
+                geo.code === activeCorridor.from ||
+                geo.code === activeCorridor.to;
               return (
                 <path
                   key={geo.code}
                   d={geo.path}
-                  fill="currentColor"
-                  fillOpacity={isEndpoint ? 0.34 : 0.22}
-                  stroke="currentColor"
-                  strokeOpacity={isEndpoint ? 0.72 : 0.45}
-                  strokeWidth={strokeBase}
+                  fill={isEndpoint ? "#020AFD" : "currentColor"}
+                  fillOpacity={isEndpoint ? 0.16 : 0.22}
+                  stroke={isEndpoint ? "#020AFD" : "currentColor"}
+                  strokeOpacity={isEndpoint ? 0.62 : 0.44}
+                  strokeWidth={isEndpoint ? strokeBase * 1.25 : strokeBase}
+                  className={
+                    isEndpoint
+                      ? "transition-all duration-500 dark:fill-[#4F6BFF] dark:stroke-[#6C8CFF]"
+                      : "transition-all duration-500"
+                  }
                 />
               );
             })}
 
-            {/* Soft Cobalt Route Halo + Crisp Curve */}
+            {/* Soft Cobalt Route Glow + Redrawing Corridor Curve */}
             <path
+              key={`halo-${activeCorridor.from}-${activeCorridor.to}`}
               d={arcPath}
               stroke="#020AFD"
               strokeOpacity="0.22"
@@ -363,60 +562,124 @@ export default function MainHubGateway() {
               className="dark:stroke-[#4F6BFF]"
             />
             <motion.path
+              key={`arc-${activeCorridor.from}-${activeCorridor.to}`}
               d={arcPath}
               stroke="#020AFD"
               strokeWidth={strokeBase * 2.2}
               strokeLinecap="round"
-              initial={{ pathLength: 0 }}
-              animate={{ pathLength: 1 }}
-              transition={{ duration: 0.9, ease: [0.16, 1, 0.3, 1] }}
+              strokeDasharray={activeCorridor.isFlight ? "6 4" : undefined}
+              initial={{ pathLength: 0, opacity: 0.4 }}
+              animate={{ pathLength: 1, opacity: 1 }}
+              transition={{ duration: 0.95, ease: [0.16, 1, 0.3, 1] }}
               className="dark:stroke-[#6C8CFF]"
             />
 
-            {/* KTN (Home) Pin */}
+            {/* Origin Pin */}
             <circle
-              cx={ktn.labelX}
-              cy={ktn.labelY}
+              cx={fromGeo.labelX}
+              cy={fromGeo.labelY}
               r={strokeBase * 7}
               fill="#020AFD"
               fillOpacity="0.18"
               className="dark:fill-[#4F6BFF]"
             />
             <circle
-              cx={ktn.labelX}
-              cy={ktn.labelY}
+              cx={fromGeo.labelX}
+              cy={fromGeo.labelY}
               r={strokeBase * 3.1}
               fill="#020AFD"
               stroke="#FFFFFF"
-              strokeWidth={strokeBase * 1.3}
+              strokeWidth={strokeBase * 1.2}
               className="dark:fill-[#4F6BFF] dark:stroke-[#11140E]"
             />
 
-            {/* SGR (Campus) Pin */}
-            <circle
-              cx={sgr.labelX}
-              cy={sgr.labelY}
-              r={strokeBase * 6.5}
-              fill="#424E2D"
-              fillOpacity="0.22"
-              className="dark:fill-[#8B915C]"
+            {/* Destination Pin with Animated Radar Pulse */}
+            <motion.circle
+              key={`pulse-${activeCorridor.from}-${activeCorridor.to}`}
+              cx={toGeo.labelX}
+              cy={toGeo.labelY}
+              fill="none"
+              stroke="#424E2D"
+              strokeWidth={strokeBase * 1.4}
+              initial={{ r: strokeBase * 3, opacity: 0.85 }}
+              animate={{ r: strokeBase * 12, opacity: 0 }}
+              transition={{ duration: 1.8, repeat: Infinity, ease: "easeOut" }}
+              className="dark:stroke-[#8B915C]"
             />
             <circle
-              cx={sgr.labelX}
-              cy={sgr.labelY}
+              cx={toGeo.labelX}
+              cy={toGeo.labelY}
               r={strokeBase * 3.1}
               fill="#424E2D"
               stroke="#FFFFFF"
-              strokeWidth={strokeBase * 1.3}
+              strokeWidth={strokeBase * 1.2}
               className="dark:fill-[#8B915C] dark:stroke-[#11140E]"
             />
           </svg>
 
-          {/* Soft Center Radial Wash so Headline Remains Crisp Over Map Lines */}
+          {/* Subtle Cursor Spotlight Glow (zero re-render) */}
           <div
             aria-hidden="true"
-            className="pointer-events-none absolute inset-0 bg-[radial-gradient(ellipse_at_center,rgba(247,245,238,0.72)_0%,rgba(247,245,238,0)_68%)] dark:bg-[radial-gradient(ellipse_at_center,rgba(17,20,14,0.76)_0%,rgba(17,20,14,0)_68%)]"
+            className="pointer-events-none absolute inset-0 opacity-0 transition-opacity duration-300 group-hover:opacity-100"
+            style={{
+              background:
+                "radial-gradient(460px circle at var(--mx, 50%) var(--my, 50%), rgba(139, 145, 92, 0.16), transparent 65%)",
+            }}
           />
+
+          {/* Soft Center Radial Wash so Headline Stays Ultra-Crisp */}
+          <div
+            aria-hidden="true"
+            className="pointer-events-none absolute inset-0 bg-[radial-gradient(ellipse_at_center,rgba(247,245,238,0.72)_0%,rgba(247,245,238,0)_68%)] dark:bg-[radial-gradient(ellipse_at_center,rgba(17,20,14,0.78)_0%,rgba(17,20,14,0)_68%)]"
+          />
+
+          {/* Live Rolling Corridor Ticker Pill (Top-Left) */}
+          <div className="absolute left-4 top-4 z-20 sm:left-6 sm:top-6">
+            <button
+              type="button"
+              onClick={(e) => {
+                e.stopPropagation();
+                handleEnter(
+                  "benefits",
+                  `/benefits?from=${activeCorridor.from}&to=${activeCorridor.to}`
+                );
+              }}
+              title={
+                lang === "ms"
+                  ? "Buka koridor ini di peta"
+                  : "Open this corridor on the map"
+              }
+              className="inline-flex items-center gap-2 rounded-full border border-line bg-surface/90 px-3 py-1.5 text-[11px] font-semibold text-ink shadow-xs backdrop-blur-md transition hover:border-[#020AFD]/50 hover:text-[#020AFD] dark:hover:text-[#7E96FF] cursor-pointer"
+            >
+              <span className="relative flex h-2 w-2 shrink-0">
+                <span className="absolute inline-flex h-full w-full animate-ping rounded-full bg-[#020AFD] opacity-75 dark:bg-[#6C8CFF]" />
+                <span className="relative inline-flex h-2 w-2 rounded-full bg-[#020AFD] dark:bg-[#6C8CFF]" />
+              </span>
+              <AnimatePresence mode="wait">
+                <motion.span
+                  key={`${activeCorridor.from}-${activeCorridor.to}`}
+                  initial={{ opacity: 0, y: 5 }}
+                  animate={{ opacity: 1, y: 0 }}
+                  exit={{ opacity: 0, y: -5 }}
+                  transition={{ duration: 0.24 }}
+                  className="flex items-center gap-1.5"
+                >
+                  <MapPin className="h-3 w-3 text-[#020AFD] dark:text-[#7E96FF]" />
+                  <span>
+                    {lang === "ms"
+                      ? activeCorridor.labelMs
+                      : activeCorridor.labelEn}
+                  </span>
+                  <span className="hidden text-ink-muted sm:inline">·</span>
+                  <span className="hidden text-ink-muted sm:inline">
+                    {lang === "ms"
+                      ? activeCorridor.highlightMs
+                      : activeCorridor.highlightEn}
+                  </span>
+                </motion.span>
+              </AnimatePresence>
+            </button>
+          </div>
 
           {/* Centered Editorial Content */}
           <motion.div
@@ -441,20 +704,20 @@ export default function MainHubGateway() {
                 : "Match grants, Zakat & transit by corridor"}
             </p>
 
+            {/* Clickable Deep-Link Shortcut Pills */}
             <div className="mt-5 flex flex-wrap justify-center gap-1.5">
-              {[
-                "Zakat",
-                "FlySiswa",
-                "PTPTN",
-                lang === "ms" ? "Geran Negeri" : "State Grants",
-                lang === "ms" ? "Pas Transit" : "Transit Passes",
-              ].map((tag) => (
-                <span
-                  key={tag}
-                  className="rounded-full border border-line bg-surface/95 px-2.5 py-1 text-[11px] font-medium text-ink-secondary shadow-2xs backdrop-blur-xs"
+              {BENEFIT_SHORTCUTS.map((item) => (
+                <button
+                  key={item.en}
+                  type="button"
+                  onClick={(e) => {
+                    e.stopPropagation();
+                    handleEnter("benefits", item.href);
+                  }}
+                  className="rounded-full border border-line bg-surface/95 px-2.5 py-1 text-[11px] font-medium text-ink-secondary shadow-2xs backdrop-blur-xs transition hover:-translate-y-0.5 hover:border-[#020AFD]/50 hover:text-[#020AFD] dark:hover:text-[#7E96FF] cursor-pointer"
                 >
-                  {tag}
-                </span>
+                  {lang === "ms" ? item.ms : item.en}
+                </button>
               ))}
             </div>
 
@@ -475,7 +738,7 @@ export default function MainHubGateway() {
           </motion.div>
         </section>
 
-        {/* RIGHT HALF: Free & Sponsored Certifications (Cool Slate-Blue Dot-Grid Tint) */}
+        {/* RIGHT HALF: Dual Rolling Cert Icon Marquee + Certifications */}
         <section
           role="button"
           tabIndex={0}
@@ -486,6 +749,7 @@ export default function MainHubGateway() {
           }
           onMouseEnter={() => setHovered("certs")}
           onMouseLeave={() => setHovered(null)}
+          onMouseMove={updateSpotlightVars}
           onClick={() => handleEnter("certs")}
           onKeyDown={(e) => {
             if (e.key === "Enter" || e.key === " ") {
@@ -493,7 +757,7 @@ export default function MainHubGateway() {
               handleEnter("certs");
             }
           }}
-          className={`group relative flex min-h-[44dvh] min-w-0 flex-1 cursor-pointer items-center justify-center overflow-hidden bg-[#F4F7FC] px-6 py-12 text-center outline-none transition-[flex-grow,opacity,background-color] duration-300 ease-[cubic-bezier(0.16,1,0.3,1)] focus-visible:ring-2 focus-visible:ring-inset focus-visible:ring-[#020AFD] dark:bg-[#0D111A] md:min-h-0 ${rightPaneClass}`}
+          className={`group relative flex min-h-[46dvh] min-w-0 flex-1 cursor-pointer items-center justify-center overflow-hidden bg-[#F4F7FC] px-6 py-12 text-center outline-none transition-[flex-grow,opacity,background-color] duration-300 ease-[cubic-bezier(0.16,1,0.3,1)] focus-visible:ring-2 focus-visible:ring-inset focus-visible:ring-[#020AFD] dark:bg-[#0D111A] md:min-h-0 ${rightPaneClass}`}
         >
           {/* Architectural Dot-Grid Backdrop */}
           <div
@@ -506,28 +770,88 @@ export default function MainHubGateway() {
             }}
           />
 
-          {/* Faint Floating Monochrome Provider Marks */}
-          {FLOATING_CERT_LOGOS.map((brand) => (
+          {/* Subtle Cursor Spotlight Glow (zero re-render) */}
+          <div
+            aria-hidden="true"
+            className="pointer-events-none absolute inset-0 opacity-0 transition-opacity duration-300 group-hover:opacity-100"
+            style={{
+              background:
+                "radial-gradient(460px circle at var(--mx, 50%) var(--my, 50%), rgba(79, 107, 255, 0.16), transparent 65%)",
+            }}
+          />
+
+          {/* Top Rolling Cert Icon Marquee Ribbon (drifts left) */}
+          {MARQUEE_ROW_1.length > 0 && (
             <div
-              key={brand.name}
               aria-hidden="true"
-              className={`pointer-events-none absolute hidden items-center justify-center rounded-2xl border border-line/50 bg-white/55 px-3 py-2 opacity-[0.34] grayscale transition duration-500 group-hover:opacity-[0.55] dark:border-white/10 dark:bg-white/6 dark:opacity-[0.26] dark:group-hover:opacity-[0.45] lg:flex ${brand.pos}`}
+              className="pointer-events-none absolute inset-x-0 top-5 overflow-hidden opacity-60 transition-opacity duration-300 group-hover:opacity-95 dark:opacity-40 dark:group-hover:opacity-80 sm:top-8"
+              style={{
+                maskImage:
+                  "linear-gradient(to right, transparent, black 12%, black 88%, transparent)",
+                WebkitMaskImage:
+                  "linear-gradient(to right, transparent, black 12%, black 88%, transparent)",
+              }}
             >
-              {/* eslint-disable-next-line @next/next/no-img-element */}
-              <img
-                src={brand.src}
-                alt=""
-                className="h-5 w-auto max-w-[68px] object-contain dark:invert"
-              />
+              <div className="animate-marquee-left flex w-max items-center gap-3">
+                {[...MARQUEE_ROW_1, ...MARQUEE_ROW_1].map((brand, idx) => (
+                  <div
+                    key={`r1-${brand.name}-${idx}`}
+                    className="flex h-10 shrink-0 items-center gap-2 rounded-xl border border-line/70 bg-white/92 px-3 shadow-2xs grayscale-[40%] transition duration-300 group-hover:grayscale-0"
+                  >
+                    {/* eslint-disable-next-line @next/next/no-img-element */}
+                    <img
+                      src={brand.src}
+                      alt=""
+                      className="h-4 w-auto max-w-[68px] object-contain"
+                    />
+                    <span className="text-[10px] font-semibold tracking-tight text-slate-600">
+                      {brand.name}
+                    </span>
+                  </div>
+                ))}
+              </div>
             </div>
-          ))}
+          )}
+
+          {/* Bottom Rolling Cert Icon Marquee Ribbon (drifts right) */}
+          {MARQUEE_ROW_2.length > 0 && (
+            <div
+              aria-hidden="true"
+              className="pointer-events-none absolute inset-x-0 bottom-5 overflow-hidden opacity-60 transition-opacity duration-300 group-hover:opacity-95 dark:opacity-40 dark:group-hover:opacity-80 sm:bottom-8"
+              style={{
+                maskImage:
+                  "linear-gradient(to right, transparent, black 12%, black 88%, transparent)",
+                WebkitMaskImage:
+                  "linear-gradient(to right, transparent, black 12%, black 88%, transparent)",
+              }}
+            >
+              <div className="animate-marquee-right flex w-max items-center gap-3">
+                {[...MARQUEE_ROW_2, ...MARQUEE_ROW_2].map((brand, idx) => (
+                  <div
+                    key={`r2-${brand.name}-${idx}`}
+                    className="flex h-10 shrink-0 items-center gap-2 rounded-xl border border-line/70 bg-white/92 px-3 shadow-2xs grayscale-[40%] transition duration-300 group-hover:grayscale-0"
+                  >
+                    {/* eslint-disable-next-line @next/next/no-img-element */}
+                    <img
+                      src={brand.src}
+                      alt=""
+                      className="h-4 w-auto max-w-[68px] object-contain"
+                    />
+                    <span className="text-[10px] font-semibold tracking-tight text-slate-600">
+                      {brand.name}
+                    </span>
+                  </div>
+                ))}
+              </div>
+            </div>
+          )}
 
           {/* Centered Editorial Content */}
           <motion.div
             initial={{ opacity: 0, y: 12 }}
             animate={{ opacity: 1, y: 0 }}
             transition={{ duration: 0.34, delay: 0.06, ease: [0.16, 1, 0.3, 1] }}
-            className={`relative z-10 flex max-w-md flex-col items-center transition-opacity duration-150 ${
+            className={`relative z-10 flex max-w-md flex-col items-center py-8 transition-opacity duration-150 ${
               entering === "benefits" ? "opacity-0" : "opacity-100"
             }`}
           >
@@ -545,20 +869,20 @@ export default function MainHubGateway() {
                 : "Free exam vouchers & sponsorships by faculty"}
             </p>
 
+            {/* Clickable Deep-Link Faculty Shortcut Pills */}
             <div className="mt-5 flex flex-wrap justify-center gap-1.5">
-              {[
-                lang === "ms" ? "Tech & Awan" : "Tech & Cloud",
-                lang === "ms" ? "Kewangan" : "Finance",
-                lang === "ms" ? "Kejuruteraan" : "Engineering",
-                lang === "ms" ? "Kreatif" : "Creative",
-                lang === "ms" ? "Kesihatan & Edu" : "Health & Edu",
-              ].map((fac) => (
-                <span
-                  key={fac}
-                  className="rounded-full border border-line bg-surface/95 px-2.5 py-1 text-[11px] font-medium text-ink-secondary shadow-2xs backdrop-blur-xs"
+              {CERT_SHORTCUTS.map((fac) => (
+                <button
+                  key={fac.en}
+                  type="button"
+                  onClick={(e) => {
+                    e.stopPropagation();
+                    handleEnter("certs", fac.href);
+                  }}
+                  className="rounded-full border border-line bg-surface/95 px-2.5 py-1 text-[11px] font-medium text-ink-secondary shadow-2xs backdrop-blur-xs transition hover:-translate-y-0.5 hover:border-[#020AFD]/50 hover:text-[#020AFD] dark:hover:text-[#7E96FF] cursor-pointer"
                 >
-                  {fac}
-                </span>
+                  {lang === "ms" ? fac.ms : fac.en}
+                </button>
               ))}
             </div>
 

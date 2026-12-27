@@ -1784,12 +1784,13 @@ export default function BenefitsHubClient() {
                   )}
                 </div>
 
-                {/* Compact Saved + Sort Controls */}
-                <div className="flex w-full shrink-0 items-center justify-between gap-2 lg:w-auto lg:justify-end">
-                  <span className="text-xs font-medium text-ink-muted lg:hidden">
+                {/* Compact Saved + Sort Utility Bar (full width so category pills never crush on iPad) */}
+                <div className="flex w-full items-center justify-between gap-2">
+                  <span className="text-xs font-medium text-ink-muted">
                     {loading ? "—" : visibleBenefits.length}{" "}
-                    {lang === "ms" ? "padanan" : "matches"}
+                    {lang === "ms" ? "padanan ditapis" : "filtered matches"}
                   </span>
+                  <div className="flex items-center gap-2">
                   <button
                     type="button"
                     onClick={() => setActiveView("saved")}
@@ -1815,6 +1816,7 @@ export default function BenefitsHubClient() {
                     </option>
                     <option value="az">A → Z</option>
                   </select>
+                  </div>
                 </div>
               </div>
             )}

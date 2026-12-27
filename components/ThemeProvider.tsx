@@ -1,12 +1,20 @@
 "use client";
 
+import type { MouseEvent } from "react";
 import { useEffect, useSyncExternalStore } from "react";
+import { flushSync } from "react-dom";
 import { Monitor, Moon, Sun } from "lucide-react";
 
 export type ThemePreference = "light" | "dark" | "system";
 
 const STORAGE_KEY = "siswamy_theme_v2";
 const listeners = new Set<() => void>();
+
+type ViewTransitionDocument = Document & {
+  startViewTransition?: (updateCallback: () => void) => {
+    ready: Promise<void>;
+  };
+};
 
 function emitChange() {
   listeners.forEach((listener) => listener());
@@ -23,12 +31,16 @@ function readStoredTheme(): ThemePreference {
   return "light";
 }
 
-function applyThemeToDom(pref: ThemePreference) {
-  if (typeof document === "undefined") return;
+function resolveIsDark(pref: ThemePreference): boolean {
   const prefersDark =
     typeof window !== "undefined" &&
     window.matchMedia("(prefers-color-scheme: dark)").matches;
-  const isDark = pref === "dark" || (pref === "system" && prefersDark);
+  return pref === "dark" || (pref === "system" && prefersDark);
+}
+
+function applyThemeToDom(pref: ThemePreference) {
+  if (typeof document === "undefined") return;
+  const isDark = resolveIsDark(pref);
   document.documentElement.classList.toggle("dark", isDark);
   document.documentElement.dataset.theme = isDark ? "dark" : "light";
 }
@@ -43,6 +55,68 @@ export function setThemePreference(next: ThemePreference) {
   }
   applyThemeToDom(next);
   emitChange();
+}
+
+export function setThemeWithRipple(
+  next: ThemePreference,
+  event?: MouseEvent<HTMLButtonElement>
+) {
+  if (typeof window === "undefined" || typeof document === "undefined") {
+    setThemePreference(next);
+    return;
+  }
+
+  const doc = document as ViewTransitionDocument;
+  const reducedMotion = window.matchMedia(
+    "(prefers-reduced-motion: reduce)"
+  ).matches;
+  const currentlyDark = document.documentElement.classList.contains("dark");
+  const nextDark = resolveIsDark(next);
+
+  // If browser lacks View Transitions, reduced motion is on, or resolved theme won't visually flip
+  if (!doc.startViewTransition || reducedMotion || currentlyDark === nextDark) {
+    setThemePreference(next);
+    return;
+  }
+
+  let x = window.innerWidth / 2;
+  let y = 24;
+  if (event) {
+    const rect = event.currentTarget.getBoundingClientRect();
+    x = event.clientX || rect.left + rect.width / 2;
+    y = event.clientY || rect.top + rect.height / 2;
+  }
+
+  const endRadius = Math.hypot(
+    Math.max(x, window.innerWidth - x),
+    Math.max(y, window.innerHeight - y)
+  );
+
+  const transition = doc.startViewTransition(() => {
+    flushSync(() => {
+      setThemePreference(next);
+    });
+  });
+
+  transition.ready
+    .then(() => {
+      document.documentElement.animate(
+        {
+          clipPath: [
+            `circle(0px at ${x}px ${y}px)`,
+            `circle(${endRadius}px at ${x}px ${y}px)`,
+          ],
+        },
+        {
+          duration: 460,
+          easing: "cubic-bezier(0.22, 1, 0.36, 1)",
+          pseudoElement: "::view-transition-new(root)",
+        }
+      );
+    })
+    .catch(() => {
+      // Fallback safely if transition is aborted
+    });
 }
 
 function subscribe(callback: () => void) {
@@ -92,7 +166,7 @@ export function ThemeSync() {
 }
 
 export function ThemeToggle({ compact = false }: { compact?: boolean }) {
-  const { theme, setTheme } = useTheme();
+  const { theme } = useTheme();
 
   const options: Array<{
     id: ThemePreference;
@@ -117,7 +191,7 @@ export function ThemeToggle({ compact = false }: { compact?: boolean }) {
           <button
             key={opt.id}
             type="button"
-            onClick={() => setTheme(opt.id)}
+            onClick={(e) => setThemeWithRipple(opt.id, e)}
             title={`${opt.label} mode`}
             aria-pressed={active}
             className={`inline-flex items-center gap-1 rounded-full transition-all cursor-pointer ${
