@@ -46,6 +46,7 @@ import QuickSummaryCard, {
 import ReportBenefitModal from "@/components/ReportBenefitModal";
 import SpotlightSearchModal from "@/components/SpotlightSearchModal";
 import SoundToggle from "@/components/SoundToggle";
+import WorkspaceNavSwitcher from "@/components/WorkspaceNavSwitcher";
 import { ThemeToggle } from "@/components/ThemeProvider";
 import { playUiSound } from "@/lib/ui/sound";
 import {
@@ -1147,6 +1148,10 @@ export default function BenefitsHubClient() {
           </div>
 
           {/* Right Controls */}
+          <div className="hidden xl:flex">
+            <WorkspaceNavSwitcher active="benefits" lang={lang} />
+          </div>
+
           <div className="flex shrink-0 items-center gap-2">
             {/* Compact mobile switch to Certs Hub */}
             <Link

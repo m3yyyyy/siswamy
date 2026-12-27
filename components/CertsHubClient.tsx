@@ -26,6 +26,7 @@ import BenefitDetailDrawer from "@/components/BenefitDetailDrawer";
 import { isClosingOrUpcoming } from "@/components/QuickSummaryCard";
 import ReportBenefitModal from "@/components/ReportBenefitModal";
 import SoundToggle from "@/components/SoundToggle";
+import WorkspaceNavSwitcher from "@/components/WorkspaceNavSwitcher";
 import SpotlightSearchModal from "@/components/SpotlightSearchModal";
 import { ThemeToggle } from "@/components/ThemeProvider";
 import { getStatusLabel, localizeValueHighlight } from "@/lib/benefits/i18n";
@@ -408,6 +409,10 @@ export default function CertsHubClient() {
           </nav>
 
           {/* Right Controls */}
+          <div className="hidden xl:flex">
+            <WorkspaceNavSwitcher active="certs" lang={lang} />
+          </div>
+
           <div className="flex shrink-0 items-center gap-2">
             <button
               type="button"

@@ -9,6 +9,7 @@ import {
   ArrowRight,
   Award,
   Briefcase,
+  Calculator,
   Cloud,
   Coins,
   Compass,
@@ -20,8 +21,10 @@ import {
   Plane,
   Send,
   TrainFront,
+  Trophy,
 } from "lucide-react";
 import SoundToggle from "@/components/SoundToggle";
+import WorkspaceNavSwitcher from "@/components/WorkspaceNavSwitcher";
 import { ThemeToggle } from "@/components/ThemeProvider";
 import {
   MALAYSIA_STATE_GEOMETRIES,
@@ -627,6 +630,8 @@ export default function MainHubGateway() {
   useEffect(() => {
     router.prefetch("/benefits");
     router.prefetch("/certs");
+    router.prefetch("/tools");
+    router.prefetch("/compete");
 
     try {
       const saved = localStorage.getItem(LANG_STORAGE_KEY);
@@ -728,6 +733,10 @@ export default function MainHubGateway() {
             </span>
           </div>
 
+          <div className="hidden md:flex">
+            <WorkspaceNavSwitcher active="home" lang={lang} />
+          </div>
+
           <div className="flex items-center gap-2">
             <button
               type="button"
@@ -786,7 +795,7 @@ export default function MainHubGateway() {
       </header>
 
       {/* Full-Bleed 50/50 Adaptive Tonal Split Canvas */}
-      <main className="flex flex-1 flex-col divide-y divide-line md:flex-row md:divide-x md:divide-y-0">
+      <main className="relative flex flex-1 flex-col divide-y divide-line md:flex-row md:divide-x md:divide-y-0">
         {/* LEFT HALF: Cartographic Rolling Malaysia Map + Student Benefits & Aid */}
         <section
           role="button"
@@ -1358,7 +1367,7 @@ export default function MainHubGateway() {
           {MARQUEE_ROW_2.length > 0 && (
             <div
               aria-hidden="true"
-              className="pointer-events-none absolute inset-x-0 bottom-5 overflow-hidden sm:bottom-7"
+              className="pointer-events-none absolute inset-x-0 bottom-5 overflow-hidden sm:bottom-7 md:bottom-20"
               style={{
                 maskImage:
                   "linear-gradient(to right, transparent, black 10%, black 90%, transparent)",
@@ -1467,6 +1476,40 @@ export default function MainHubGateway() {
             </p>
           </motion.div>
         </section>
+        {/* Floating Frosted Quick-Launch Dock for /tools & /compete */}
+        <div className="pointer-events-none z-20 flex justify-center border-t border-line bg-canvas/90 px-4 py-3 md:absolute md:inset-x-0 md:bottom-4 md:border-t-0 md:bg-transparent md:py-0">
+          <div className="pointer-events-auto inline-flex flex-wrap items-center justify-center gap-1.5 rounded-2xl border border-line-strong/80 bg-surface/92 p-1.5 shadow-lg backdrop-blur-md dark:bg-[#11151C]/90">
+            <Link
+              href="/tools"
+              onClick={() => playUiSound("tick")}
+              className="inline-flex items-center gap-2 rounded-xl border border-transparent px-3 py-1.5 text-[11px] font-semibold text-ink transition hover:border-[#020AFD]/35 hover:bg-[#020AFD]/8 hover:text-[#020AFD] dark:hover:border-[#4F6BFF]/45 dark:hover:bg-[#4F6BFF]/16 dark:hover:text-[#A5B8FF]"
+            >
+              <Calculator className="h-3.5 w-3.5 text-[#020AFD] dark:text-[#7E96FF]" />
+              <span>
+                {lang === "ms"
+                  ? "Kalkulator · PNGK & B40"
+                  : "Student Calculators · CGPA & B40"}
+              </span>
+              <ArrowRight className="h-3 w-3 opacity-70" />
+            </Link>
+
+            <span className="hidden h-4 w-px bg-line sm:inline-block" />
+
+            <Link
+              href="/compete"
+              onClick={() => playUiSound("tick")}
+              className="inline-flex items-center gap-2 rounded-xl border border-transparent px-3 py-1.5 text-[11px] font-semibold text-ink transition hover:border-[#020AFD]/35 hover:bg-[#020AFD]/8 hover:text-[#020AFD] dark:hover:border-[#4F6BFF]/45 dark:hover:bg-[#4F6BFF]/16 dark:hover:text-[#A5B8FF]"
+            >
+              <Trophy className="h-3.5 w-3.5 text-amber-500" />
+              <span>
+                {lang === "ms"
+                  ? "Hackathon & Cabaran · 10 Aktif"
+                  : "Hackathons & Case Challenges · 10 Live"}
+              </span>
+              <ArrowRight className="h-3 w-3 opacity-70" />
+            </Link>
+          </div>
+        </div>
       </main>
 
       {/* Pinned Quiet Editorial Footer */}
@@ -1485,6 +1528,14 @@ export default function MainHubGateway() {
             <span className="hidden text-line-strong sm:inline">·</span>
             <Link href="/certs" className="hidden hover:text-ink sm:inline">
               {lang === "ms" ? "Sijil" : "Certs"}
+            </Link>
+            <span className="hidden text-line-strong sm:inline">·</span>
+            <Link href="/tools" className="hidden hover:text-ink sm:inline">
+              {lang === "ms" ? "Kalkulator" : "Tools"}
+            </Link>
+            <span className="hidden text-line-strong sm:inline">·</span>
+            <Link href="/compete" className="hidden hover:text-ink sm:inline">
+              {lang === "ms" ? "Pertandingan" : "Compete"}
             </Link>
             <span className="hidden text-line-strong sm:inline">·</span>
             <span>
