@@ -493,7 +493,7 @@ export default function CertsHubClient() {
             <p className="mt-1.5 text-xs leading-relaxed text-ink-muted sm:text-sm">
               {lang === "ms"
                 ? "Baucar peperiksaan percuma, tajaan profesional dan sijil global untuk pelajar IPT Malaysia — tapis mengikut fakulti anda."
-                : "Verified free exam vouchers, professional sponsorships, and student exam discounts across every major faculty in Malaysia."}
+                : "Verified free exam vouchers, professional sponsorships and student exam discounts across every major faculty in Malaysia."}
             </p>
           </div>
 

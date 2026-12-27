@@ -6,13 +6,8 @@ import { useEffect, useState } from "react";
 import { motion } from "motion/react";
 import {
   ArrowRight,
-  Award,
-  Compass,
   GraduationCap,
-  MapPin,
   Send,
-  ShieldCheck,
-  Sparkles,
 } from "lucide-react";
 import SoundToggle from "@/components/SoundToggle";
 import { ThemeToggle } from "@/components/ThemeProvider";
@@ -20,17 +15,58 @@ import { playUiSound } from "@/lib/ui/sound";
 
 const LANG_STORAGE_KEY = "siswamy_lang_v1";
 
+const FLOATING_CERT_LOGOS: Array<{
+  name: string;
+  src: string;
+  pos: string;
+}> = [
+  {
+    "name": "AWS",
+    "src": "/logos/aws-student-rewards-builder-center.svg",
+    "pos": "top-[16%] left-[14%]"
+  },
+  {
+    "name": "Oracle",
+    "src": "/logos/oracle-oci-ai-free-certifications.svg",
+    "pos": "top-[11%] left-[47%]"
+  },
+  {
+    "name": "Microsoft",
+    "src": "/logos/microsoft-applied-skills-academic-certs.png",
+    "pos": "top-[18%] right-[12%]"
+  },
+  {
+    "name": "ACCA",
+    "src": "/logos/acca-accelerate-malaysia.svg",
+    "pos": "bottom-[15%] left-[15%]"
+  },
+  {
+    "name": "Google",
+    "src": "/logos/google-career-certificates-gemilang-my.png",
+    "pos": "bottom-[14%] right-[14%]"
+  },
+  {
+    "name": "CFA",
+    "src": "/logos/cfa-program-student-access-scholarships.png",
+    "pos": "bottom-[28%] right-[8%] hidden xl:flex"
+  }
+];
+
 export default function MainHubGateway() {
   const router = useRouter();
   const [lang, setLang] = useState<"en" | "ms">("en");
+  const [hovered, setHovered] = useState<"benefits" | "certs" | null>(null);
+  const [entering, setEntering] = useState<"benefits" | "certs" | null>(null);
 
-  // Sync saved language & forward legacy shared query links seamlessly
   useEffect(() => {
+    router.prefetch("/benefits");
+    router.prefetch("/certs");
+
     try {
       const saved = localStorage.getItem(LANG_STORAGE_KEY);
       if (saved === "ms" || saved === "en") setLang(saved);
     } catch {
-      // Ignore storage access issues
+      // Ignore storage errors
     }
 
     if (typeof window !== "undefined" && window.location.search) {
@@ -61,25 +97,60 @@ export default function MainHubGateway() {
     }
   }
 
+  function handleEnter(target: "benefits" | "certs") {
+    if (entering) return;
+    playUiSound("tick");
+    setEntering(target);
+    const reduced =
+      typeof window !== "undefined" &&
+      window.matchMedia("(prefers-reduced-motion: reduce)").matches;
+    const href = target === "benefits" ? "/benefits" : "/certs";
+    if (reduced) {
+      router.push(href);
+      return;
+    }
+    window.setTimeout(() => {
+      router.push(href);
+    }, 170);
+  }
+
+  const leftFlexClass =
+    entering === "benefits"
+      ? "md:flex-[3.2]"
+      : entering === "certs"
+        ? "md:flex-[0.25] opacity-0"
+        : hovered === "benefits"
+          ? "md:flex-[1.24]"
+          : hovered === "certs"
+            ? "md:flex-[0.76]"
+            : "md:flex-1";
+
+  const rightFlexClass =
+    entering === "certs"
+      ? "md:flex-[3.2]"
+      : entering === "benefits"
+        ? "md:flex-[0.25] opacity-0"
+        : hovered === "certs"
+          ? "md:flex-[1.24]"
+          : hovered === "benefits"
+            ? "md:flex-[0.76]"
+            : "md:flex-1";
+
   return (
-    <div className="flex min-h-screen flex-col">
-      {/* Minimal Editorial Navbar */}
+    <div className="flex min-h-[100dvh] flex-col overflow-x-clip bg-canvas">
+      {/* Minimal Frosted Top Navbar */}
       <header className="glass-panel sticky top-0 z-30 border-x-0 border-t-0">
-        <div className="mx-auto flex w-full max-w-[1280px] items-center justify-between gap-3 px-4 py-3 sm:px-6">
+        <div className="mx-auto flex w-full max-w-[1440px] items-center justify-between gap-3 px-4 py-2.5 sm:px-6">
           <div className="flex items-center gap-2.5">
-            <div className="flex h-9 w-9 shrink-0 items-center justify-center rounded-xl bg-[#020AFD] text-white shadow-xs dark:bg-[#4F6BFF]">
-              <GraduationCap className="h-5 w-5" />
+            <div className="flex h-8 w-8 shrink-0 items-center justify-center rounded-xl bg-[#020AFD] text-white shadow-xs dark:bg-[#4F6BFF]">
+              <GraduationCap className="h-4 w-4" />
             </div>
-            <div>
-              <span className="block text-base font-bold tracking-tight text-ink">
-                SiswaMY
-              </span>
-              <span className="hidden text-[11px] text-ink-muted sm:block">
-                {lang === "ms"
-                  ? "Hab Bantuan & Sijil Pelajar Malaysia"
-                  : "Malaysian Student Benefits & Certs Hub"}
-              </span>
-            </div>
+            <span className="text-base font-bold tracking-tight text-ink">
+              SiswaMY
+            </span>
+            <span className="hidden rounded-full border border-line bg-elevated/80 px-2.5 py-0.5 text-[11px] font-medium text-ink-secondary sm:inline-flex">
+              {lang === "ms" ? "Hab Pelajar Malaysia" : "Malaysian Student Hub"}
+            </span>
           </div>
 
           <div className="flex items-center gap-2">
@@ -139,250 +210,288 @@ export default function MainHubGateway() {
         </div>
       </header>
 
-      {/* Main Two-Pillar Selection Canvas */}
-      <main className="mx-auto flex w-full max-w-[1160px] flex-1 flex-col justify-center px-4 py-10 sm:px-6 sm:py-14">
-        <motion.div
-          initial={{ opacity: 0, y: 10 }}
-          animate={{ opacity: 1, y: 0 }}
-          transition={{ duration: 0.32, ease: [0.16, 1, 0.3, 1] }}
-          className="mx-auto max-w-2xl text-center"
+      {/* Full-Bleed 50/50 Adaptive Tonal Split Canvas */}
+      <main className="flex flex-1 flex-col divide-y divide-line md:flex-row md:divide-x md:divide-y-0">
+        {/* LEFT HALF: Student Benefits & Aid (Warm Sand Cartographic Tint) */}
+        <section
+          role="button"
+          tabIndex={0}
+          aria-label={
+            lang === "ms"
+              ? "Buka Peta & Bantuan Pelajar"
+              : "Open Student Benefits & Aid"
+          }
+          onMouseEnter={() => setHovered("benefits")}
+          onMouseLeave={() => setHovered(null)}
+          onClick={() => handleEnter("benefits")}
+          onKeyDown={(e) => {
+            if (e.key === "Enter" || e.key === " ") {
+              e.preventDefault();
+              handleEnter("benefits");
+            }
+          }}
+          className={`group relative flex min-h-[44dvh] flex-1 cursor-pointer items-center justify-center overflow-hidden bg-[#F7F5EE] px-6 py-12 text-center outline-none transition-[flex-grow,opacity,background-color] duration-300 ease-[cubic-bezier(0.16,1,0.3,1)] focus-visible:ring-2 focus-visible:ring-inset focus-visible:ring-[#020AFD] dark:bg-[#11140E] md:min-h-0 ${leftFlexClass} ${
+            hovered === "certs" && !entering ? "opacity-80" : "opacity-100"
+          }`}
         >
-          <div className="inline-flex items-center gap-2 rounded-full border border-line bg-surface/90 px-3.5 py-1 text-[11px] font-semibold text-ink-secondary shadow-2xs backdrop-blur-xs">
-            <ShieldCheck className="h-3.5 w-3.5 text-[#020AFD] dark:text-[#7E96FF]" />
-            <span>
-              {lang === "ms"
-                ? "83 Skim Rasmi Disahkan · Percuma · Tanpa Log Masuk"
-                : "83 Verified Official Schemes · 100% Free · No Login"}
-            </span>
-          </div>
-
-          <h1 className="mt-5 text-3xl font-extrabold tracking-tight text-ink sm:text-4xl lg:text-[42px] lg:leading-[1.12]">
-            {lang === "ms"
-              ? "Pilih laluan manfaat pelajar anda."
-              : "Choose where you want to start."}
-          </h1>
-
-          <p className="mt-3 text-sm leading-relaxed text-ink-muted sm:text-[15px]">
-            {lang === "ms"
-              ? "Semak geran negeri, zakat IPT & subsidi mengikut koridor negeri anda, atau teroka sijil industri percuma mengikut fakulti."
-              : "Match Malaysian state grants, Zakat & transit subsidies to your Home ⇄ Campus corridor, or explore free industry certifications by faculty."}
-          </p>
-        </motion.div>
-
-        {/* Two Tactile Pillar Cards */}
-        <div className="mt-9 grid grid-cols-1 gap-5 md:grid-cols-2 lg:gap-6">
-          {/* Pillar 1: Student Benefits & Aid */}
-          <motion.div
-            initial={{ opacity: 0, y: 16 }}
-            animate={{ opacity: 1, y: 0 }}
-            transition={{ duration: 0.36, delay: 0.06, ease: [0.16, 1, 0.3, 1] }}
+          {/* Subtle Topographic Contours & Glowing Corridor Arc Backdrop */}
+          <svg
+            aria-hidden="true"
+            viewBox="0 0 720 760"
+            fill="none"
+            className="pointer-events-none absolute inset-0 h-full w-full object-cover text-[#8C8572]/35 transition-transform duration-500 ease-[cubic-bezier(0.16,1,0.3,1)] group-hover:scale-[1.03] dark:text-[#8B915C]/20"
+            preserveAspectRatio="xMidYMid slice"
           >
-            <Link
-              href="/benefits"
-              onClick={() => playUiSound("tick")}
-              className="group relative flex h-full flex-col justify-between overflow-hidden rounded-3xl border border-line bg-surface p-6 shadow-xs transition duration-200 hover:-translate-y-1 hover:border-[#020AFD]/50 hover:shadow-xl sm:p-7"
-            >
-              {/* Subtle Cartographic Dot Backdrop */}
-              <div
-                aria-hidden="true"
-                className="pointer-events-none absolute inset-0 opacity-45 transition-opacity duration-300 group-hover:opacity-70 dark:opacity-25"
-                style={{
-                  backgroundImage:
-                    "radial-gradient(rgba(115, 115, 114, 0.22) 1px, transparent 1px)",
-                  backgroundSize: "18px 18px",
-                  maskImage:
-                    "linear-gradient(to bottom left, rgba(0,0,0,0.8), transparent 72%)",
-                  WebkitMaskImage:
-                    "linear-gradient(to bottom left, rgba(0,0,0,0.8), transparent 72%)",
-                }}
-              />
+            {/* Subtle cartographic contour waves */}
+            <path
+              d="M-30 90 C 90 140, 140 240, 110 350 C 80 460, 170 550, 290 610 C 390 660, 480 650, 610 560 C 660 520, 710 470, 760 440"
+              stroke="currentColor"
+              strokeWidth="1.2"
+            />
+            <path
+              d="M-50 175 C 60 220, 105 305, 85 415 C 65 520, 165 620, 310 665 C 440 705, 550 675, 670 570"
+              stroke="currentColor"
+              strokeWidth="1"
+            />
+            <path
+              d="M35 -20 C 130 80, 190 190, 175 310 C 160 420, 235 495, 360 540 C 485 585, 615 510, 740 385"
+              stroke="currentColor"
+              strokeWidth="0.9"
+              strokeDasharray="4 6"
+            />
+            <path
+              d="M420 770 C 460 660, 560 605, 650 510 C 690 465, 725 430, 760 390"
+              stroke="currentColor"
+              strokeWidth="1.1"
+            />
 
-              <div className="relative z-10">
-                <div className="flex items-center justify-between gap-2">
-                  <span className="inline-flex items-center gap-1.5 rounded-full bg-[#020AFD]/10 px-3 py-1 text-[11px] font-bold text-[#020AFD] dark:bg-[#4F6BFF]/20 dark:text-[#A5B8FF]">
-                    <MapPin className="h-3.5 w-3.5" />
-                    <span>
-                      {lang === "ms"
-                        ? "58+ Skim · Peta Koridor 16 Negeri"
-                        : "58+ Schemes · 16-State Corridor Map"}
-                    </span>
-                  </span>
-                  <span className="flex h-9 w-9 items-center justify-center rounded-2xl border border-line bg-elevated/80 text-ink transition group-hover:border-[#020AFD]/40 group-hover:bg-[#020AFD] group-hover:text-white dark:group-hover:bg-[#4F6BFF]">
-                    <Compass className="h-4 w-4" />
-                  </span>
-                </div>
+            {/* Stylized KTN -> SGR glowing cobalt corridor curve on the left flank */}
+            <path
+              d="M 88 308 Q 134 388 122 478"
+              stroke="#020AFD"
+              strokeOpacity="0.22"
+              strokeWidth="9"
+              strokeLinecap="round"
+            />
+            <path
+              d="M 88 308 Q 134 388 122 478"
+              stroke="#020AFD"
+              strokeWidth="2.6"
+              strokeLinecap="round"
+              className="dark:stroke-[#4F6BFF]"
+            />
 
-                <h2 className="mt-5 text-xl font-extrabold tracking-tight text-ink sm:text-2xl">
-                  {lang === "ms"
-                    ? "Bantuan, Geran & Zakat Pelajar"
-                    : "Student Benefits & Financial Aid"}
-                </h2>
+            {/* Home Pin (KTN) */}
+            <circle cx="88" cy="308" r="11" fill="#020AFD" fillOpacity="0.16" />
+            <circle cx="88" cy="308" r="4.5" fill="#020AFD" className="dark:fill-[#4F6BFF]" />
+            <circle cx="88" cy="308" r="2" fill="#FFFFFF" />
 
-                <p className="mt-2 text-xs leading-relaxed text-ink-muted sm:text-[13px]">
-                  {lang === "ms"
-                    ? "Bantuan persekutuan, semua 14 geran negeri & zakat IPT, baucar FlySiswa, pas MyRapid/KTMB, biasiswa JPA/MARA serta bantuan kecemasan."
-                    : "Federal aid, all 14 state IPT grants & Zakat, FlySiswa flight vouchers, MyRapid/KTMB passes, JPA/MARA scholarships, and campus welfare."}
-                </p>
+            {/* Campus Pin (SGR) */}
+            <circle cx="122" cy="478" r="10" fill="#424E2D" fillOpacity="0.18" />
+            <circle cx="122" cy="478" r="4.5" fill="#424E2D" className="dark:fill-[#8B915C]" />
+            <circle cx="122" cy="478" r="2" fill="#FFFFFF" />
+          </svg>
 
-                {/* Stylized Corridor Preview Strip */}
-                <div className="mt-5 rounded-2xl border border-line bg-[#F7F6F2] p-3.5 dark:bg-[#121610]">
-                  <div className="flex items-center justify-between gap-2 text-[11px] font-semibold text-ink">
-                    <span className="inline-flex items-center gap-1.5">
-                      <span className="h-2 w-2 rounded-full bg-[#020AFD] dark:bg-[#4F6BFF]" />
-                      <span>Kelantan (KTN)</span>
-                    </span>
-                    <span className="flex-1 border-t border-dashed border-[#020AFD]/50 dark:border-[#6C8CFF]/50" />
-                    <span className="inline-flex items-center gap-1.5">
-                      <span className="h-2 w-2 rounded-full bg-[#424E2D] dark:bg-[#8B915C]" />
-                      <span>Selangor (SGR)</span>
-                    </span>
-                  </div>
-                  <div className="mt-3 flex flex-wrap gap-1.5">
-                    {[
-                      lang === "ms" ? "Tunai & Zakat" : "Cash & Zakat",
-                      "FlySiswa RM400",
-                      "PTPTN & JPA",
-                      "MyRapid & KTMB",
-                      lang === "ms" ? "Kecemasan" : "Emergency Aid",
-                    ].map((tag) => (
-                      <span
-                        key={tag}
-                        className="rounded-md border border-line bg-surface/90 px-2 py-0.5 text-[10px] font-semibold text-ink-secondary"
-                      >
-                        {tag}
-                      </span>
-                    ))}
-                  </div>
-                </div>
-              </div>
+          {/* Subtle Corridor Pin Labels on Wide Desktop */}
+          <span
+            aria-hidden="true"
+            className="pointer-events-none absolute left-8 top-[37%] hidden rounded-md border border-line/80 bg-surface/85 px-2 py-0.5 font-mono text-[10px] font-semibold text-ink-secondary shadow-2xs backdrop-blur-xs xl:inline-flex"
+          >
+            KTN · {lang === "ms" ? "Asal" : "Home"}
+          </span>
+          <span
+            aria-hidden="true"
+            className="pointer-events-none absolute left-14 top-[65%] hidden rounded-md border border-line/80 bg-surface/85 px-2 py-0.5 font-mono text-[10px] font-semibold text-ink-secondary shadow-2xs backdrop-blur-xs xl:inline-flex"
+          >
+            SGR · {lang === "ms" ? "Kampus" : "Campus"}
+          </span>
 
-              <div className="relative z-10 mt-6 flex items-center justify-between rounded-2xl bg-[#0B0E08] px-4 py-3 text-xs font-bold text-white transition group-hover:bg-[#020AFD] dark:bg-[#F4F4F2] dark:text-[#0B0E08] dark:group-hover:bg-[#4F6BFF] dark:group-hover:text-white">
+          {/* Centered Editorial Content */}
+          <motion.div
+            initial={{ opacity: 0, y: 12 }}
+            animate={{ opacity: 1, y: 0 }}
+            transition={{ duration: 0.34, ease: [0.16, 1, 0.3, 1] }}
+            className="relative z-10 flex max-w-md flex-col items-center"
+          >
+            <span className="inline-flex items-center rounded-full bg-[#424E2D]/12 px-3 py-1 text-[10px] font-bold uppercase tracking-[0.12em] text-[#424E2D] dark:bg-[#8B915C]/22 dark:text-[#CFD5A2]">
+              {lang === "ms" ? "58+ SKIM DISAHKAN" : "58+ VERIFIED SCHEMES"}
+            </span>
+
+            <h1 className="mt-4 text-3xl font-extrabold tracking-tight text-ink sm:text-4xl lg:text-[42px]">
+              {lang === "ms" ? "BANTUAN & GERAN" : "BENEFITS & AID"}
+            </h1>
+
+            <p className="mt-2.5 text-sm text-ink-secondary sm:text-[15px]">
+              {lang === "ms"
+                ? "Padankan geran negeri, zakat & pas transit mengikut koridor"
+                : "Match grants, Zakat & transit by corridor"}
+            </p>
+
+            <div className="mt-5 flex flex-wrap justify-center gap-1.5">
+              {[
+                "Zakat",
+                "FlySiswa",
+                "PTPTN",
+                lang === "ms" ? "Geran Negeri" : "State Grants",
+                lang === "ms" ? "Pas Transit" : "Transit Passes",
+              ].map((tag) => (
+                <span
+                  key={tag}
+                  className="rounded-full border border-line bg-surface/95 px-2.5 py-1 text-[11px] font-medium text-ink-secondary shadow-2xs backdrop-blur-xs"
+                >
+                  {tag}
+                </span>
+              ))}
+            </div>
+
+            <div className="mt-7">
+              <span className="inline-flex items-center gap-2 rounded-full bg-[#0B0E08] px-6 py-3 text-xs font-bold text-white shadow-md transition duration-200 group-hover:-translate-y-0.5 group-hover:bg-[#020AFD] group-hover:shadow-lg dark:bg-[#F4F4F2] dark:text-[#0B0E08] dark:group-hover:bg-[#4F6BFF] dark:group-hover:text-white sm:text-sm">
                 <span>
-                  {lang === "ms"
-                    ? "Buka Peta & Bantuan Pelajar"
-                    : "Explore Student Benefits Map"}
+                  {lang === "ms" ? "Teroka Bantuan" : "Explore Benefits"}
                 </span>
                 <ArrowRight className="h-4 w-4 transition-transform duration-200 group-hover:translate-x-1" />
-              </div>
-            </Link>
+              </span>
+            </div>
+
+            <p className="mt-4 text-[11px] text-ink-muted">
+              {lang === "ms"
+                ? "Skim bantuan persekutuan & 14 negeri di Malaysia"
+                : "Federal & 14 state student aid schemes"}
+            </p>
           </motion.div>
+        </section>
 
-          {/* Pillar 2: Free & Sponsored Certifications */}
-          <motion.div
-            initial={{ opacity: 0, y: 16 }}
-            animate={{ opacity: 1, y: 0 }}
-            transition={{ duration: 0.36, delay: 0.12, ease: [0.16, 1, 0.3, 1] }}
-          >
-            <Link
-              href="/certs"
-              onClick={() => playUiSound("tick")}
-              className="group relative flex h-full flex-col justify-between overflow-hidden rounded-3xl border border-line bg-surface p-6 shadow-xs transition duration-200 hover:-translate-y-1 hover:border-[#020AFD]/50 hover:shadow-xl sm:p-7"
+        {/* RIGHT HALF: Free & Sponsored Certifications (Cool Slate-Blue Dot-Grid Tint) */}
+        <section
+          role="button"
+          tabIndex={0}
+          aria-label={
+            lang === "ms"
+              ? "Buka Direktori Sijil Industri"
+              : "Open Student Certifications Directory"
+          }
+          onMouseEnter={() => setHovered("certs")}
+          onMouseLeave={() => setHovered(null)}
+          onClick={() => handleEnter("certs")}
+          onKeyDown={(e) => {
+            if (e.key === "Enter" || e.key === " ") {
+              e.preventDefault();
+              handleEnter("certs");
+            }
+          }}
+          className={`group relative flex min-h-[44dvh] flex-1 cursor-pointer items-center justify-center overflow-hidden bg-[#F4F7FC] px-6 py-12 text-center outline-none transition-[flex-grow,opacity,background-color] duration-300 ease-[cubic-bezier(0.16,1,0.3,1)] focus-visible:ring-2 focus-visible:ring-inset focus-visible:ring-[#020AFD] dark:bg-[#0D111A] md:min-h-0 ${rightFlexClass} ${
+            hovered === "benefits" && !entering ? "opacity-80" : "opacity-100"
+          }`}
+        >
+          {/* Architectural Dot-Grid Backdrop */}
+          <div
+            aria-hidden="true"
+            className="pointer-events-none absolute inset-0 opacity-65 transition-transform duration-500 ease-[cubic-bezier(0.16,1,0.3,1)] group-hover:scale-[1.03] dark:opacity-35"
+            style={{
+              backgroundImage:
+                "radial-gradient(rgba(37, 99, 235, 0.16) 1px, transparent 1px)",
+              backgroundSize: "22px 22px",
+            }}
+          />
+
+          {/* Faint Floating Monochrome Provider Marks */}
+          {FLOATING_CERT_LOGOS.map((brand) => (
+            <div
+              key={brand.name}
+              aria-hidden="true"
+              className={`pointer-events-none absolute hidden items-center justify-center rounded-2xl border border-line/50 bg-white/55 px-3 py-2 opacity-[0.34] grayscale transition duration-500 group-hover:opacity-[0.55] dark:border-white/10 dark:bg-white/6 dark:opacity-[0.26] dark:group-hover:opacity-[0.45] lg:flex ${brand.pos}`}
             >
-              {/* Subtle Diagonal Grid Accent */}
-              <div
-                aria-hidden="true"
-                className="pointer-events-none absolute inset-0 opacity-40 transition-opacity duration-300 group-hover:opacity-65 dark:opacity-20"
-                style={{
-                  backgroundImage:
-                    "radial-gradient(rgba(2, 10, 253, 0.18) 1px, transparent 1px)",
-                  backgroundSize: "20px 20px",
-                  maskImage:
-                    "linear-gradient(to bottom left, rgba(0,0,0,0.75), transparent 72%)",
-                  WebkitMaskImage:
-                    "linear-gradient(to bottom left, rgba(0,0,0,0.75), transparent 72%)",
-                }}
+              {/* eslint-disable-next-line @next/next/no-img-element */}
+              <img
+                src={brand.src}
+                alt=""
+                className="h-5 w-auto max-w-[68px] object-contain dark:invert"
               />
+            </div>
+          ))}
 
-              <div className="relative z-10">
-                <div className="flex items-center justify-between gap-2">
-                  <span className="inline-flex items-center gap-1.5 rounded-full bg-[#424E2D]/12 px-3 py-1 text-[11px] font-bold text-[#424E2D] dark:bg-[#8B915C]/22 dark:text-[#CFD5A2]">
-                    <Sparkles className="h-3.5 w-3.5" />
-                    <span>
-                      {lang === "ms"
-                        ? "25+ Sijil Industri · Semua Fakulti"
-                        : "25+ Industry Certs · All Faculties"}
-                    </span>
-                  </span>
-                  <span className="flex h-9 w-9 items-center justify-center rounded-2xl border border-line bg-elevated/80 text-ink transition group-hover:border-[#020AFD]/40 group-hover:bg-[#020AFD] group-hover:text-white dark:group-hover:bg-[#4F6BFF]">
-                    <Award className="h-4 w-4" />
-                  </span>
-                </div>
+          {/* Centered Editorial Content */}
+          <motion.div
+            initial={{ opacity: 0, y: 12 }}
+            animate={{ opacity: 1, y: 0 }}
+            transition={{ duration: 0.34, delay: 0.06, ease: [0.16, 1, 0.3, 1] }}
+            className="relative z-10 flex max-w-md flex-col items-center"
+          >
+            <span className="inline-flex items-center rounded-full bg-[#020AFD]/10 px-3 py-1 text-[10px] font-bold uppercase tracking-[0.12em] text-[#020AFD] dark:bg-[#4F6BFF]/22 dark:text-[#A5B8FF]">
+              {lang === "ms" ? "25+ SIJIL INDUSTRI" : "25+ INDUSTRY CERTS"}
+            </span>
 
-                <h2 className="mt-5 text-xl font-extrabold tracking-tight text-ink sm:text-2xl">
-                  {lang === "ms"
-                    ? "Sijil Industri & Kemahiran Percuma"
-                    : "Free & Sponsored Certifications"}
-                </h2>
+            <h2 className="mt-4 text-3xl font-extrabold tracking-tight text-ink sm:text-4xl lg:text-[42px]">
+              {lang === "ms" ? "SIJIL INDUSTRI" : "CERTIFICATIONS"}
+            </h2>
 
-                <p className="mt-2 text-xs leading-relaxed text-ink-muted sm:text-[13px]">
-                  {lang === "ms"
-                    ? "Baucar peperiksaan awan & AI percuma, tajaan kertas perakaunan, lesen CAD dan sijil antarabangsa yang disusun mengikut fakulti."
-                    : "100% free cloud & AI exam vouchers, sponsored accounting papers, CAD credentials, and global UN/WHO certificates — organized by faculty."}
-                </p>
+            <p className="mt-2.5 text-sm text-ink-secondary sm:text-[15px]">
+              {lang === "ms"
+                ? "Baucar peperiksaan percuma & tajaan mengikut fakulti"
+                : "Free exam vouchers & sponsorships by faculty"}
+            </p>
 
-                {/* Faculty & Provider Preview Strip */}
-                <div className="mt-5 rounded-2xl border border-line bg-[#F7F6F2] p-3.5 dark:bg-[#121610]">
-                  <div className="flex flex-wrap gap-1.5">
-                    {[
-                      lang === "ms" ? "Tech & Awan" : "Tech & Cloud",
-                      lang === "ms" ? "Akaun & Kewangan" : "Accounting & Finance",
-                      lang === "ms" ? "Kejuruteraan & GIS" : "Engineering & GIS",
-                      lang === "ms" ? "Kesihatan & Medik" : "Health & Edu",
-                      lang === "ms" ? "Undang-Undang & Biz" : "Law & Biz",
-                      lang === "ms" ? "Kreatif & 3D" : "Creative & 3D",
-                    ].map((fac) => (
-                      <span
-                        key={fac}
-                        className="rounded-md border border-line bg-surface/90 px-2 py-0.5 text-[10px] font-semibold text-ink-secondary"
-                      >
-                        {fac}
-                      </span>
-                    ))}
-                  </div>
-                  <p className="mt-3 truncate font-mono text-[10px] font-medium text-ink-muted">
-                    AWS · Oracle · Google · Microsoft · ACCA · CFA · MICPA · Yayasan Peneraju
-                  </p>
-                </div>
-              </div>
+            <div className="mt-5 flex flex-wrap justify-center gap-1.5">
+              {[
+                lang === "ms" ? "Tech & Awan" : "Tech & Cloud",
+                lang === "ms" ? "Kewangan" : "Finance",
+                lang === "ms" ? "Kejuruteraan" : "Engineering",
+                lang === "ms" ? "Kreatif" : "Creative",
+                lang === "ms" ? "Kesihatan & Edu" : "Health & Edu",
+              ].map((fac) => (
+                <span
+                  key={fac}
+                  className="rounded-full border border-line bg-surface/95 px-2.5 py-1 text-[11px] font-medium text-ink-secondary shadow-2xs backdrop-blur-xs"
+                >
+                  {fac}
+                </span>
+              ))}
+            </div>
 
-              <div className="relative z-10 mt-6 flex items-center justify-between rounded-2xl border border-line-strong bg-elevated/80 px-4 py-3 text-xs font-bold text-ink transition group-hover:border-[#020AFD] group-hover:bg-[#020AFD] group-hover:text-white dark:group-hover:border-[#4F6BFF] dark:group-hover:bg-[#4F6BFF]">
+            <div className="mt-7">
+              <span className="inline-flex items-center gap-2 rounded-full bg-[#020AFD] px-6 py-3 text-xs font-bold text-white shadow-md transition duration-200 group-hover:-translate-y-0.5 group-hover:bg-[#0B0E08] group-hover:shadow-lg dark:bg-[#4F6BFF] dark:group-hover:bg-[#F4F4F2] dark:group-hover:text-[#0B0E08] sm:text-sm">
                 <span>
-                  {lang === "ms"
-                    ? "Teroka Direktori Sijil & Kemahiran"
-                    : "Explore Certifications Directory"}
+                  {lang === "ms" ? "Teroka Sijil" : "Explore Certs"}
                 </span>
                 <ArrowRight className="h-4 w-4 transition-transform duration-200 group-hover:translate-x-1" />
-              </div>
-            </Link>
-          </motion.div>
-        </div>
+              </span>
+            </div>
 
-        {/* Calm Footer Strip */}
-        <footer className="mt-12 flex flex-wrap items-center justify-between gap-3 border-t border-line pt-5 text-[11px] text-ink-muted">
-          <div className="flex items-center gap-2">
-            <span className="h-1.5 w-1.5 rounded-full bg-emerald-500" />
-            <span>
-              SiswaMY ·{" "}
+            <p className="mt-4 text-[11px] text-ink-muted">
               {lang === "ms"
-                ? "Direktori bantuan & sijil pelajar rasmi Malaysia"
-                : "Official Malaysian student aid & certification directory"}
-            </span>
-          </div>
-          <div className="flex items-center gap-4">
-            <a
-              href="https://t.me/siswamy_reminders_bot"
-              target="_blank"
-              rel="noopener noreferrer"
-              className="hover:text-ink"
-            >
-              @siswamy_reminders_bot
-            </a>
-            <Link href="/admin/triage" className="hover:text-ink">
-              Admin Triage
-            </Link>
-          </div>
-        </footer>
+                ? "Peperiksaan profesional tajaan & diskaun pelajar"
+                : "Sponsored professional exams & student discounts"}
+            </p>
+          </motion.div>
+        </section>
       </main>
+
+      {/* Pinned Quiet Editorial Footer */}
+      <footer className="border-t border-line bg-surface/80 backdrop-blur-xs">
+        <div className="mx-auto flex w-full max-w-[1440px] flex-wrap items-center justify-between gap-3 px-4 py-3 text-[11px] text-ink-muted sm:px-6">
+          <span>
+            SiswaMY ·{" "}
+            {lang === "ms"
+              ? "Direktori Bantuan & Sijil Pelajar Rasmi Malaysia"
+              : "Official Malaysian Student Aid & Certification Directory"}
+          </span>
+          <div className="flex items-center gap-3">
+            <Link href="/benefits" className="hidden hover:text-ink sm:inline">
+              {lang === "ms" ? "Bantuan" : "Benefits"}
+            </Link>
+            <span className="hidden text-line-strong sm:inline">·</span>
+            <Link href="/certs" className="hidden hover:text-ink sm:inline">
+              {lang === "ms" ? "Sijil" : "Certs"}
+            </Link>
+            <span className="hidden text-line-strong sm:inline">·</span>
+            <span>
+              {lang === "ms"
+                ? "Direktori rasmi · Tanpa log masuk"
+                : "Verified student directory · No login required"}
+            </span>
+          </div>
+        </div>
+      </footer>
     </div>
   );
 }

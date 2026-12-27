@@ -666,7 +666,7 @@ export default function BenefitsHubClient() {
         setError(json.error ?? "Failed to match benefits.");
         return;
       }
-      setBenefits(json.benefits ?? []);
+      setBenefits(((json.benefits ?? []) as MatchedBenefit[]).filter((b) => b.category !== "CERTIFICATIONS_UPSKILLING"));
       setTotalCatalog(json.total_catalog ?? 0);
     } catch {
       setError(
@@ -740,7 +740,7 @@ export default function BenefitsHubClient() {
         if (!res.ok) {
           setError(json.error ?? "Failed to match benefits.");
         } else {
-          setBenefits(json.benefits ?? []);
+          setBenefits(((json.benefits ?? []) as MatchedBenefit[]).filter((b) => b.category !== "CERTIFICATIONS_UPSKILLING"));
           setTotalCatalog(json.total_catalog ?? 0);
         }
       } catch {
@@ -1006,7 +1006,7 @@ export default function BenefitsHubClient() {
   const miniOffset = miniCirc - (checklist.pct / 100) * miniCirc;
 
   return (
-    <div className="flex min-h-screen flex-col pb-24 lg:pb-0">
+    <div className="flex min-h-screen flex-col overflow-x-clip pb-24 lg:pb-0">
       {/* #1 Full-Width Editorial Navbar with Centered Corridor Bar */}
       <header className="glass-panel sticky top-0 z-30 border-x-0 border-t-0">
         <div className="flex w-full items-center justify-between gap-3 px-4 py-2.5 sm:px-6">
@@ -1053,7 +1053,7 @@ export default function BenefitsHubClient() {
             data-header-corridor="true"
             className="hidden items-center gap-1.5 rounded-full border border-line bg-elevated/85 px-3 py-1.5 shadow-2xs lg:flex"
           >
-            <span className="hidden text-[11px] font-medium text-ink-muted xl:inline">
+            <span className="hidden text-[11px] font-medium text-ink-muted 2xl:inline">
               {lang === "ms" ? "Koridor Anda:" : "Your Corridor:"}
             </span>
 
@@ -1133,9 +1133,9 @@ export default function BenefitsHubClient() {
               </select>
             </label>
 
-            <span className="hidden text-ink-muted/50 xl:inline">·</span>
+            <span className="hidden text-ink-muted/50 2xl:inline">·</span>
 
-            <span className="hidden items-center gap-1.5 text-xs font-semibold text-ink xl:inline-flex">
+            <span className="hidden items-center gap-1.5 text-xs font-semibold text-ink 2xl:inline-flex">
               <span className="tabular-nums">
                 {loading ? "—" : benefits.length}{" "}
                 {lang === "ms" ? "Padanan Aktif" : "Active Matches"}
@@ -1741,14 +1741,6 @@ export default function BenefitsHubClient() {
                             : "Tech & Learning",
                         Icon: Laptop,
                       },
-                      {
-                        id: "CERTIFICATIONS",
-                        label:
-                          lang === "ms"
-                            ? "Sijil & Kemahiran"
-                            : "Certifications",
-                        Icon: Award,
-                      },
                     ] as const
                   ).map(({ id, label, Icon }) => {
                     const count = groupCounts[id];
@@ -1769,17 +1761,6 @@ export default function BenefitsHubClient() {
                         <span>
                           {label} ({count})
                         </span>
-                        {id === "CERTIFICATIONS" && (
-                          <span
-                            className={`rounded-full px-1.5 py-0.5 text-[9px] font-bold uppercase tracking-wider ${
-                              active
-                                ? "bg-white/20 text-white"
-                                : "bg-[#020AFD]/12 text-[#020AFD] dark:bg-[#4F6BFF]/25 dark:text-[#A5B8FF]"
-                            }`}
-                          >
-                            NEW
-                          </span>
-                        )}
                       </button>
                     );
                   })}
