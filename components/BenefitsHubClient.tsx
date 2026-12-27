@@ -7,12 +7,14 @@ import {
   AlertTriangle,
   ArrowLeft,
   ArrowLeftRight,
+  ArrowRight,
   Award,
+  BadgeCheck,
   Bookmark,
+  CalendarClock,
   CheckCircle2,
   ChevronDown,
   Clock,
-  CalendarClock,
   Coins,
   GraduationCap,
   Laptop,
@@ -1582,27 +1584,6 @@ export default function BenefitsHubClient() {
             </button>
           </div>
 
-          <div className="mt-2.5 flex flex-nowrap items-center gap-1.5 overflow-x-auto pb-0.5 no-scrollbar sm:flex-wrap sm:justify-center lg:justify-start sm:overflow-visible sm:pb-0">
-            {QUICK_SEARCH_CHIPS.map((chip) => (
-              <button
-                key={chip.label}
-                type="button"
-                onClick={() => {
-                  setActiveView("matches");
-                  if (chip.group) {
-                    setSearchQuery("");
-                    setSelectedGroup(chip.group);
-                  } else if (chip.query) {
-                    setSelectedGroup("ALL");
-                    setSearchQuery(chip.query);
-                  }
-                }}
-                className="shrink-0 rounded-full border border-line bg-surface px-2.5 py-0.5 text-[11px] font-medium text-ink-secondary transition hover:border-[#020AFD]/40 hover:text-[#020AFD] dark:hover:text-[#7E96FF] cursor-pointer"
-              >
-                {chip.label}
-              </button>
-            ))}
-          </div>
         </section>
 
         {/* Active View Content */}
@@ -1683,7 +1664,7 @@ export default function BenefitsHubClient() {
                 )}
               </div>
             ) : (
-              <div className="flex flex-col gap-3 lg:flex-row lg:items-center lg:justify-between">
+              <div className="flex flex-col gap-2.5">
                 <div className="flex items-center gap-2 overflow-x-auto pb-1 no-scrollbar lg:flex-wrap lg:overflow-visible lg:pb-0">
                   <button
                     type="button"
@@ -1694,7 +1675,7 @@ export default function BenefitsHubClient() {
                         : "border border-line bg-surface text-ink-secondary hover:border-line-strong hover:text-ink"
                     }`}
                   >
-                    {lang === "ms" ? "Semua Bantuan" : "All Benefits"} ({groupCounts.ALL})
+                    {lang === "ms" ? "Semua" : "All"} ({groupCounts.ALL})
                   </button>
 
                   {selectedGroup === "CLOSING" && (
@@ -1722,23 +1703,19 @@ export default function BenefitsHubClient() {
                       {
                         id: "TRANSIT",
                         label:
-                          lang === "ms" ? "Pengangkutan" : "Transit & Flights",
+                          lang === "ms" ? "Transit" : "Transit",
                         Icon: TrainFront,
                       },
                       {
                         id: "SCHOLARSHIPS",
                         label:
-                          lang === "ms"
-                            ? "Biasiswa & Pinjaman"
-                            : "Scholarships & Loans",
+                          lang === "ms" ? "Biasiswa" : "Scholarships",
                         Icon: GraduationCap,
                       },
                       {
                         id: "TECH_LEARNING",
                         label:
-                          lang === "ms"
-                            ? "Teknologi & Ilmu"
-                            : "Tech & Learning",
+                          lang === "ms" ? "Teknologi" : "Tech",
                         Icon: Laptop,
                       },
                     ] as const
@@ -1777,7 +1754,7 @@ export default function BenefitsHubClient() {
                     >
                       <PhoneCall className="h-3.5 w-3.5" />
                       <span>
-                        {lang === "ms" ? "Kecemasan" : "Emergency Aid"} (
+                        {lang === "ms" ? "Kecemasan" : "Emergency"} (
                         {groupCounts.EMERGENCY})
                       </span>
                     </button>
@@ -1966,38 +1943,134 @@ export default function BenefitsHubClient() {
                       />
 
                       <div className="relative z-10">
-                        {/* Flush-Left Provider + Title */}
-                        <div className="min-w-0">
-                          <p className="truncate text-xs font-bold tracking-tight text-ink">
-                            {shortProvider}
-                          </p>
-                          <h3 className="mt-0.5 line-clamp-2 text-[11px] leading-snug text-ink-muted">
-                            {title}
-                          </h3>
+                        {/* Top Row: Agency + Verified Checkmark | Top-Right Bookmark */}
+                        <div className="flex items-start justify-between gap-2">
+                          <div className="min-w-0 flex-1">
+                            <div className="flex items-center gap-1.5">
+                              <p className="truncate text-sm font-bold tracking-tight text-ink">
+                                {shortProvider}
+                              </p>
+                              <span
+                                title={
+                                  benefit.status === "ACTIVE"
+                                    ? lang === "ms"
+                                      ? "Rasmi Disahkan"
+                                      : "Verified Official"
+                                    : getStatusLabel(benefit.status, lang)
+                                }
+                                className="inline-flex shrink-0 items-center text-[#020AFD] dark:text-[#6C8CFF]"
+                              >
+                                <BadgeCheck className="h-4 w-4 fill-[#020AFD]/15 dark:fill-[#4F6BFF]/25" />
+                              </span>
+                            </div>
+                            <h3 className="mt-0.5 line-clamp-1 text-xs text-ink-muted">
+                              {title}
+                            </h3>
+                          </div>
+
+                          <motion.button
+                            type="button"
+                            whileTap={{ scale: 0.84 }}
+                            onClick={(e) => {
+                              e.stopPropagation();
+                              toggleSlug(benefit.slug);
+                            }}
+                            aria-pressed={isSaved}
+                            aria-label={
+                              isSaved ? "Remove bookmark" : "Save benefit"
+                            }
+                            className={`inline-flex h-7 w-7 shrink-0 items-center justify-center rounded-lg transition cursor-pointer ${
+                              isSaved
+                                ? "bg-[#020AFD]/12 text-[#020AFD] dark:bg-[#4F6BFF]/22 dark:text-[#7E96FF]"
+                                : "text-ink-muted hover:bg-elevated/80 hover:text-ink"
+                            }`}
+                          >
+                            <motion.span
+                              key={isSaved ? "saved" : "unsaved"}
+                              initial={{ scale: 0.75 }}
+                              animate={{ scale: 1 }}
+                              transition={{
+                                type: "spring",
+                                stiffness: 520,
+                                damping: 20,
+                              }}
+                              className="flex items-center justify-center"
+                            >
+                              <Bookmark
+                                className={`h-4 w-4 ${
+                                  isSaved ? "fill-current" : ""
+                                }`}
+                              />
+                            </motion.span>
+                          </motion.button>
                         </div>
 
                         {/* Bold Value Highlight */}
-                        <p className="mt-3 line-clamp-2 text-[17px] font-bold leading-snug tracking-tight text-[#020AFD] dark:text-[#7E96FF]">
+                        <p className="mt-2.5 line-clamp-2 text-[17px] font-bold leading-snug tracking-tight text-[#020AFD] dark:text-[#7E96FF]">
                           {highlight}
                         </p>
+                      </div>
 
-                        {/* Verified + Match-Reason Chips + Deadline */}
-                        <div className="mt-3 flex flex-wrap items-center gap-1.5">
-                          <span className="inline-flex items-center gap-1 rounded-md bg-[#424E2D]/12 px-2 py-0.5 text-[10px] font-semibold text-[#424E2D] backdrop-blur-[2px] dark:bg-[#8B915C]/20 dark:text-[#CFD5A2]">
-                            <ShieldCheck className="h-3 w-3" />
+                      {/* Interactive Claim Status Pill when Bookmarked */}
+                      {isSaved && (
+                        <div className="relative z-10 mt-2.5">
+                          <button
+                            type="button"
+                            data-no-auto-tick="true"
+                            onClick={(e) => {
+                              e.stopPropagation();
+                              cycleClaimStatus(benefit.slug);
+                            }}
+                            title={
+                              lang === "ms"
+                                ? "Klik untuk tukar status tuntutan"
+                                : "Click to cycle claim status"
+                            }
+                            className={`inline-flex items-center gap-1.5 rounded-full border px-2.5 py-0.5 text-[11px] font-semibold transition cursor-pointer ${
+                              claimStatus === "CLAIMED"
+                                ? "border-emerald-500/40 bg-emerald-500/14 text-emerald-700 dark:text-emerald-300"
+                                : claimStatus === "APPLIED"
+                                  ? "border-amber-500/40 bg-amber-500/14 text-amber-800 dark:text-amber-300"
+                                  : "border-[#020AFD]/30 bg-[#020AFD]/10 text-[#020AFD] dark:border-[#4F6BFF]/35 dark:bg-[#4F6BFF]/16 dark:text-[#A5B8FF]"
+                            }`}
+                          >
+                            {claimStatus === "CLAIMED" ? (
+                              <CheckCircle2 className="h-3 w-3 shrink-0" />
+                            ) : claimStatus === "APPLIED" ? (
+                              <Clock className="h-3 w-3 shrink-0" />
+                            ) : (
+                              <Bookmark className="h-3 w-3 shrink-0 fill-current" />
+                            )}
                             <span>
-                              {benefit.status === "ACTIVE"
+                              {claimStatus === "CLAIMED"
                                 ? lang === "ms"
-                                  ? "Rasmi Disahkan"
-                                  : "Verified Official"
-                                : getStatusLabel(benefit.status, lang)}
+                                  ? "Dituntut"
+                                  : "Claimed"
+                                : claimStatus === "APPLIED"
+                                  ? lang === "ms"
+                                    ? "Dimohon"
+                                    : "Applied"
+                                  : lang === "ms"
+                                    ? "Disimpan"
+                                    : "Saved"}
                             </span>
-                          </span>
+                          </button>
+                        </div>
+                      )}
 
-                          {reasonTags.map((tag) => (
+                      {/* Clean Footer Row: Concise Tags Left | Sleek Inline Action Right */}
+                      <div className="relative z-10 mt-4 flex items-center justify-between gap-2 pt-1">
+                        <div className="flex min-w-0 flex-wrap items-center gap-1.5">
+                          {benefit.status !== "ACTIVE" && (
+                            <span className="inline-flex items-center rounded-md border border-line bg-elevated/80 px-2 py-0.5 text-[10px] font-semibold text-ink-secondary">
+                              {getStatusLabel(benefit.status, lang)}
+                            </span>
+                          )}
+
+                          {reasonTags.slice(0, 2).map((tag) => (
                             <span
                               key={tag}
-                              className="inline-flex items-center rounded-md border border-[#CFC2A4]/50 bg-[#CFC2A4]/25 px-2 py-0.5 text-[10px] font-medium text-[#4A4331] backdrop-blur-[2px] dark:border-[#CFC2A4]/20 dark:bg-[#CFC2A4]/12 dark:text-[#E5DBC4]"
+                              className="inline-flex items-center rounded-md border border-line bg-elevated/70 px-2 py-0.5 text-[10px] font-medium text-ink-secondary backdrop-blur-[2px]"
                             >
                               {tag}
                             </span>
@@ -2014,91 +2087,11 @@ export default function BenefitsHubClient() {
                             </span>
                           )}
                         </div>
-                      </div>
 
-                      {/* Interactive Claim Status Pill when Bookmarked */}
-                      {isSaved && (
-                        <div className="relative z-10 mt-3">
-                          <button
-                            type="button"
-                            data-no-auto-tick="true"
-                            onClick={(e) => {
-                              e.stopPropagation();
-                              cycleClaimStatus(benefit.slug);
-                            }}
-                            title={
-                              lang === "ms"
-                                ? "Klik untuk tukar status tuntutan"
-                                : "Click to cycle claim status"
-                            }
-                            className={`inline-flex items-center gap-1.5 rounded-full border px-2.5 py-1 text-[11px] font-semibold transition cursor-pointer ${
-                              claimStatus === "CLAIMED"
-                                ? "border-emerald-500/40 bg-emerald-500/14 text-emerald-700 dark:text-emerald-300"
-                                : claimStatus === "APPLIED"
-                                  ? "border-amber-500/40 bg-amber-500/14 text-amber-800 dark:text-amber-300"
-                                  : "border-indigo-500/30 bg-indigo-500/10 text-indigo-700 dark:text-indigo-300"
-                            }`}
-                          >
-                            {claimStatus === "CLAIMED" ? (
-                              <CheckCircle2 className="h-3.5 w-3.5 shrink-0" />
-                            ) : claimStatus === "APPLIED" ? (
-                              <Clock className="h-3.5 w-3.5 shrink-0" />
-                            ) : (
-                              <Bookmark className="h-3 w-3 shrink-0 fill-current" />
-                            )}
-                            <span>
-                              {claimStatus === "CLAIMED"
-                                ? lang === "ms"
-                                  ? "Dituntut (Claimed)"
-                                  : "Claimed"
-                                : claimStatus === "APPLIED"
-                                  ? lang === "ms"
-                                    ? "Mohon (Applied)"
-                                    : "Applied"
-                                  : lang === "ms"
-                                    ? "Disimpan (Saved)"
-                                    : "Saved"}
-                            </span>
-                          </button>
-                        </div>
-                      )}
-
-                      {/* Bottom Contextual CTA + Bookmark Button */}
-                      <div className="relative z-10 mt-4 flex items-center gap-2 pt-1">
-                        <span className="flex-1 rounded-xl border border-line bg-surface/85 py-2 text-center text-xs font-semibold text-ink backdrop-blur-xs transition group-hover:border-[#0B0E08] group-hover:bg-[#0B0E08] group-hover:text-white dark:bg-elevated/75 dark:group-hover:border-[#F4F4F2] dark:group-hover:bg-[#F4F4F2] dark:group-hover:text-[#0B0E08]">
-                          {ctaLabel}
+                        <span className="inline-flex shrink-0 items-center gap-1 text-xs font-semibold text-ink-secondary transition group-hover:text-[#020AFD] dark:group-hover:text-[#7E96FF]">
+                          <span>{ctaLabel}</span>
+                          <ArrowRight className="h-3.5 w-3.5 transition-transform duration-200 group-hover:translate-x-0.5" />
                         </span>
-                        <motion.button
-                          type="button"
-                          whileTap={{ scale: 0.84 }}
-                          onClick={(e) => {
-                            e.stopPropagation();
-                            toggleSlug(benefit.slug);
-                          }}
-                          aria-pressed={isSaved}
-                          aria-label={
-                            isSaved ? "Remove bookmark" : "Save benefit"
-                          }
-                          className={`inline-flex h-8 w-8 shrink-0 items-center justify-center rounded-xl border backdrop-blur-xs transition cursor-pointer ${
-                            isSaved
-                              ? "border-indigo-500/40 bg-indigo-500/15 text-indigo-600 dark:text-indigo-400"
-                              : "border-line bg-surface/85 text-ink-secondary hover:border-line-strong hover:text-ink dark:bg-elevated/75"
-                          }`}
-                        >
-                          <motion.span
-                            key={isSaved ? "saved" : "unsaved"}
-                            initial={{ scale: 0.75 }}
-                            animate={{ scale: 1 }}
-                            transition={{ type: "spring", stiffness: 520, damping: 20 }}
-                            className="flex items-center justify-center"
-                          >
-                            <Bookmark
-                              className={`h-3.5 w-3.5 ${
-                                isSaved ? "fill-current" : ""
-                              }`}
-                            />
-                          </motion.span>
-                        </motion.button>
                       </div>
                     </motion.article>
                   );
@@ -2159,6 +2152,7 @@ export default function BenefitsHubClient() {
         profile={profile}
         personas={PERSONAS}
         lang={lang}
+        matchCount={benefits.length}
         onUpdateField={updateField}
         onApplyPersona={applyPersona}
       />
