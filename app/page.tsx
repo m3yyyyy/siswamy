@@ -1,12 +1,12 @@
 import type { Metadata } from "next";
-import BenefitsHubClient from "@/components/BenefitsHubClient";
+import MainHubGateway from "@/components/MainHubGateway";
 
 export const metadata: Metadata = {
-  title: "SiswaMY Benefits Hub — Malaysian Student Grants, Zakat & Perks",
+  title: "SiswaMY — Malaysian Student Benefits, Grants & Free Certifications",
   description:
-    "Discover federal aid, all 14 state IPT grants, Zakat education schemes, transit passes and .edu.my student perks across Malaysia.",
+    "Choose your track: match Malaysian student grants, Zakat & transit subsidies by state corridor, or explore 25+ free & sponsored industry certifications.",
 };
 
 export default function HomePage() {
-  return <BenefitsHubClient />;
+  return <MainHubGateway />;
 }

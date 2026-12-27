@@ -335,7 +335,7 @@ const QUICK_SEARCH_CHIPS: Array<{
   { label: "MyRapid", query: "Rapid" },
   { label: "MAIK Kelantan", query: "MAIK" },
   { label: "Tech Perks", group: "TECH_LEARNING" },
-  { label: "Free Certs", group: "CERTIFICATIONS" },
+  { label: "Zakat", query: "Zakat" },
 ];
 
 const EAST_MALAYSIA = new Set<MalaysianState>(["SBH", "SWK", "WPLB"]);
@@ -583,6 +583,21 @@ function useSavedSlugs() {
 
 export default function BenefitsHubClient() {
   const [lang, setLang] = useState<"en" | "ms">("en");
+  useEffect(() => {
+    try {
+      const saved = localStorage.getItem("siswamy_lang_v1");
+      if (saved === "ms" || saved === "en") setLang(saved);
+    } catch {
+      // Ignore
+    }
+  }, []);
+  useEffect(() => {
+    try {
+      localStorage.setItem("siswamy_lang_v1", lang);
+    } catch {
+      // Ignore
+    }
+  }, [lang]);
   const [activeView, setActiveView] = useState<"matches" | "checklist" | "saved">(
     "matches"
   );
@@ -883,7 +898,7 @@ export default function BenefitsHubClient() {
     params.set("tier", profile.income_tier);
     const tabVal = GROUP_TO_TAB_PARAM[selectedGroup];
     if (tabVal) params.set("tab", tabVal);
-    return `https://siswamy.vercel.app/?${params.toString()}`;
+    return `https://siswamy.vercel.app/benefits?${params.toString()}`;
   }, [profile.home_state, profile.campus_state, profile.income_tier, selectedGroup]);
 
   const certFacultyCounts = useMemo(() => {
@@ -995,27 +1010,42 @@ export default function BenefitsHubClient() {
       {/* #1 Full-Width Editorial Navbar with Centered Corridor Bar */}
       <header className="glass-panel sticky top-0 z-30 border-x-0 border-t-0">
         <div className="flex w-full items-center justify-between gap-3 px-4 py-2.5 sm:px-6">
-          {/* Left: Brand */}
-          <div className="flex min-w-0 shrink-0 items-center gap-2.5">
-            <div className="flex h-9 w-9 shrink-0 items-center justify-center rounded-xl bg-[#020AFD] text-white shadow-xs dark:bg-[#4F6BFF]">
-              <GraduationCap className="h-5 w-5" />
-            </div>
-            <div className="min-w-0 overflow-hidden">
-              <div className="flex items-center gap-2">
-                <span className="truncate text-base font-bold tracking-tight text-ink">
+          {/* Left: Brand Link to Main Hub + Pillar Switcher */}
+          <div className="flex min-w-0 shrink-0 items-center gap-3">
+            <Link
+              href="/"
+              className="flex min-w-0 shrink-0 items-center gap-2.5 transition hover:opacity-90"
+            >
+              <div className="flex h-9 w-9 shrink-0 items-center justify-center rounded-xl bg-[#020AFD] text-white shadow-xs dark:bg-[#4F6BFF]">
+                <GraduationCap className="h-5 w-5" />
+              </div>
+              <div className="min-w-0 overflow-hidden">
+                <span className="block truncate text-base font-bold tracking-tight text-ink">
                   SiswaMY
                 </span>
-                <span className="hidden rounded-full bg-[#424E2D]/12 px-2 py-0.5 text-[10px] font-semibold text-[#424E2D] dark:bg-[#8B915C]/20 dark:text-[#CFD5A2] sm:inline-block lg:hidden">
-                  {totalCatalog || 83}{" "}
-                  {lang === "ms" ? "Skim" : "Schemes"}
-                </span>
+                <p className="hidden truncate text-[11px] text-ink-muted xl:block">
+                  {lang === "ms"
+                    ? "Bantuan & Peta Koridor"
+                    : "Student Benefits Hub"}
+                </p>
               </div>
-              <p className="hidden truncate text-[11px] text-ink-muted sm:block">
-                {lang === "ms"
-                  ? "Hub Bantuan & Sijil Pelajar Malaysia"
-                  : "Malaysian Student Benefits Hub"}
-              </p>
-            </div>
+            </Link>
+
+            <nav
+              aria-label="Workspace switcher"
+              className="hidden items-center rounded-full border border-line bg-elevated/85 p-0.5 text-[11px] font-semibold shadow-2xs sm:inline-flex"
+            >
+              <span className="rounded-full bg-[#020AFD] px-2.5 py-1 text-white shadow-xs dark:bg-[#4F6BFF]">
+                {lang === "ms" ? "Bantuan" : "Benefits"}
+              </span>
+              <Link
+                href="/certs"
+                onClick={() => playUiSound("switch")}
+                className="rounded-full px-2.5 py-1 text-ink-muted transition hover:text-ink"
+              >
+                {lang === "ms" ? "Sijil" : "Certs"}
+              </Link>
+            </nav>
           </div>
 
           {/* Center (Desktop lg+): Centered Inline Corridor Pill */}
@@ -1116,6 +1146,16 @@ export default function BenefitsHubClient() {
 
           {/* Right Controls */}
           <div className="flex shrink-0 items-center gap-2">
+            {/* Compact mobile switch to Certs Hub */}
+            <Link
+              href="/certs"
+              onClick={() => playUiSound("switch")}
+              className="inline-flex h-8 items-center gap-1 rounded-full border border-line bg-surface px-2.5 text-[11px] font-bold text-[#020AFD] shadow-2xs dark:text-[#7E96FF] sm:hidden"
+            >
+              <Award className="h-3.5 w-3.5" />
+              <span>{lang === "ms" ? "Sijil" : "Certs"}</span>
+            </Link>
+
             {/* Compact single-tap EN/BM on mobile */}
             <button
               type="button"
@@ -1473,8 +1513,8 @@ export default function BenefitsHubClient() {
                       ? "Bantuan Disimpan & Tuntutan"
                       : "Saved Benefits & Claim Tracker"
                     : lang === "ms"
-                      ? "Teroka Bantuan & Sijil"
-                      : "Explore Benefits & Certs"}
+                      ? "Teroka Bantuan Pelajar"
+                      : "Explore Student Benefits"}
               </h1>
 
               <div className="flex items-center gap-2">
@@ -1517,8 +1557,8 @@ export default function BenefitsHubClient() {
               }}
               placeholder={
                 lang === "ms"
-                  ? `Cari ${totalCatalog || 83} bantuan, geran, zakat atau subsidi...`
-                  : `Search ${totalCatalog || 83} benefits, grants, subsidies...`
+                  ? "Cari bantuan negeri, zakat IPT, geran, pengangkutan atau biasiswa..."
+                  : "Search state grants, Zakat, FlySiswa, transit passes or scholarships..."
               }
               className="w-full bg-transparent text-sm text-ink placeholder:text-ink-muted focus:outline-none"
             />
