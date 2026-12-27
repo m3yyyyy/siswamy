@@ -5,14 +5,12 @@ import { useEffect, useMemo, useState, useSyncExternalStore } from "react";
 import { motion } from "motion/react";
 import {
   AlertTriangle,
-  ArrowLeft,
   ArrowRight,
   Award,
   BadgeCheck,
   Bookmark,
   CalendarClock,
   CheckCircle2,
-  Compass,
   GraduationCap,
   Loader2,
   Search,
@@ -21,7 +19,7 @@ import {
   Sparkles,
   X,
 } from "lucide-react";
-import { AgencyLogoWatermark } from "@/components/AgencyLogo";
+import { CertLogoTile } from "@/components/AgencyLogo";
 import BenefitDetailDrawer from "@/components/BenefitDetailDrawer";
 import { isClosingOrUpcoming } from "@/components/QuickSummaryCard";
 import ReportBenefitModal from "@/components/ReportBenefitModal";
@@ -374,14 +372,14 @@ export default function CertsHubClient() {
             href="/"
             className="flex min-w-0 shrink-0 items-center gap-2.5 transition hover:opacity-90"
           >
-            <div className="flex h-9 w-9 shrink-0 items-center justify-center rounded-xl bg-[#020AFD] text-white shadow-xs dark:bg-[#4F6BFF]">
-              <GraduationCap className="h-5 w-5" />
+            <div className="flex h-8 w-8 shrink-0 items-center justify-center rounded-xl bg-[#020AFD] text-white shadow-xs dark:bg-[#4F6BFF]">
+              <GraduationCap className="h-4 w-4" />
             </div>
-            <div className="min-w-0 overflow-hidden">
+            <div className="min-w-0 overflow-hidden leading-tight">
               <span className="block truncate text-base font-bold tracking-tight text-ink">
                 SiswaMY
               </span>
-              <p className="hidden truncate text-[11px] text-ink-muted sm:block">
+              <p className="hidden truncate text-[10px] font-medium text-ink-muted sm:block">
                 {lang === "ms"
                   ? "Direktori Sijil & Kemahiran Pelajar"
                   : "Student Certifications Directory"}
@@ -389,30 +387,12 @@ export default function CertsHubClient() {
             </div>
           </Link>
 
-          {/* Center: Clean Pillar Switcher */}
-          <nav
-            aria-label="Workspace switcher"
-            className="flex items-center rounded-full border border-line bg-elevated/85 p-0.5 text-xs font-semibold shadow-2xs"
-          >
-            <Link
-              href="/benefits"
-              onClick={() => playUiSound("switch")}
-              className="inline-flex items-center gap-1.5 rounded-full px-3 py-1.5 text-ink-muted transition hover:text-ink"
-            >
-              <Compass className="h-3.5 w-3.5" />
-              <span>{lang === "ms" ? "Bantuan" : "Benefits"}</span>
-            </Link>
-            <span className="inline-flex items-center gap-1.5 rounded-full bg-[#020AFD] px-3 py-1.5 text-white shadow-xs dark:bg-[#4F6BFF]">
-              <Award className="h-3.5 w-3.5" />
-              <span>{lang === "ms" ? "Sijil" : "Certs"}</span>
-            </span>
-          </nav>
-
-          {/* Right Controls */}
-          <div className="hidden xl:flex">
+          {/* Center: Single Unified 4-Tab Switcher */}
+          <div className="hidden md:flex">
             <WorkspaceNavSwitcher active="certs" lang={lang} />
           </div>
 
+          {/* Right Controls */}
           <div className="flex shrink-0 items-center gap-2">
             <button
               type="button"
@@ -461,12 +441,17 @@ export default function CertsHubClient() {
               rel="noopener noreferrer"
               title="@siswamy_reminders_bot"
               aria-label="Telegram reminder bot"
-              className="hidden h-8 items-center justify-center gap-1.5 rounded-full border border-line bg-surface px-2.5 text-xs font-medium text-ink-secondary shadow-2xs transition hover:border-[#020AFD]/40 hover:text-ink md:inline-flex"
+              className="hidden h-8 items-center justify-center gap-1.5 rounded-full border border-line bg-surface px-3 text-xs font-medium text-ink-secondary shadow-2xs transition hover:border-[#020AFD]/40 hover:text-ink lg:inline-flex"
             >
               <Send className="h-3.5 w-3.5 text-[#020AFD] dark:text-[#7E96FF]" />
-              <span className="hidden xl:inline">@siswamy_reminders_bot</span>
+              <span>@siswamy_reminders_bot</span>
             </a>
           </div>
+        </div>
+
+        {/* Mobile Workspace Switcher Strip */}
+        <div className="flex justify-center border-t border-line/70 px-4 py-2 md:hidden">
+          <WorkspaceNavSwitcher active="certs" lang={lang} />
         </div>
       </header>
 
@@ -476,13 +461,6 @@ export default function CertsHubClient() {
         <div className="flex flex-col gap-4 border-b border-line pb-6 lg:flex-row lg:items-end lg:justify-between">
           <div className="max-w-2xl">
             <div className="flex items-center gap-2">
-              <Link
-                href="/"
-                className="inline-flex items-center gap-1 rounded-full border border-line bg-surface px-2.5 py-0.5 text-[11px] font-semibold text-ink-secondary transition hover:border-line-strong hover:text-ink"
-              >
-                <ArrowLeft className="h-3 w-3" />
-                <span>{lang === "ms" ? "Utama" : "Home"}</span>
-              </Link>
               <span className="inline-flex items-center gap-1 rounded-full bg-[#424E2D]/12 px-2.5 py-0.5 text-[11px] font-semibold text-[#424E2D] dark:bg-[#8B915C]/22 dark:text-[#CFD5A2]">
                 <Sparkles className="h-3 w-3" />
                 <span>
@@ -694,36 +672,50 @@ export default function CertsHubClient() {
                       ease: [0.16, 1, 0.3, 1],
                     }}
                     onClick={() => setSelectedBenefit(cert)}
-                    className="group relative flex cursor-pointer flex-col justify-between overflow-hidden rounded-2xl border border-line bg-surface p-4 shadow-2xs transition hover:-translate-y-0.5 hover:border-[#020AFD]/45 hover:shadow-md"
+                    className="group relative flex cursor-pointer flex-col justify-between overflow-hidden rounded-2xl border border-line bg-surface shadow-2xs transition hover:-translate-y-0.5 hover:border-[#020AFD]/45 hover:shadow-md"
                   >
-                    <AgencyLogoWatermark
-                      slug={cert.slug}
-                      providerName={cert.provider_name}
-                    />
+                    {/* Upper Credential Body */}
+                    <div className="p-4 pb-3.5">
+                      {/* Top Row: Frosted Brand Tile + Access Status Dot + Bookmark */}
+                      <div className="flex items-start justify-between gap-2.5">
+                        <div className="flex items-center gap-2.5">
+                          <CertLogoTile
+                            slug={cert.slug}
+                            providerName={cert.provider_name}
+                          />
 
-                    <div className="relative z-10">
-                      <div className="flex items-start justify-between gap-2">
-                        <div className="min-w-0 flex-1">
-                          <div className="flex items-center gap-1.5">
-                            <p className="truncate text-sm font-bold tracking-tight text-ink">
-                              {cert.provider_name}
-                            </p>
+                          <span
+                            className={`inline-flex items-center gap-1.5 rounded-full px-2.5 py-0.5 text-[10px] font-semibold ${
+                              access === "SPONSORED"
+                                ? "bg-[#020AFD]/10 text-[#020AFD] dark:bg-[#4F6BFF]/20 dark:text-[#A5B8FF]"
+                                : access === "DISCOUNT"
+                                  ? "bg-amber-500/14 text-amber-700 dark:text-amber-300"
+                                  : "bg-emerald-500/14 text-emerald-700 dark:text-emerald-300"
+                            }`}
+                          >
                             <span
-                              title={
-                                cert.status === "ACTIVE"
+                              className={`h-1.5 w-1.5 rounded-full ${
+                                access === "SPONSORED"
+                                  ? "bg-[#020AFD] dark:bg-[#6C8CFF]"
+                                  : access === "DISCOUNT"
+                                    ? "bg-amber-500"
+                                    : "bg-emerald-500"
+                              }`}
+                            />
+                            <span>
+                              {access === "SPONSORED"
+                                ? lang === "ms"
+                                  ? "Tajaan"
+                                  : "Sponsored"
+                                : access === "DISCOUNT"
                                   ? lang === "ms"
-                                    ? "Rasmi Disahkan"
-                                    : "Verified Official"
-                                  : getStatusLabel(cert.status, lang)
-                              }
-                              className="inline-flex shrink-0 items-center text-[#020AFD] dark:text-[#6C8CFF]"
-                            >
-                              <BadgeCheck className="h-4 w-4 fill-[#020AFD]/15 dark:fill-[#4F6BFF]/25" />
+                                    ? "Diskaun"
+                                    : "Discount"
+                                  : lang === "ms"
+                                    ? "100% Percuma"
+                                    : "100% Free"}
                             </span>
-                          </div>
-                          <h3 className="mt-0.5 line-clamp-1 text-xs text-ink-muted">
-                            {title}
-                          </h3>
+                          </span>
                         </div>
 
                         <motion.button
@@ -747,74 +739,107 @@ export default function CertsHubClient() {
                         </motion.button>
                       </div>
 
-                      <p className="mt-2.5 line-clamp-2 text-[17px] font-bold leading-snug tracking-tight text-[#020AFD] dark:text-[#7E96FF]">
+                      {/* Provider + Verified Check + 1-Line Title */}
+                      <div className="mt-3.5">
+                        <div className="flex items-center gap-1.5">
+                          <p className="truncate text-sm font-bold tracking-tight text-ink">
+                            {cert.provider_name}
+                          </p>
+                          <span
+                            title={
+                              cert.status === "ACTIVE"
+                                ? lang === "ms"
+                                  ? "Rasmi Disahkan"
+                                  : "Verified Official"
+                                : getStatusLabel(cert.status, lang)
+                            }
+                            className="inline-flex shrink-0 items-center text-[#020AFD] dark:text-[#6C8CFF]"
+                          >
+                            <BadgeCheck className="h-4 w-4 fill-[#020AFD]/15 dark:fill-[#4F6BFF]/25" />
+                          </span>
+                        </div>
+                        <h3 className="mt-0.5 line-clamp-1 text-xs text-ink-muted">
+                          {title}
+                        </h3>
+                      </div>
+
+                      {/* Prominent Cobalt Perk Headline */}
+                      <p className="mt-2.5 line-clamp-2 text-[16px] font-bold leading-snug tracking-tight text-[#020AFD] dark:text-[#7E96FF]">
                         {highlight}
                       </p>
+
+                      {isSaved && (
+                        <div className="mt-2.5">
+                          <button
+                            type="button"
+                            data-no-auto-tick="true"
+                            onClick={(e) => {
+                              e.stopPropagation();
+                              cycleClaimStatus(cert.slug);
+                            }}
+                            className={`inline-flex items-center gap-1.5 rounded-full border px-2.5 py-0.5 text-[11px] font-semibold transition cursor-pointer ${
+                              claimStatus === "CLAIMED"
+                                ? "border-emerald-500/40 bg-emerald-500/15 text-emerald-700 dark:text-emerald-300"
+                                : claimStatus === "APPLIED"
+                                  ? "border-amber-500/40 bg-amber-500/15 text-amber-700 dark:text-amber-300"
+                                  : "border-[#020AFD]/30 bg-[#020AFD]/10 text-[#020AFD] dark:border-[#4F6BFF]/35 dark:bg-[#4F6BFF]/16 dark:text-[#A5B8FF]"
+                            }`}
+                          >
+                            <CheckCircle2 className="h-3 w-3" />
+                            <span>
+                              {claimStatus === "CLAIMED"
+                                ? lang === "ms"
+                                  ? "Dituntut"
+                                  : "Claimed"
+                                : claimStatus === "APPLIED"
+                                  ? lang === "ms"
+                                    ? "Dimohon"
+                                    : "Applied"
+                                  : lang === "ms"
+                                    ? "Disimpan"
+                                    : "Saved"}
+                            </span>
+                          </button>
+                        </div>
+                      )}
                     </div>
 
-                    {isSaved && (
-                      <div className="relative z-10 mt-2.5">
-                        <button
-                          type="button"
-                          data-no-auto-tick="true"
-                          onClick={(e) => {
-                            e.stopPropagation();
-                            cycleClaimStatus(cert.slug);
-                          }}
-                          className={`inline-flex items-center gap-1.5 rounded-full border px-2.5 py-0.5 text-[11px] font-semibold transition cursor-pointer ${
-                            claimStatus === "CLAIMED"
-                              ? "border-emerald-500/40 bg-emerald-500/15 text-emerald-700 dark:text-emerald-300"
-                              : claimStatus === "APPLIED"
-                                ? "border-amber-500/40 bg-amber-500/15 text-amber-700 dark:text-amber-300"
-                                : "border-[#020AFD]/30 bg-[#020AFD]/10 text-[#020AFD] dark:border-[#4F6BFF]/35 dark:bg-[#4F6BFF]/16 dark:text-[#A5B8FF]"
-                          }`}
-                        >
-                          <CheckCircle2 className="h-3 w-3" />
-                          <span>
-                            {claimStatus === "CLAIMED"
-                              ? lang === "ms"
-                                ? "Dituntut"
-                                : "Claimed"
-                              : claimStatus === "APPLIED"
-                                ? lang === "ms"
-                                  ? "Dimohon"
-                                  : "Applied"
-                                : lang === "ms"
-                                  ? "Disimpan"
-                                  : "Saved"}
+                    {/* Dashed Ticket Perforation + Voucher Stub Footer */}
+                    <div className="relative border-t border-dashed border-line/90 bg-elevated/30 px-4 py-3">
+                      <span
+                        aria-hidden="true"
+                        className="pointer-events-none absolute -left-2 -top-2 h-4 w-4 rounded-full border border-line bg-canvas"
+                      />
+                      <span
+                        aria-hidden="true"
+                        className="pointer-events-none absolute -right-2 -top-2 h-4 w-4 rounded-full border border-line bg-canvas"
+                      />
+
+                      <div className="flex items-center justify-between gap-2">
+                        <div className="flex min-w-0 flex-wrap items-center gap-1.5">
+                          <span className="inline-flex items-center rounded-md border border-line bg-surface/85 px-2 py-0.5 text-[10px] font-medium text-ink-secondary">
+                            {getFacultyLabel(facId, lang)}
                           </span>
-                        </button>
-                      </div>
-                    )}
 
-                    <div className="relative z-10 mt-4 flex items-center justify-between gap-2 pt-1">
-                      <div className="flex min-w-0 flex-wrap items-center gap-1.5">
-                        <span className="inline-flex items-center rounded-md border border-line bg-elevated/70 px-2 py-0.5 text-[10px] font-medium text-ink-secondary backdrop-blur-[2px]">
-                          {getFacultyLabel(facId, lang)}
-                        </span>
-
-                        {access === "SPONSORED" && (
-                          <span className="inline-flex items-center rounded-md bg-[#020AFD]/10 px-2 py-0.5 text-[10px] font-semibold text-[#020AFD] dark:bg-[#4F6BFF]/20 dark:text-[#A5B8FF]">
-                            {lang === "ms" ? "Tajaan" : "Sponsored"}
-                          </span>
-                        )}
-
-                        {windowBadge.match && (
-                          <span className="inline-flex items-center gap-1 rounded-md bg-amber-100/95 px-2 py-0.5 text-[10px] font-semibold text-amber-800 backdrop-blur-[2px] dark:bg-amber-500/20 dark:text-amber-300">
-                            <CalendarClock className="h-3 w-3" />
-                            <span>
-                              {lang === "ms"
-                                ? windowBadge.labelMs
-                                : windowBadge.labelEn}
+                          {windowBadge.match && (
+                            <span className="inline-flex items-center gap-1 rounded-md bg-amber-100/95 px-2 py-0.5 text-[10px] font-semibold text-amber-800 dark:bg-amber-500/20 dark:text-amber-300">
+                              <CalendarClock className="h-3 w-3" />
+                              <span>
+                                {lang === "ms"
+                                  ? windowBadge.labelMs
+                                  : windowBadge.labelEn}
+                              </span>
                             </span>
-                          </span>
-                        )}
-                      </div>
+                          )}
+                        </div>
 
-                      <span className="inline-flex shrink-0 items-center gap-1 text-xs font-semibold text-ink-secondary transition group-hover:text-[#020AFD] dark:group-hover:text-[#7E96FF]">
-                        <span>{lang === "ms" ? "Lihat Sijil" : "View Cert"}</span>
-                        <ArrowRight className="h-3.5 w-3.5 transition-transform duration-200 group-hover:translate-x-0.5" />
-                      </span>
+                        <span className="inline-flex shrink-0 items-center gap-1 text-xs font-semibold text-ink-secondary transition group-hover:text-[#020AFD] dark:group-hover:text-[#7E96FF]">
+                          <span>
+                            {lang === "ms" ? "Lihat Sijil" : "View Cert"}
+                          </span>
+                          <ArrowRight className="h-3.5 w-3.5 transition-transform duration-200 group-hover:translate-x-0.5" />
+                        </span>
+                      </div>
                     </div>
                   </motion.article>
                 );

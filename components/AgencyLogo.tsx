@@ -175,3 +175,60 @@ export function AgencyLogoWatermark({
     </div>
   );
 }
+
+
+export function CertLogoTile({
+  slug,
+  providerName,
+}: {
+  slug: string;
+  providerName: string;
+}) {
+  const [state, setState] = useState<{
+    slug: string;
+    stage: "png" | "svg" | "initials";
+  }>({
+    slug,
+    stage: "png",
+  });
+
+  const stage = state.slug === slug ? state.stage : "png";
+  const darkInvert =
+    /aws|mongodb|micpa|freecodecamp|cfa|wipo|forage|unity|yayasan-peneraju|nida/i.test(
+      slug
+    );
+
+  if (stage === "initials") {
+    return (
+      <span className="flex h-10 w-10 shrink-0 items-center justify-center rounded-xl border border-line bg-elevated/90 font-mono text-[11px] font-bold tracking-tight text-ink dark:border-white/10 dark:bg-[#171C26]">
+        {getInitials(providerName)}
+      </span>
+    );
+  }
+
+  const ext = stage === "png" ? "png" : "svg";
+
+  return (
+    <span className="flex h-10 w-10 shrink-0 items-center justify-center overflow-hidden rounded-xl border border-line bg-white/95 p-1.5 shadow-2xs dark:border-white/10 dark:bg-[#171C26]">
+      {/* eslint-disable-next-line @next/next/no-img-element */}
+      <img
+        src={`/logos/${slug}.${ext}`}
+        alt={providerName}
+        width={28}
+        height={28}
+        loading="lazy"
+        onError={() =>
+          setState({
+            slug,
+            stage: stage === "png" ? "svg" : "initials",
+          })
+        }
+        className={`h-full w-full object-contain ${
+          darkInvert
+            ? "dark:invert dark:hue-rotate-180 dark:brightness-110"
+            : "dark:brightness-110"
+        }`}
+      />
+    </span>
+  );
+}

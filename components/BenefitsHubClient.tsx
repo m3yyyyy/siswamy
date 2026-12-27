@@ -1033,22 +1033,6 @@ export default function BenefitsHubClient() {
                 </p>
               </div>
             </Link>
-
-            <nav
-              aria-label="Workspace switcher"
-              className="hidden items-center rounded-full border border-line bg-elevated/85 p-0.5 text-[11px] font-semibold shadow-2xs sm:inline-flex"
-            >
-              <span className="rounded-full bg-[#020AFD] px-2.5 py-1 text-white shadow-xs dark:bg-[#4F6BFF]">
-                {lang === "ms" ? "Bantuan" : "Benefits"}
-              </span>
-              <Link
-                href="/certs"
-                onClick={() => playUiSound("switch")}
-                className="rounded-full px-2.5 py-1 text-ink-muted transition hover:text-ink"
-              >
-                {lang === "ms" ? "Sijil" : "Certs"}
-              </Link>
-            </nav>
           </div>
 
           {/* Center (Desktop lg+): Centered Inline Corridor Pill */}
@@ -1239,6 +1223,10 @@ export default function BenefitsHubClient() {
               <UserRound className="h-4 w-4 text-[#020AFD] dark:text-[#7E96FF]" />
             </button>
           </div>
+        </div>
+      
+        <div className="flex justify-center border-t border-line/70 px-4 py-2 xl:hidden">
+          <WorkspaceNavSwitcher active="benefits" lang={lang} />
         </div>
       </header>
 
