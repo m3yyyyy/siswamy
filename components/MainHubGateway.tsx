@@ -1,16 +1,17 @@
 "use client";
 
 import Link from "next/link";
-import { useRouter } from "next/navigation";
-import { useEffect, useState } from "react";
+import { usePathname, useRouter } from "next/navigation";
+import { useEffect, useMemo, useRef, useState } from "react";
 import { motion } from "motion/react";
-import {
-  ArrowRight,
-  GraduationCap,
-  Send,
-} from "lucide-react";
+import { ArrowRight, GraduationCap, Send } from "lucide-react";
 import SoundToggle from "@/components/SoundToggle";
 import { ThemeToggle } from "@/components/ThemeProvider";
+import {
+  MALAYSIA_STATE_GEOMETRIES,
+  NEIGHBOR_LAND_PATHS,
+  STATE_GEOMETRY_MAP,
+} from "@/lib/benefits/malaysiaMapPaths";
 import { playUiSound } from "@/lib/ui/sound";
 
 const LANG_STORAGE_KEY = "siswamy_lang_v1";
@@ -23,40 +24,115 @@ const FLOATING_CERT_LOGOS: Array<{
   {
     "name": "AWS",
     "src": "/logos/aws-student-rewards-builder-center.svg",
-    "pos": "top-[16%] left-[14%]"
+    "pos": "top-[15%] left-[12%]"
   },
   {
     "name": "Oracle",
     "src": "/logos/oracle-oci-ai-free-certifications.svg",
-    "pos": "top-[11%] left-[47%]"
+    "pos": "top-[10%] left-[47%]"
   },
   {
     "name": "Microsoft",
     "src": "/logos/microsoft-applied-skills-academic-certs.png",
-    "pos": "top-[18%] right-[12%]"
+    "pos": "top-[17%] right-[11%]"
   },
   {
     "name": "ACCA",
     "src": "/logos/acca-accelerate-malaysia.svg",
-    "pos": "bottom-[15%] left-[15%]"
+    "pos": "bottom-[14%] left-[14%]"
   },
   {
     "name": "Google",
     "src": "/logos/google-career-certificates-gemilang-my.png",
-    "pos": "bottom-[14%] right-[14%]"
+    "pos": "bottom-[13%] right-[13%]"
   },
   {
     "name": "CFA",
     "src": "/logos/cfa-program-student-access-scholarships.png",
-    "pos": "bottom-[28%] right-[8%] hidden xl:flex"
+    "pos": "bottom-[27%] right-[7%] hidden xl:flex"
   }
 ];
 
 export default function MainHubGateway() {
   const router = useRouter();
+  const pathname = usePathname();
   const [lang, setLang] = useState<"en" | "ms">("en");
   const [hovered, setHovered] = useState<"benefits" | "certs" | null>(null);
   const [entering, setEntering] = useState<"benefits" | "certs" | null>(null);
+  const navTimerRef = useRef<number | null>(null);
+  const resetTimerRef = useRef<number | null>(null);
+
+  // Build accurate framing around Peninsular Malaysia + Western Borneo from real state paths
+  const mapBackdrop = useMemo(() => {
+    const ktn = STATE_GEOMETRY_MAP.KTN;
+    const sgr = STATE_GEOMETRY_MAP.SGR;
+    const pls = STATE_GEOMETRY_MAP.PLS;
+    const jhr = STATE_GEOMETRY_MAP.JHR;
+
+    const penMinX = Math.min(pls.labelX, sgr.labelX, ktn.labelX, jhr.labelX);
+    const penMaxX = Math.max(pls.labelX, sgr.labelX, ktn.labelX, jhr.labelX);
+    const penMinY = Math.min(pls.labelY, sgr.labelY, ktn.labelY, jhr.labelY);
+    const penMaxY = Math.max(pls.labelY, sgr.labelY, ktn.labelY, jhr.labelY);
+
+    const penW = Math.max(120, penMaxX - penMinX);
+    const penH = Math.max(160, penMaxY - penMinY);
+
+    // Frame Peninsular Malaysia cleanly on the left flank so centered copy stays crisp
+    const vx = penMinX - penW * 0.42;
+    const vy = penMinY - penH * 0.46;
+    const vw = penW * 3.65;
+    const vh = penH * 2.1;
+
+    const dx = sgr.labelX - ktn.labelX;
+    const dy = sgr.labelY - ktn.labelY;
+    const dist = Math.hypot(dx, dy);
+    const mx = (ktn.labelX + sgr.labelX) / 2;
+    const my = (ktn.labelY + sgr.labelY) / 2;
+    // Gentle westward bow across the Peninsular corridor
+    const cx = mx - dist * 0.24;
+    const cy = my - dist * 0.06;
+
+    const arcPath = `M ${ktn.labelX} ${ktn.labelY} Q ${cx} ${cy} ${sgr.labelX} ${sgr.labelY}`;
+    const strokeBase = Math.max(0.8, vw * 0.0022);
+
+    return {
+      viewBox: `${vx} ${vy} ${vw} ${vh}`,
+      ktn,
+      sgr,
+      arcPath,
+      strokeBase,
+      vw,
+    };
+  }, []);
+
+  // Always reset split state cleanly on route return, browser Back (bfcache), or tab restore
+  useEffect(() => {
+    setEntering(null);
+    setHovered(null);
+
+    const resetSplit = () => {
+      if (navTimerRef.current) window.clearTimeout(navTimerRef.current);
+      if (resetTimerRef.current) window.clearTimeout(resetTimerRef.current);
+      setEntering(null);
+      setHovered(null);
+    };
+
+    const onVisibility = () => {
+      if (document.visibilityState === "visible") resetSplit();
+    };
+
+    window.addEventListener("pageshow", resetSplit);
+    window.addEventListener("popstate", resetSplit);
+    document.addEventListener("visibilitychange", onVisibility);
+
+    return () => {
+      if (navTimerRef.current) window.clearTimeout(navTimerRef.current);
+      if (resetTimerRef.current) window.clearTimeout(resetTimerRef.current);
+      window.removeEventListener("pageshow", resetSplit);
+      window.removeEventListener("popstate", resetSplit);
+      document.removeEventListener("visibilitychange", onVisibility);
+    };
+  }, [pathname]);
 
   useEffect(() => {
     router.prefetch("/benefits");
@@ -101,40 +177,50 @@ export default function MainHubGateway() {
     if (entering) return;
     playUiSound("tick");
     setEntering(target);
+    const href = target === "benefits" ? "/benefits" : "/certs";
     const reduced =
       typeof window !== "undefined" &&
       window.matchMedia("(prefers-reduced-motion: reduce)").matches;
-    const href = target === "benefits" ? "/benefits" : "/certs";
+
     if (reduced) {
       router.push(href);
       return;
     }
-    window.setTimeout(() => {
+
+    navTimerRef.current = window.setTimeout(() => {
       router.push(href);
-    }, 170);
+    }, 150);
+
+    // Safety net so returning via browser cache can never remain stuck
+    resetTimerRef.current = window.setTimeout(() => {
+      setEntering(null);
+      setHovered(null);
+    }, 900);
   }
 
-  const leftFlexClass =
+  const leftPaneClass =
     entering === "benefits"
-      ? "md:flex-[3.2]"
+      ? "md:flex-[1.55] opacity-100"
       : entering === "certs"
-        ? "md:flex-[0.25] opacity-0"
+        ? "md:flex-[0.65] opacity-40"
         : hovered === "benefits"
-          ? "md:flex-[1.24]"
+          ? "md:flex-[1.15] opacity-100"
           : hovered === "certs"
-            ? "md:flex-[0.76]"
-            : "md:flex-1";
+            ? "md:flex-[0.85] opacity-85"
+            : "md:flex-1 opacity-100";
 
-  const rightFlexClass =
+  const rightPaneClass =
     entering === "certs"
-      ? "md:flex-[3.2]"
+      ? "md:flex-[1.55] opacity-100"
       : entering === "benefits"
-        ? "md:flex-[0.25] opacity-0"
+        ? "md:flex-[0.65] opacity-40"
         : hovered === "certs"
-          ? "md:flex-[1.24]"
+          ? "md:flex-[1.15] opacity-100"
           : hovered === "benefits"
-            ? "md:flex-[0.76]"
-            : "md:flex-1";
+            ? "md:flex-[0.85] opacity-85"
+            : "md:flex-1 opacity-100";
+
+  const { viewBox, ktn, sgr, arcPath, strokeBase } = mapBackdrop;
 
   return (
     <div className="flex min-h-[100dvh] flex-col overflow-x-clip bg-canvas">
@@ -212,7 +298,7 @@ export default function MainHubGateway() {
 
       {/* Full-Bleed 50/50 Adaptive Tonal Split Canvas */}
       <main className="flex flex-1 flex-col divide-y divide-line md:flex-row md:divide-x md:divide-y-0">
-        {/* LEFT HALF: Student Benefits & Aid (Warm Sand Cartographic Tint) */}
+        {/* LEFT HALF: Student Benefits & Aid (Real Malaysia Coastline & Corridor Backdrop) */}
         <section
           role="button"
           tabIndex={0}
@@ -230,88 +316,116 @@ export default function MainHubGateway() {
               handleEnter("benefits");
             }
           }}
-          className={`group relative flex min-h-[44dvh] flex-1 cursor-pointer items-center justify-center overflow-hidden bg-[#F7F5EE] px-6 py-12 text-center outline-none transition-[flex-grow,opacity,background-color] duration-300 ease-[cubic-bezier(0.16,1,0.3,1)] focus-visible:ring-2 focus-visible:ring-inset focus-visible:ring-[#020AFD] dark:bg-[#11140E] md:min-h-0 ${leftFlexClass} ${
-            hovered === "certs" && !entering ? "opacity-80" : "opacity-100"
-          }`}
+          className={`group relative flex min-h-[44dvh] min-w-0 flex-1 cursor-pointer items-center justify-center overflow-hidden bg-[#F7F5EE] px-6 py-12 text-center outline-none transition-[flex-grow,opacity,background-color] duration-300 ease-[cubic-bezier(0.16,1,0.3,1)] focus-visible:ring-2 focus-visible:ring-inset focus-visible:ring-[#020AFD] dark:bg-[#11140E] md:min-h-0 ${leftPaneClass}`}
         >
-          {/* Subtle Topographic Contours & Glowing Corridor Arc Backdrop */}
+          {/* Real Malaysia Vector Coastline & Glowing KTN -> SGR Corridor Arc */}
           <svg
             aria-hidden="true"
-            viewBox="0 0 720 760"
+            viewBox={viewBox}
             fill="none"
-            className="pointer-events-none absolute inset-0 h-full w-full object-cover text-[#8C8572]/35 transition-transform duration-500 ease-[cubic-bezier(0.16,1,0.3,1)] group-hover:scale-[1.03] dark:text-[#8B915C]/20"
-            preserveAspectRatio="xMidYMid slice"
+            preserveAspectRatio="xMinYMid slice"
+            className="pointer-events-none absolute inset-0 h-full w-full text-[#C7BFA8] transition-transform duration-500 ease-[cubic-bezier(0.16,1,0.3,1)] group-hover:scale-[1.025] dark:text-[#424E2D]"
           >
-            {/* Subtle cartographic contour waves */}
-            <path
-              d="M-30 90 C 90 140, 140 240, 110 350 C 80 460, 170 550, 290 610 C 390 660, 480 650, 610 560 C 660 520, 710 470, 760 440"
-              stroke="currentColor"
-              strokeWidth="1.2"
-            />
-            <path
-              d="M-50 175 C 60 220, 105 305, 85 415 C 65 520, 165 620, 310 665 C 440 705, 550 675, 670 570"
-              stroke="currentColor"
-              strokeWidth="1"
-            />
-            <path
-              d="M35 -20 C 130 80, 190 190, 175 310 C 160 420, 235 495, 360 540 C 485 585, 615 510, 740 385"
-              stroke="currentColor"
-              strokeWidth="0.9"
-              strokeDasharray="4 6"
-            />
-            <path
-              d="M420 770 C 460 660, 560 605, 650 510 C 690 465, 725 430, 760 390"
-              stroke="currentColor"
-              strokeWidth="1.1"
-            />
+            {NEIGHBOR_LAND_PATHS.map((d, idx) => (
+              <path
+                key={idx}
+                d={d}
+                fill="currentColor"
+                fillOpacity="0.16"
+                stroke="currentColor"
+                strokeOpacity="0.28"
+                strokeWidth={strokeBase * 0.8}
+              />
+            ))}
 
-            {/* Stylized KTN -> SGR glowing cobalt corridor curve on the left flank */}
+            {MALAYSIA_STATE_GEOMETRIES.filter((g) => !g.isEnclave).map((geo) => {
+              const isEndpoint = geo.code === "KTN" || geo.code === "SGR";
+              return (
+                <path
+                  key={geo.code}
+                  d={geo.path}
+                  fill="currentColor"
+                  fillOpacity={isEndpoint ? 0.34 : 0.22}
+                  stroke="currentColor"
+                  strokeOpacity={isEndpoint ? 0.72 : 0.45}
+                  strokeWidth={strokeBase}
+                />
+              );
+            })}
+
+            {/* Soft Cobalt Route Halo + Crisp Curve */}
             <path
-              d="M 88 308 Q 134 388 122 478"
+              d={arcPath}
               stroke="#020AFD"
               strokeOpacity="0.22"
-              strokeWidth="9"
-              strokeLinecap="round"
-            />
-            <path
-              d="M 88 308 Q 134 388 122 478"
-              stroke="#020AFD"
-              strokeWidth="2.6"
+              strokeWidth={strokeBase * 6.5}
               strokeLinecap="round"
               className="dark:stroke-[#4F6BFF]"
             />
+            <motion.path
+              d={arcPath}
+              stroke="#020AFD"
+              strokeWidth={strokeBase * 2.2}
+              strokeLinecap="round"
+              initial={{ pathLength: 0 }}
+              animate={{ pathLength: 1 }}
+              transition={{ duration: 0.9, ease: [0.16, 1, 0.3, 1] }}
+              className="dark:stroke-[#6C8CFF]"
+            />
 
-            {/* Home Pin (KTN) */}
-            <circle cx="88" cy="308" r="11" fill="#020AFD" fillOpacity="0.16" />
-            <circle cx="88" cy="308" r="4.5" fill="#020AFD" className="dark:fill-[#4F6BFF]" />
-            <circle cx="88" cy="308" r="2" fill="#FFFFFF" />
+            {/* KTN (Home) Pin */}
+            <circle
+              cx={ktn.labelX}
+              cy={ktn.labelY}
+              r={strokeBase * 7}
+              fill="#020AFD"
+              fillOpacity="0.18"
+              className="dark:fill-[#4F6BFF]"
+            />
+            <circle
+              cx={ktn.labelX}
+              cy={ktn.labelY}
+              r={strokeBase * 3.1}
+              fill="#020AFD"
+              stroke="#FFFFFF"
+              strokeWidth={strokeBase * 1.3}
+              className="dark:fill-[#4F6BFF] dark:stroke-[#11140E]"
+            />
 
-            {/* Campus Pin (SGR) */}
-            <circle cx="122" cy="478" r="10" fill="#424E2D" fillOpacity="0.18" />
-            <circle cx="122" cy="478" r="4.5" fill="#424E2D" className="dark:fill-[#8B915C]" />
-            <circle cx="122" cy="478" r="2" fill="#FFFFFF" />
+            {/* SGR (Campus) Pin */}
+            <circle
+              cx={sgr.labelX}
+              cy={sgr.labelY}
+              r={strokeBase * 6.5}
+              fill="#424E2D"
+              fillOpacity="0.22"
+              className="dark:fill-[#8B915C]"
+            />
+            <circle
+              cx={sgr.labelX}
+              cy={sgr.labelY}
+              r={strokeBase * 3.1}
+              fill="#424E2D"
+              stroke="#FFFFFF"
+              strokeWidth={strokeBase * 1.3}
+              className="dark:fill-[#8B915C] dark:stroke-[#11140E]"
+            />
           </svg>
 
-          {/* Subtle Corridor Pin Labels on Wide Desktop */}
-          <span
+          {/* Soft Center Radial Wash so Headline Remains Crisp Over Map Lines */}
+          <div
             aria-hidden="true"
-            className="pointer-events-none absolute left-8 top-[37%] hidden rounded-md border border-line/80 bg-surface/85 px-2 py-0.5 font-mono text-[10px] font-semibold text-ink-secondary shadow-2xs backdrop-blur-xs xl:inline-flex"
-          >
-            KTN · {lang === "ms" ? "Asal" : "Home"}
-          </span>
-          <span
-            aria-hidden="true"
-            className="pointer-events-none absolute left-14 top-[65%] hidden rounded-md border border-line/80 bg-surface/85 px-2 py-0.5 font-mono text-[10px] font-semibold text-ink-secondary shadow-2xs backdrop-blur-xs xl:inline-flex"
-          >
-            SGR · {lang === "ms" ? "Kampus" : "Campus"}
-          </span>
+            className="pointer-events-none absolute inset-0 bg-[radial-gradient(ellipse_at_center,rgba(247,245,238,0.72)_0%,rgba(247,245,238,0)_68%)] dark:bg-[radial-gradient(ellipse_at_center,rgba(17,20,14,0.76)_0%,rgba(17,20,14,0)_68%)]"
+          />
 
           {/* Centered Editorial Content */}
           <motion.div
             initial={{ opacity: 0, y: 12 }}
             animate={{ opacity: 1, y: 0 }}
             transition={{ duration: 0.34, ease: [0.16, 1, 0.3, 1] }}
-            className="relative z-10 flex max-w-md flex-col items-center"
+            className={`relative z-10 flex max-w-md flex-col items-center transition-opacity duration-150 ${
+              entering === "certs" ? "opacity-0" : "opacity-100"
+            }`}
           >
             <span className="inline-flex items-center rounded-full bg-[#424E2D]/12 px-3 py-1 text-[10px] font-bold uppercase tracking-[0.12em] text-[#424E2D] dark:bg-[#8B915C]/22 dark:text-[#CFD5A2]">
               {lang === "ms" ? "58+ SKIM DISAHKAN" : "58+ VERIFIED SCHEMES"}
@@ -379,9 +493,7 @@ export default function MainHubGateway() {
               handleEnter("certs");
             }
           }}
-          className={`group relative flex min-h-[44dvh] flex-1 cursor-pointer items-center justify-center overflow-hidden bg-[#F4F7FC] px-6 py-12 text-center outline-none transition-[flex-grow,opacity,background-color] duration-300 ease-[cubic-bezier(0.16,1,0.3,1)] focus-visible:ring-2 focus-visible:ring-inset focus-visible:ring-[#020AFD] dark:bg-[#0D111A] md:min-h-0 ${rightFlexClass} ${
-            hovered === "benefits" && !entering ? "opacity-80" : "opacity-100"
-          }`}
+          className={`group relative flex min-h-[44dvh] min-w-0 flex-1 cursor-pointer items-center justify-center overflow-hidden bg-[#F4F7FC] px-6 py-12 text-center outline-none transition-[flex-grow,opacity,background-color] duration-300 ease-[cubic-bezier(0.16,1,0.3,1)] focus-visible:ring-2 focus-visible:ring-inset focus-visible:ring-[#020AFD] dark:bg-[#0D111A] md:min-h-0 ${rightPaneClass}`}
         >
           {/* Architectural Dot-Grid Backdrop */}
           <div
@@ -415,7 +527,9 @@ export default function MainHubGateway() {
             initial={{ opacity: 0, y: 12 }}
             animate={{ opacity: 1, y: 0 }}
             transition={{ duration: 0.34, delay: 0.06, ease: [0.16, 1, 0.3, 1] }}
-            className="relative z-10 flex max-w-md flex-col items-center"
+            className={`relative z-10 flex max-w-md flex-col items-center transition-opacity duration-150 ${
+              entering === "benefits" ? "opacity-0" : "opacity-100"
+            }`}
           >
             <span className="inline-flex items-center rounded-full bg-[#020AFD]/10 px-3 py-1 text-[10px] font-bold uppercase tracking-[0.12em] text-[#020AFD] dark:bg-[#4F6BFF]/22 dark:text-[#A5B8FF]">
               {lang === "ms" ? "25+ SIJIL INDUSTRI" : "25+ INDUSTRY CERTS"}
