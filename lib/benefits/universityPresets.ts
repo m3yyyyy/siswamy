@@ -1,12 +1,51 @@
 import type { InstitutionType, MalaysianState } from "@/lib/benefits/types";
 
+export type CampusClusterId = "klang_valley" | "kelantan";
+
 export interface UniversityPreset {
   id: string;
   shortLabel: string;
   fullName: string;
   campusState: MalaysianState;
   institutionType: InstitutionType;
+  lng: number;
+  lat: number;
+  cluster?: CampusClusterId;
 }
+
+export interface CampusClusterMeta {
+  id: CampusClusterId;
+  labelEn: string;
+  labelMs: string;
+  center: [number, number];
+  bounds: [[number, number], [number, number]];
+  expandZoom: number;
+}
+
+export const CAMPUS_CLUSTERS: CampusClusterMeta[] = [
+  {
+    id: "klang_valley",
+    labelEn: "Klang Valley Campuses",
+    labelMs: "Kampus Lembah Klang",
+    center: [101.62, 3.065],
+    bounds: [
+      [101.36, 2.86],
+      [101.86, 3.31],
+    ],
+    expandZoom: 8.0,
+  },
+  {
+    id: "kelantan",
+    labelEn: "Kelantan Campuses",
+    labelMs: "Kampus Kelantan",
+    center: [102.35, 5.88],
+    bounds: [
+      [102.15, 5.65],
+      [102.55, 6.12],
+    ],
+    expandZoom: 7.2,
+  },
+];
 
 export const UNIVERSITY_PRESETS: UniversityPreset[] = [
   {
@@ -15,6 +54,9 @@ export const UNIVERSITY_PRESETS: UniversityPreset[] = [
     fullName: "UiTM Shah Alam",
     campusState: "SGR",
     institutionType: "IPTA",
+    lng: 101.497,
+    lat: 3.070,
+    cluster: "klang_valley",
   },
   {
     id: "uitm-puncak-alam",
@@ -22,6 +64,9 @@ export const UNIVERSITY_PRESETS: UniversityPreset[] = [
     fullName: "UiTM Puncak Alam",
     campusState: "SGR",
     institutionType: "IPTA",
+    lng: 101.451,
+    lat: 3.195,
+    cluster: "klang_valley",
   },
   {
     id: "uitm-machang",
@@ -29,6 +74,9 @@ export const UNIVERSITY_PRESETS: UniversityPreset[] = [
     fullName: "UiTM Machang",
     campusState: "KTN",
     institutionType: "IPTA",
+    lng: 102.273,
+    lat: 5.757,
+    cluster: "kelantan",
   },
   {
     id: "um-kl",
@@ -36,6 +84,9 @@ export const UNIVERSITY_PRESETS: UniversityPreset[] = [
     fullName: "Universiti Malaya (UM)",
     campusState: "WPKL",
     institutionType: "IPTA",
+    lng: 101.653,
+    lat: 3.120,
+    cluster: "klang_valley",
   },
   {
     id: "utm-skudai",
@@ -43,6 +94,8 @@ export const UNIVERSITY_PRESETS: UniversityPreset[] = [
     fullName: "UTM Skudai",
     campusState: "JHR",
     institutionType: "IPTA",
+    lng: 103.638,
+    lat: 1.559,
   },
   {
     id: "usm-penang",
@@ -50,6 +103,8 @@ export const UNIVERSITY_PRESETS: UniversityPreset[] = [
     fullName: "USM Penang",
     campusState: "PNG",
     institutionType: "IPTA",
+    lng: 100.302,
+    lat: 5.356,
   },
   {
     id: "upm-serdang",
@@ -57,6 +112,9 @@ export const UNIVERSITY_PRESETS: UniversityPreset[] = [
     fullName: "UPM Serdang",
     campusState: "SGR",
     institutionType: "IPTA",
+    lng: 101.709,
+    lat: 2.999,
+    cluster: "klang_valley",
   },
   {
     id: "ukm-bangi",
@@ -64,6 +122,9 @@ export const UNIVERSITY_PRESETS: UniversityPreset[] = [
     fullName: "UKM Bangi",
     campusState: "SGR",
     institutionType: "IPTA",
+    lng: 101.778,
+    lat: 2.929,
+    cluster: "klang_valley",
   },
   {
     id: "iium-gombak",
@@ -71,13 +132,19 @@ export const UNIVERSITY_PRESETS: UniversityPreset[] = [
     fullName: "IIUM Gombak",
     campusState: "SGR",
     institutionType: "IPTA",
+    lng: 101.735,
+    lat: 3.251,
+    cluster: "klang_valley",
   },
   {
     id: "politeknik-sgr",
     shortLabel: "Politeknik",
-    fullName: "Politeknik (Selangor / Premier)",
+    fullName: "Politeknik (Shah Alam / Premier)",
     campusState: "SGR",
     institutionType: "POLYTECHNIC",
+    lng: 101.558,
+    lat: 3.088,
+    cluster: "klang_valley",
   },
   {
     id: "mmu-cyberjaya",
@@ -85,6 +152,9 @@ export const UNIVERSITY_PRESETS: UniversityPreset[] = [
     fullName: "MMU Cyberjaya",
     campusState: "SGR",
     institutionType: "IPTS",
+    lng: 101.642,
+    lat: 2.928,
+    cluster: "klang_valley",
   },
   {
     id: "utp-seri-iskandar",
@@ -92,6 +162,8 @@ export const UNIVERSITY_PRESETS: UniversityPreset[] = [
     fullName: "UTP Seri Iskandar",
     campusState: "PRK",
     institutionType: "IPTS",
+    lng: 100.971,
+    lat: 4.382,
   },
   {
     id: "ums-kk",
@@ -99,6 +171,8 @@ export const UNIVERSITY_PRESETS: UniversityPreset[] = [
     fullName: "UMS Kota Kinabalu",
     campusState: "SBH",
     institutionType: "IPTA",
+    lng: 116.119,
+    lat: 6.036,
   },
   {
     id: "unimas-samarahan",
@@ -106,6 +180,8 @@ export const UNIVERSITY_PRESETS: UniversityPreset[] = [
     fullName: "UNIMAS Kota Samarahan",
     campusState: "SWK",
     institutionType: "IPTA",
+    lng: 110.429,
+    lat: 1.464,
   },
   {
     id: "umk-bachok",
@@ -113,6 +189,9 @@ export const UNIVERSITY_PRESETS: UniversityPreset[] = [
     fullName: "UMK Bachok",
     campusState: "KTN",
     institutionType: "IPTA",
+    lng: 102.427,
+    lat: 6.008,
+    cluster: "kelantan",
   },
   {
     id: "umt-terengganu",
@@ -120,6 +199,8 @@ export const UNIVERSITY_PRESETS: UniversityPreset[] = [
     fullName: "UMT Kuala Nerus",
     campusState: "TRG",
     institutionType: "IPTA",
+    lng: 103.088,
+    lat: 5.408,
   },
 ];
 

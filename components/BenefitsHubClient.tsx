@@ -45,7 +45,6 @@ import QuickSummaryCard, {
 } from "@/components/QuickSummaryCard";
 import CommunityUpdateBanner from "@/components/CommunityUpdateBanner";
 import CorridorShareModal from "@/components/CorridorShareModal";
-import UniversityPresetBar from "@/components/UniversityPresetBar";
 import { getUniversityPresetById, type UniversityPreset } from "@/lib/benefits/universityPresets";
 import PortalReturnToast from "@/components/PortalReturnToast";
 import ReportBenefitModal, { type ReportTargetItem } from "@/components/ReportBenefitModal";
@@ -1462,6 +1461,13 @@ export default function BenefitsHubClient() {
                   lang={lang}
                   benefits={benefits}
                   onSelectBenefit={setSelectedBenefit}
+                  selectedUniId={
+                    selectedUniPreset &&
+                    selectedUniPreset.campusState === profile.campus_state
+                      ? selectedUniPreset.id
+                      : null
+                  }
+                  onSelectUniversity={handleSelectUniversityPreset}
                 />
               </motion.div>
             )}
@@ -1513,6 +1519,13 @@ export default function BenefitsHubClient() {
                 lang={lang}
                 benefits={benefits}
                 onSelectBenefit={setSelectedBenefit}
+                selectedUniId={
+                  selectedUniPreset &&
+                  selectedUniPreset.campusState === profile.campus_state
+                    ? selectedUniPreset.id
+                    : null
+                }
+                onSelectUniversity={handleSelectUniversityPreset}
               />
 
               <div className="pointer-events-none absolute inset-x-4 bottom-5 z-20 flex justify-center">
@@ -1541,17 +1554,6 @@ export default function BenefitsHubClient() {
 
           {/* Right Scrollable Benefits & Certs Explorer */}
           <div className="min-w-0 lg:flex-1 lg:px-7 lg:py-5">
-            <UniversityPresetBar
-              selectedUniId={
-                selectedUniPreset &&
-                selectedUniPreset.campusState === profile.campus_state
-                  ? selectedUniPreset.id
-                  : null
-              }
-              onSelectPreset={handleSelectUniversityPreset}
-              onOpenShareCard={() => setShareModalOpen(true)}
-              lang={lang}
-            />
             <div className="hidden lg:mb-3 lg:flex lg:items-center lg:justify-between lg:gap-3">
               <h1 className="text-lg font-bold tracking-tight text-ink">
                 {activeView === "checklist"
@@ -2150,16 +2152,7 @@ export default function BenefitsHubClient() {
         )}
 
             {/* Footer */}
-        <footer className="mt-10 flex flex-wrap items-center justify-between gap-3 border-t border-line pt-6 text-[11px] text-ink-muted">
-          <div className="flex items-center gap-2">
-            <span className="h-1.5 w-1.5 rounded-full bg-emerald-500" />
-            <span>
-              SiswaMY:{" "}
-              {lang === "ms"
-                ? "Direktori bantuan rasmi untuk pelajar Malaysia"
-                : "Verified student aid directory for Malaysia"}
-            </span>
-          </div>
+        <footer className="mt-10 flex flex-wrap items-center justify-end gap-3 border-t border-line pt-6 text-[11px] text-ink-muted">
           <div className="flex items-center gap-4">
             <button
               type="button"

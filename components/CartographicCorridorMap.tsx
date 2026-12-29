@@ -7,9 +7,10 @@ import type {
   Marker as MapLibreMarker,
 } from "maplibre-gl";
 import "maplibre-gl/dist/maplibre-gl.css";
-import { ArrowLeftRight, LocateFixed, Minus, Plane, Plus } from "lucide-react";
+import { ArrowLeftRight, ChevronDown, GraduationCap, LocateFixed, Minus, Plane, Plus, Search, X } from "lucide-react";
 import MalaysiaCorridorMap from "@/components/MalaysiaCorridorMap";
 import { EAST_MALAYSIA_SET } from "@/lib/benefits/malaysiaMapPaths";
+import { CAMPUS_CLUSTERS, UNIVERSITY_PRESETS, getUniversityPresetById, type UniversityPreset } from "@/lib/benefits/universityPresets";
 import {
   STATE_OPTIONS,
   type MalaysianState,
@@ -28,6 +29,8 @@ interface CartographicCorridorMapProps {
   benefits?: MatchedBenefit[];
   onSelectBenefit?: (benefit: MatchedBenefit) => void;
   compact?: boolean;
+  selectedUniId?: string | null;
+  onSelectUniversity?: (preset: UniversityPreset | null) => void;
 }
 
 const STATE_COORDS: Record<MalaysianState, [number, number]> = {
@@ -409,6 +412,28 @@ export default function CartographicCorridorMap(
   const containerRef = useRef<HTMLDivElement>(null);
   const mapRef = useRef<MapLibreMap | null>(null);
   const markersRef = useRef<MapLibreMarker[]>([]);
+  const campusMarkersRef = useRef<MapLibreMarker[]>([]);
+  const uniMenuRef = useRef<HTMLDivElement>(null);
+  const [mapZoom, setMapZoom] = useState(4.6);
+  const [hoveredUni, setHoveredUni] = useState<UniversityPreset | null>(null);
+  const [hoveredClusterLabel, setHoveredClusterLabel] = useState<string | null>(null);
+  const [uniMenuOpen, setUniMenuOpen] = useState(false);
+  const [uniQuery, setUniQuery] = useState("");
+  const selectedUniPreset = useMemo(
+    () => getUniversityPresetById(props.selectedUniId),
+    [props.selectedUniId]
+  );
+  const activeUniPreset =
+    selectedUniPreset && selectedUniPreset.campusState === props.profile.campus_state
+      ? selectedUniPreset
+      : null;
+  const filteredPresets = useMemo(() => {
+    const q = uniQuery.trim().toLowerCase();
+    if (!q) return UNIVERSITY_PRESETS;
+    return UNIVERSITY_PRESETS.filter((u) =>
+      `${u.shortLabel} ${u.fullName} ${u.campusState} ${u.institutionType}`.toLowerCase().includes(q)
+    );
+  }, [uniQuery]);
   const maplibreglRef = useRef<typeof import("maplibre-gl") | null>(null);
   const selectTargetRef = useRef<"home" | "campus">("campus");
   const callbacksRef = useRef({ onChangeHome, onChangeCampus });
@@ -710,22 +735,25 @@ export default function CartographicCorridorMap(
     if (!map || !maplibregl || !mapReady) return;
 
     const src = map.getSource("corridor-route") as GeoJSONSource | undefined;
+    const homeCoord = STATE_COORDS[homeState];
+    const campusCoord: [number, number] = activeUniPreset
+      ? [activeUniPreset.lng, activeUniPreset.lat]
+      : STATE_COORDS[campusState];
+    const activeRoute = sameState ? [] : buildCurvedRoute(homeCoord, campusCoord);
+
     if (src) {
       src.setData({
         type: "Feature",
         properties: {},
         geometry: {
           type: "LineString",
-          coordinates: sameState ? [] : routeCoords,
+          coordinates: activeRoute,
         },
       });
     }
 
     markersRef.current.forEach((m) => m.remove());
     markersRef.current = [];
-
-    const homeCoord = STATE_COORDS[homeState];
-    const campusCoord = STATE_COORDS[campusState];
 
     const homeRight = homeCoord[0] < 113;
     const homeEl = createPinMarkerElement(
@@ -753,7 +781,9 @@ export default function CartographicCorridorMap(
     if (!sameState) {
       const campusRight = campusCoord[0] < 113;
       const campusEl = createPinMarkerElement(
-        `${getShortStateName(campusState)} (${campusState})`,
+        activeUniPreset
+          ? `${activeUniPreset.shortLabel} (${campusState})`
+          : `${getShortStateName(campusState)} (${campusState})`,
         lang === "ms" ? "Kampus" : "Campus",
         isDark,
         campusRight,
@@ -768,7 +798,226 @@ export default function CartographicCorridorMap(
         .addTo(map);
       markersRef.current.push(campusMarker);
     }
-  }, [homeState, campusState, sameState, routeCoords, lang, isDark, mapReady]);
+  }, [homeState, campusState, sameState, routeCoords, lang, isDark, mapReady, activeUniPreset]);
+
+  // Track zoom level (only re-renders when crossing cluster breakpoints)
+  useEffect(() => {
+    const map = mapRef.current;
+    if (!mapReady || !map) return;
+    const syncZoom = () => {
+      const z = map.getZoom();
+      setMapZoom((prev) => {
+        const prevKey = `${prev >= 7.2 ? 1 : 0}-${prev >= 8.0 ? 1 : 0}`;
+        const nextKey = `${z >= 7.2 ? 1 : 0}-${z >= 8.0 ? 1 : 0}`;
+        return prevKey === nextKey ? prev : z;
+      });
+    };
+    syncZoom();
+    map.on("zoomend", syncZoom);
+    return () => {
+      map.off("zoomend", syncZoom);
+    };
+  }, [mapReady]);
+
+  // Close campus dropdown on outside click or Escape
+  useEffect(() => {
+    if (!uniMenuOpen) return;
+    const onDown = (e: MouseEvent) => {
+      if (uniMenuRef.current && !uniMenuRef.current.contains(e.target as Node)) {
+        setUniMenuOpen(false);
+      }
+    };
+    const onKey = (e: KeyboardEvent) => {
+      if (e.key === "Escape") setUniMenuOpen(false);
+    };
+    window.addEventListener("mousedown", onDown);
+    window.addEventListener("keydown", onKey);
+    return () => {
+      window.removeEventListener("mousedown", onDown);
+      window.removeEventListener("keydown", onKey);
+    };
+  }, [uniMenuOpen]);
+
+  // Render exact-location campus pins + zoom-aware clusters
+  useEffect(() => {
+    const map = mapRef.current;
+    if (!mapReady || !map || !props.onSelectUniversity) return;
+    let cancelled = false;
+
+    const clearCampusMarkers = () => {
+      campusMarkersRef.current.forEach((m) => m.remove());
+      campusMarkersRef.current = [];
+    };
+
+    import("maplibre-gl").then(({ Marker }) => {
+      if (cancelled || !mapRef.current) return;
+      const liveMap = mapRef.current;
+      clearCampusMarkers();
+
+      const expandedSet = new Set<string>();
+      for (const c of CAMPUS_CLUSTERS) {
+        if (mapZoom >= c.expandZoom) {
+          expandedSet.add(c.id);
+        } else {
+          const members = UNIVERSITY_PRESETS.filter((u) => u.cluster === c.id);
+          const hasActive = members.some((u) => u.id === activeUniPreset?.id);
+          const btn = document.createElement("button");
+          btn.type = "button";
+          btn.setAttribute("aria-label", `${c.labelEn} (${members.length})`);
+          btn.style.cssText = [
+            "display:inline-flex",
+            "align-items:center",
+            "justify-content:center",
+            "min-width:22px",
+            "height:22px",
+            "padding:0 6px",
+            "border-radius:9999px",
+            "font-size:10px",
+            "font-weight:800",
+            "cursor:pointer",
+            "transition:transform 140ms ease, box-shadow 140ms ease",
+            hasActive
+              ? "background:#4F6BFF;color:#FFFFFF;border:2px solid #FFFFFF;box-shadow:0 2px 10px rgba(79,107,255,0.55);"
+              : isDark
+                ? "background:rgba(79,107,255,0.28);color:#DCE4FF;border:1.5px solid #6C8CFF;box-shadow:0 2px 8px rgba(0,0,0,0.45);"
+                : "background:rgba(2,10,253,0.14);color:#020AFD;border:1.5px solid #020AFD;box-shadow:0 2px 6px rgba(2,10,253,0.18);",
+          ].join(";");
+          btn.textContent = String(members.length);
+
+          btn.addEventListener("mouseenter", () => {
+            btn.style.transform = "scale(1.12)";
+            setHoveredClusterLabel(
+              `${lang === "ms" ? c.labelMs : c.labelEn} (${members.length}) / ${
+                lang === "ms" ? "Klik untuk zum" : "Click to zoom"
+              }`
+            );
+          });
+          btn.addEventListener("mouseleave", () => {
+            btn.style.transform = "scale(1)";
+            setHoveredClusterLabel(null);
+          });
+          btn.addEventListener("click", (e) => {
+            e.stopPropagation();
+            playUiSound("tick");
+            setHoveredClusterLabel(null);
+            liveMap.fitBounds(c.bounds, {
+              padding: {
+                top: 62,
+                right: 44,
+                bottom: props.compact ? 36 : 128,
+                left: 44,
+              },
+              duration: 550,
+            });
+          });
+
+          const marker = new Marker({ element: btn, anchor: "center" })
+            .setLngLat(c.center)
+            .addTo(liveMap);
+          marker.getElement().style.zIndex = hasActive ? "5" : "3";
+          campusMarkersRef.current.push(marker);
+        }
+      }
+
+      for (const preset of UNIVERSITY_PRESETS) {
+        if (preset.cluster && !expandedSet.has(preset.cluster)) continue;
+        const isActive = activeUniPreset?.id === preset.id;
+        const showLabel = Boolean(preset.cluster && expandedSet.has(preset.cluster));
+
+        const wrap = document.createElement("button");
+        wrap.type = "button";
+        wrap.setAttribute("aria-label", `${preset.fullName} (${preset.campusState}, ${preset.institutionType})`);
+        wrap.style.cssText = [
+          "display:inline-flex",
+          "align-items:center",
+          "gap:4px",
+          "background:transparent",
+          "border:none",
+          "padding:2px",
+          "cursor:pointer",
+          "transition:transform 140ms ease",
+        ].join(";");
+
+        const dot = document.createElement("span");
+        dot.style.cssText = [
+          "display:block",
+          `width:${isActive ? 12 : 9}px`,
+          `height:${isActive ? 12 : 9}px`,
+          "border-radius:9999px",
+          isActive
+            ? "background:#4F6BFF;border:2px solid #FFFFFF;box-shadow:0 0 0 4px rgba(79,107,255,0.34);"
+            : isDark
+              ? "background:#8BA0FF;border:1.5px solid #0E110C;box-shadow:0 1px 6px rgba(0,0,0,0.6);"
+              : "background:#020AFD;border:1.5px solid #FFFFFF;box-shadow:0 1px 4px rgba(2,10,253,0.32);",
+        ].join(";");
+        wrap.appendChild(dot);
+
+        if (showLabel) {
+          const lbl = document.createElement("span");
+          lbl.textContent = preset.shortLabel;
+          lbl.style.cssText = [
+            "white-space:nowrap",
+            "border-radius:9999px",
+            "padding:1px 6px",
+            "font-size:10px",
+            "font-weight:700",
+            "line-height:1.35",
+            isActive
+              ? "background:#4F6BFF;color:#FFFFFF;box-shadow:0 2px 8px rgba(79,107,255,0.45);"
+              : isDark
+                ? "background:rgba(14,17,12,0.88);color:#E8ECE6;border:1px solid rgba(255,255,255,0.16);"
+                : "background:rgba(255,255,255,0.92);color:#111510;border:1px solid rgba(0,0,0,0.14);",
+          ].join(";");
+          wrap.appendChild(lbl);
+        }
+
+        wrap.addEventListener("mouseenter", () => {
+          wrap.style.transform = "scale(1.08)";
+          setHoveredUni(preset);
+        });
+        wrap.addEventListener("mouseleave", () => {
+          wrap.style.transform = "scale(1)";
+          setHoveredUni(null);
+        });
+        wrap.addEventListener("click", (e) => {
+          e.stopPropagation();
+          playUiSound("switch");
+          setHoveredUni(null);
+          props.onSelectUniversity?.(isActive ? null : preset);
+        });
+
+        const marker = new Marker({
+          element: wrap,
+          anchor: showLabel ? "left" : "center",
+          offset: showLabel ? [-5, 0] : [0, 0],
+        })
+          .setLngLat([preset.lng, preset.lat])
+          .addTo(liveMap);
+        marker.getElement().style.zIndex = isActive ? "6" : showLabel ? "4" : "3";
+        campusMarkersRef.current.push(marker);
+      }
+    });
+
+    return () => {
+      cancelled = true;
+      clearCampusMarkers();
+    };
+  }, [mapReady, mapZoom, isDark, lang, activeUniPreset, props.compact, props.onSelectUniversity]);
+
+  function handleSelectPresetFromMenu(preset: UniversityPreset | null) {
+    playUiSound("switch");
+    setUniMenuOpen(false);
+    setUniQuery("");
+    props.onSelectUniversity?.(preset);
+    if (preset && mapRef.current) {
+      const homeCoord = STATE_COORDS[homeState];
+      const campusCoord: [number, number] = [preset.lng, preset.lat];
+      const dist = Math.hypot(campusCoord[0] - homeCoord[0], campusCoord[1] - homeCoord[1]);
+      if (dist < 0.35) {
+        mapRef.current.flyTo({ center: campusCoord, zoom: 9.8, duration: 550 });
+      }
+    }
+  }
 
   function handleZoomIn() {
     mapRef.current?.zoomIn({ duration: 220 });
@@ -833,6 +1082,102 @@ export default function CartographicCorridorMap(
           <span>{lang === "ms" ? "Tukar" : "Swap"}</span>
         </button>
 
+        {props.onSelectUniversity && (
+          <div ref={uniMenuRef} className="pointer-events-auto relative">
+            <button
+              type="button"
+              onClick={() => {
+                playUiSound("tick");
+                setUniMenuOpen((prev) => !prev);
+              }}
+              aria-expanded={uniMenuOpen}
+              className={`inline-flex items-center gap-1 rounded-full border px-2.5 py-1 text-[11px] font-semibold shadow-xs backdrop-blur-md transition cursor-pointer ${
+                activeUniPreset
+                  ? "border-[#020AFD]/45 bg-[#020AFD]/12 text-[#020AFD] dark:border-[#4F6BFF]/55 dark:bg-[#4F6BFF]/22 dark:text-[#C5D2FF]"
+                  : "border-line bg-surface/92 text-ink-secondary hover:border-[#020AFD]/40 hover:text-ink"
+              }`}
+            >
+              <GraduationCap className="h-3 w-3 shrink-0" />
+              <span className="max-w-[110px] truncate">
+                {activeUniPreset
+                  ? activeUniPreset.shortLabel
+                  : lang === "ms"
+                    ? "Kampus"
+                    : "Campuses"}
+              </span>
+              <ChevronDown className="h-3 w-3 shrink-0 opacity-70" />
+            </button>
+
+            {uniMenuOpen && (
+              <div className="absolute left-0 top-9 z-30 w-60 overflow-hidden rounded-2xl border border-line-strong bg-surface/98 shadow-2xl backdrop-blur-md">
+                <div className="flex items-center gap-1.5 border-b border-line px-2.5 py-2">
+                  <Search className="h-3.5 w-3.5 shrink-0 text-ink-muted" />
+                  <input
+                    type="text"
+                    value={uniQuery}
+                    onChange={(e) => setUniQuery(e.target.value)}
+                    placeholder={lang === "ms" ? "Cari kampus..." : "Find campus..."}
+                    className="w-full bg-transparent text-xs text-ink placeholder:text-ink-muted focus:outline-none"
+                  />
+                  {uniQuery && (
+                    <button
+                      type="button"
+                      onClick={() => setUniQuery("")}
+                      aria-label="Clear search"
+                      className="text-ink-muted hover:text-ink cursor-pointer"
+                    >
+                      <X className="h-3 w-3" />
+                    </button>
+                  )}
+                </div>
+
+                <div className={`overflow-y-auto p-1.5 ${props.compact ? "max-h-[168px]" : "max-h-[250px]"}`}>
+                  {activeUniPreset && !uniQuery && (
+                    <button
+                      type="button"
+                      onClick={() => handleSelectPresetFromMenu(null)}
+                      className="mb-1 flex w-full items-center justify-between rounded-lg px-2.5 py-1.5 text-left text-[11px] font-medium text-ink-muted transition hover:bg-elevated hover:text-ink cursor-pointer"
+                    >
+                      <span>{lang === "ms" ? "Kosongkan pilihan kampus" : "Clear campus pin"}</span>
+                      <X className="h-3 w-3" />
+                    </button>
+                  )}
+                  {filteredPresets.length === 0 ? (
+                    <p className="px-2.5 py-3 text-center text-[11px] text-ink-muted">
+                      {lang === "ms" ? "Tiada kampus ditemui" : "No campus found"}
+                    </p>
+                  ) : (
+                    filteredPresets.map((preset) => {
+                      const active = activeUniPreset?.id === preset.id;
+                      return (
+                        <button
+                          key={preset.id}
+                          type="button"
+                          onClick={() => handleSelectPresetFromMenu(active ? null : preset)}
+                          className={`flex w-full items-center justify-between gap-2 rounded-lg px-2.5 py-1.5 text-left text-[11px] transition cursor-pointer ${
+                            active
+                              ? "bg-[#020AFD] font-semibold text-white dark:bg-[#4F6BFF]"
+                              : "text-ink hover:bg-elevated"
+                          }`}
+                        >
+                          <span className="truncate font-medium">{preset.shortLabel}</span>
+                          <span
+                            className={`shrink-0 font-mono text-[9px] uppercase ${
+                              active ? "text-white/85" : "text-ink-muted"
+                            }`}
+                          >
+                            {preset.campusState}
+                          </span>
+                        </button>
+                      );
+                    })
+                  )}
+                </div>
+              </div>
+            )}
+          </div>
+        )}
+
         {isInterRegion && (
           <span className="inline-flex items-center gap-1 rounded-full border border-[#020AFD]/25 bg-surface/92 px-2.5 py-1 text-[11px] font-semibold text-[#020AFD] shadow-xs backdrop-blur-md dark:border-[#4F6BFF]/35 dark:text-[#A5B8FF]">
             <Plane className="h-3 w-3" />
@@ -841,8 +1186,22 @@ export default function CartographicCorridorMap(
         )}
       </div>
 
-      {/* Live Hovered State Pill */}
-      {hoveredState && (
+      {/* Live Hovered Campus / Cluster / State Pill */}
+      {(hoveredUni || hoveredClusterLabel) ? (
+        <div className="pointer-events-none absolute left-3 top-12 z-10 inline-flex items-center gap-1.5 rounded-full border border-line bg-[#0B0E08]/92 px-2.5 py-1 text-[11px] font-semibold text-white shadow-md backdrop-blur-md dark:bg-[#F4F4F2]/95 dark:text-[#0B0E08]">
+          {hoveredUni ? (
+            <>
+              <span>{hoveredUni.fullName}</span>
+              <span className="opacity-55">/</span>
+              <span className="font-normal opacity-85">
+                {hoveredUni.campusState} ({hoveredUni.institutionType})
+              </span>
+            </>
+          ) : (
+            <span>{hoveredClusterLabel}</span>
+          )}
+        </div>
+      ) : hoveredState && (
         <div className="pointer-events-none absolute left-3 top-12 z-10 inline-flex items-center gap-1.5 rounded-full border border-line bg-[#0B0E08]/90 px-2.5 py-1 text-[11px] font-semibold text-white shadow-md backdrop-blur-md dark:bg-[#F4F4F2]/95 dark:text-[#0B0E08]">
           <span>
             {getShortStateName(hoveredState)} ({hoveredState})

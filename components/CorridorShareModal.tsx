@@ -437,17 +437,9 @@ export default function CorridorShareModal({
       // Stub footer text
       const footY = stubY + (isStory ? 74 : 64);
       ctx.font = "600 28px system-ui, -apple-system, Segoe UI, sans-serif";
-      ctx.textAlign = "left";
+      ctx.textAlign = "center";
       ctx.fillStyle = "#E8ECE6";
-      ctx.fillText("siswamy.vercel.app", cardX + padX, footY);
-
-      ctx.textAlign = "right";
-      ctx.fillStyle = "#949C91";
-      ctx.fillText(
-        lang === "ms" ? "Percuma & Tanpa Login" : "Free & Zero Login",
-        cardX + cardW - padX,
-        footY
-      );
+      ctx.fillText("siswamy.vercel.app", W / 2, footY);
 
       // Subtle prompt below card for IG Story mode
       if (isStory) {
@@ -649,14 +641,9 @@ export default function CorridorShareModal({
                   </div>
 
                   {/* Boarding-Pass Dashed Footer */}
-                  <div className="flex items-center justify-between gap-2 border-t border-dashed border-white/18 pt-3 text-[11px]">
+                  <div className="flex items-center justify-center border-t border-dashed border-white/18 pt-3 text-[11px]">
                     <span className="font-semibold text-white/90">
                       siswamy.vercel.app
-                    </span>
-                    <span className="text-white/55">
-                      {lang === "ms"
-                        ? "Percuma & Tanpa Login"
-                        : "Free & Zero Login"}
                     </span>
                   </div>
                 </div>
