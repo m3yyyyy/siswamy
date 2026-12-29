@@ -44,6 +44,9 @@ import QuickSummaryCard, {
   isClosingOrUpcoming,
 } from "@/components/QuickSummaryCard";
 import CommunityUpdateBanner from "@/components/CommunityUpdateBanner";
+import CorridorShareModal from "@/components/CorridorShareModal";
+import UniversityPresetBar from "@/components/UniversityPresetBar";
+import { getUniversityPresetById, type UniversityPreset } from "@/lib/benefits/universityPresets";
 import PortalReturnToast from "@/components/PortalReturnToast";
 import ReportBenefitModal, { type ReportTargetItem } from "@/components/ReportBenefitModal";
 import SpotlightSearchModal from "@/components/SpotlightSearchModal";
@@ -638,6 +641,8 @@ export default function BenefitsHubClient() {
     target: ReportTargetItem | null;
     mode: "OUTDATED" | "MISSING" | "FEEDBACK";
   } | null>(null);
+  const [selectedUniId, setSelectedUniId] = useState<string | null>(null);
+  const [shareModalOpen, setShareModalOpen] = useState(false);
 
   const mapSectionRef = useRef<HTMLDivElement>(null);
   const { savedSlugs, toggleSlug } = useSavedSlugs();
@@ -699,12 +704,20 @@ export default function BenefitsHubClient() {
         const tier = params.get("tier")?.toUpperCase() as StudentProfile["income_tier"] | undefined;
         const tab = params.get("tab")?.toLowerCase();
         const fac = params.get("faculty")?.toUpperCase() as CertFaculty | undefined;
+        const uniParam = params.get("uni")?.toLowerCase() ?? null;
+        const uniPreset = getUniversityPresetById(uniParam);
 
         const validStates = new Set(STATE_OPTIONS.map((s) => s.code));
         const validTiers = new Set(["B40", "M40", "T20"]);
         const next: StudentProfile = { ...DEFAULT_PROFILE };
         let profileChanged = false;
 
+        if (uniPreset) {
+          next.campus_state = uniPreset.campusState;
+          next.institution_type = uniPreset.institutionType;
+          setSelectedUniId(uniPreset.id);
+          profileChanged = true;
+        }
         if (from && validStates.has(from)) {
           next.home_state = from;
           profileChanged = true;
@@ -877,6 +890,9 @@ export default function BenefitsHubClient() {
     if (profile.income_tier !== DEFAULT_PROFILE.income_tier) {
       params.set("tier", profile.income_tier);
     }
+    if (selectedUniId) {
+      params.set("uni", selectedUniId);
+    }
     if (activeView === "saved") {
       params.set("tab", "saved");
     } else if (activeView === "checklist") {
@@ -898,17 +914,37 @@ export default function BenefitsHubClient() {
     activeView,
     selectedGroup,
     certFaculty,
+    selectedUniId,
   ]);
+
+  const selectedUniPreset = useMemo(
+    () => getUniversityPresetById(selectedUniId),
+    [selectedUniId]
+  );
+
+  function handleSelectUniversityPreset(preset: UniversityPreset | null) {
+    if (!preset) {
+      setSelectedUniId(null);
+      return;
+    }
+    setSelectedUniId(preset.id);
+    applyPersona({
+      ...profile,
+      campus_state: preset.campusState,
+      institution_type: preset.institutionType,
+    });
+  }
 
   const shareDeepLink = useMemo(() => {
     const params = new URLSearchParams();
     params.set("from", profile.home_state);
     params.set("to", profile.campus_state);
     params.set("tier", profile.income_tier);
+    if (selectedUniId) params.set("uni", selectedUniId);
     const tabVal = GROUP_TO_TAB_PARAM[selectedGroup];
     if (tabVal) params.set("tab", tabVal);
     return `https://siswamy.vercel.app/benefits?${params.toString()}`;
-  }, [profile.home_state, profile.campus_state, profile.income_tier, selectedGroup]);
+  }, [profile.home_state, profile.campus_state, profile.income_tier, selectedGroup, selectedUniId]);
 
   const certFacultyCounts = useMemo(() => {
     const counts: Record<CertFaculty, number> = {
@@ -1447,6 +1483,7 @@ export default function BenefitsHubClient() {
             homeStateLabel={getStateName(profile.home_state)}
             campusStateLabel={getStateName(profile.campus_state)}
             shareUrl={shareDeepLink}
+            onOpenShareCard={() => setShareModalOpen(true)}
             closingSoonActive={selectedGroup === "CLOSING"}
             onToggleClosingSoon={() => {
               setActiveView("matches");
@@ -1488,6 +1525,7 @@ export default function BenefitsHubClient() {
                     homeStateLabel={getStateName(profile.home_state)}
                     campusStateLabel={getStateName(profile.campus_state)}
                     shareUrl={shareDeepLink}
+                    onOpenShareCard={() => setShareModalOpen(true)}
                     closingSoonActive={selectedGroup === "CLOSING"}
                     onToggleClosingSoon={() => {
                       setActiveView("matches");
@@ -1503,6 +1541,17 @@ export default function BenefitsHubClient() {
 
           {/* Right Scrollable Benefits & Certs Explorer */}
           <div className="min-w-0 lg:flex-1 lg:px-7 lg:py-5">
+            <UniversityPresetBar
+              selectedUniId={
+                selectedUniPreset &&
+                selectedUniPreset.campusState === profile.campus_state
+                  ? selectedUniPreset.id
+                  : null
+              }
+              onSelectPreset={handleSelectUniversityPreset}
+              onOpenShareCard={() => setShareModalOpen(true)}
+              lang={lang}
+            />
             <div className="hidden lg:mb-3 lg:flex lg:items-center lg:justify-between lg:gap-3">
               <h1 className="text-lg font-bold tracking-tight text-ink">
                 {activeView === "checklist"
@@ -2144,6 +2193,23 @@ export default function BenefitsHubClient() {
       </main>
 
       {/* Modals, Drawers & Mobile PWA Nav */}
+      <CorridorShareModal
+        open={shareModalOpen}
+        onClose={() => setShareModalOpen(false)}
+        profile={profile}
+        benefits={benefits}
+        homeStateLabel={getStateName(profile.home_state)}
+        campusStateLabel={getStateName(profile.campus_state)}
+        selectedCampusName={
+          selectedUniPreset &&
+          selectedUniPreset.campusState === profile.campus_state
+            ? selectedUniPreset.fullName
+            : null
+        }
+        shareUrl={shareDeepLink}
+        lang={lang}
+      />
+
       <SpotlightSearchModal
         open={spotlightOpen}
         onClose={() => setSpotlightOpen(false)}

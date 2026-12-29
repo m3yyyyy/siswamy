@@ -23,6 +23,7 @@ interface QuickSummaryCardProps {
   campusStateLabel?: string;
   shareUrl?: string;
   variant?: "default" | "floatingDark";
+  onOpenShareCard?: () => void;
 }
 
 export interface StackableSummary {
@@ -206,6 +207,7 @@ export default function QuickSummaryCard({
   campusStateLabel,
   shareUrl,
   variant = "default",
+  onOpenShareCard,
 }: QuickSummaryCardProps) {
   const nowMs = useSyncExternalStore(
     subscribeNoop,
@@ -373,18 +375,32 @@ export default function QuickSummaryCard({
             </span>
           </button>
 
-          <a
-            href={threadsHref}
-            target="_blank"
-            rel="noopener noreferrer"
-            className="relative inline-flex items-center justify-center gap-1.5 rounded-xl border border-line-strong bg-elevated/70 px-3 py-2 text-xs font-semibold text-ink transition hover:border-[#020AFD]/50 hover:bg-elevated dark:border-white/18 dark:bg-white/8 dark:text-white dark:hover:border-[#6C8CFF]/70 dark:hover:bg-white/14"
-          >
-            <Share2 className="h-3.5 w-3.5" />
-            <span>{lang === "ms" ? "Kongsi Threads" : "Share Threads"}</span>
-            <span className="absolute -right-1 -top-2 rounded-full bg-[#020AFD] px-1.5 py-0.5 text-[8px] font-bold uppercase tracking-wider text-white shadow-xs">
-              NEW
-            </span>
-          </a>
+          {onOpenShareCard ? (
+            <button
+              type="button"
+              onClick={() => {
+                playUiSound("tick");
+                onOpenShareCard();
+              }}
+              className="relative inline-flex items-center justify-center gap-1.5 rounded-xl border border-line-strong bg-elevated/70 px-3 py-2 text-xs font-semibold text-ink transition hover:border-[#020AFD]/50 hover:bg-elevated dark:border-white/18 dark:bg-white/8 dark:text-white dark:hover:border-[#6C8CFF]/70 dark:hover:bg-white/14 cursor-pointer"
+            >
+              <Share2 className="h-3.5 w-3.5" />
+              <span>{lang === "ms" ? "Kongsi Kad" : "Share Card"}</span>
+              <span className="absolute -right-1 -top-2 rounded-full bg-[#020AFD] px-1.5 py-0.5 text-[8px] font-bold uppercase tracking-wider text-white shadow-xs">
+                NEW
+              </span>
+            </button>
+          ) : (
+            <a
+              href={threadsHref}
+              target="_blank"
+              rel="noopener noreferrer"
+              className="relative inline-flex items-center justify-center gap-1.5 rounded-xl border border-line-strong bg-elevated/70 px-3 py-2 text-xs font-semibold text-ink transition hover:border-[#020AFD]/50 hover:bg-elevated dark:border-white/18 dark:bg-white/8 dark:text-white dark:hover:border-[#6C8CFF]/70 dark:hover:bg-white/14"
+            >
+              <Share2 className="h-3.5 w-3.5" />
+              <span>{lang === "ms" ? "Kongsi Threads" : "Share Threads"}</span>
+            </a>
+          )}
         </div>
       </div>
     );
@@ -479,17 +495,33 @@ export default function QuickSummaryCard({
             </span>
           </button>
 
-          <a
-            href={threadsShareUrl}
-            target="_blank"
-            rel="noopener noreferrer"
-            className="inline-flex items-center justify-center gap-1.5 rounded-xl border border-line bg-elevated/60 px-2.5 py-2 text-[11px] font-semibold text-ink-secondary transition hover:border-line-strong hover:text-ink"
-          >
-            <Share2 className="h-3.5 w-3.5 shrink-0" />
-            <span className="truncate">
-              {lang === "ms" ? "Kongsi Threads" : "Share Threads"}
-            </span>
-          </a>
+          {onOpenShareCard ? (
+            <button
+              type="button"
+              onClick={() => {
+                playUiSound("tick");
+                onOpenShareCard();
+              }}
+              className="inline-flex items-center justify-center gap-1.5 rounded-xl border border-[#020AFD]/35 bg-[#020AFD]/10 px-2.5 py-2 text-[11px] font-semibold text-[#020AFD] transition hover:bg-[#020AFD] hover:text-white dark:border-[#4F6BFF]/45 dark:bg-[#4F6BFF]/16 dark:text-[#A5B8FF] dark:hover:bg-[#4F6BFF] dark:hover:text-white cursor-pointer"
+            >
+              <Share2 className="h-3.5 w-3.5 shrink-0" />
+              <span className="truncate">
+                {lang === "ms" ? "Kongsi Kad" : "Share Card"}
+              </span>
+            </button>
+          ) : (
+            <a
+              href={threadsShareUrl}
+              target="_blank"
+              rel="noopener noreferrer"
+              className="inline-flex items-center justify-center gap-1.5 rounded-xl border border-line bg-elevated/60 px-2.5 py-2 text-[11px] font-semibold text-ink-secondary transition hover:border-line-strong hover:text-ink"
+            >
+              <Share2 className="h-3.5 w-3.5 shrink-0" />
+              <span className="truncate">
+                {lang === "ms" ? "Kongsi Threads" : "Share Threads"}
+              </span>
+            </a>
+          )}
         </div>
       </div>
 
