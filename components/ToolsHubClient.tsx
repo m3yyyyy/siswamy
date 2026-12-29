@@ -21,13 +21,17 @@ import { ThemeToggle } from "@/components/ThemeProvider";
 import CommunityUpdateBanner from "@/components/CommunityUpdateBanner";
 import ReportBenefitModal from "@/components/ReportBenefitModal";
 import WorkspaceNavSwitcher from "@/components/WorkspaceNavSwitcher";
+import SemesterGpaTool from "@/components/SemesterGpaTool";
+import SemesterBudgetTool from "@/components/SemesterBudgetTool";
+import MySavedPlanSidebar from "@/components/MySavedPlanSidebar";
+import type { SavedPlanBenefit, SavedPlanCompetition } from "@/lib/tools/savedPlanCatalog";
 import { STATE_OPTIONS, type IncomeTier, type MalaysianState } from "@/lib/benefits/types";
 import { playUiSound } from "@/lib/ui/sound";
 
 const LANG_STORAGE_KEY = "siswamy_lang_v1";
 const PROFILE_STORAGE_KEY = "siswamy_profile_v1";
 
-type ToolTab = "cgpa" | "income" | "ptptn";
+type ToolTab = "cgpa" | "gpa" | "income" | "ptptn" | "budget";
 
 // DOSM Household Income Survey 2024 state T20 thresholds (verified key states + national fallback RM12,680)
 const STATE_T20_RM: Record<MalaysianState, number> = {
@@ -78,7 +82,15 @@ function classifyDosm2024(rm: number): DecileResult {
   return { tier: "T20", decile: "D10", legacyCode: "T2", rangeLabel: "≥ RM16,520" };
 }
 
-export default function ToolsHubClient() {
+interface ToolsHubClientProps {
+  savedBenefits?: SavedPlanBenefit[];
+  savedCompetitions?: SavedPlanCompetition[];
+}
+
+export default function ToolsHubClient({
+  savedBenefits = [],
+  savedCompetitions = [],
+}: ToolsHubClientProps) {
   const [lang, setLang] = useState<"en" | "ms">("en");
   const [activeTab, setActiveTab] = useState<ToolTab>("cgpa");
   const [feedbackOpen, setFeedbackOpen] = useState(false);
@@ -113,6 +125,8 @@ export default function ToolsHubClient() {
       const tab = params.get("tool")?.toLowerCase();
       if (tab === "income" || tab === "b40") setActiveTab("income");
       else if (tab === "ptptn" || tab === "ujrah") setActiveTab("ptptn");
+      else if (tab === "gpa" || tab === "semester") setActiveTab("gpa");
+      else if (tab === "budget" || tab === "allowance") setActiveTab("budget");
     }
   }, []);
 
@@ -271,7 +285,7 @@ export default function ToolsHubClient() {
       </header>
 
       {/* Main Calculator Workspace */}
-      <main className="mx-auto w-full max-w-[1160px] flex-1 px-4 py-7 sm:px-6 sm:py-9">
+      <main className="mx-auto w-full max-w-[1280px] flex-1 px-4 py-7 sm:px-6 sm:py-9">
         {/* Header */}
         <div className="flex flex-col gap-4 sm:flex-row sm:items-end sm:justify-between">
           <div>
@@ -295,47 +309,34 @@ export default function ToolsHubClient() {
         </div>
 
         {/* 3-Tab Segmented Switcher */}
-        <div className="mt-6 flex justify-start sm:justify-center">
-          <div className="inline-flex max-w-full items-center gap-1 overflow-x-auto rounded-full border border-line bg-elevated/75 p-1 no-scrollbar">
+        <div className="mb-6 flex items-center gap-1.5 overflow-x-auto pb-1 [scrollbar-width:none] [&::-webkit-scrollbar]:hidden">
+          <div className="inline-flex min-w-max items-center gap-1 rounded-full border border-line bg-elevated/80 p-1 shadow-2xs">
             {(
               [
-                {
-                  id: "cgpa",
-                  en: "CGPA Waiver Planner",
-                  ms: "Perancang PNGK",
-                  Icon: TrendingUp,
-                },
-                {
-                  id: "income",
-                  en: "B40 / M40 / T20 Check",
-                  ms: "Semak B40 / M40 / T20",
-                  Icon: Landmark,
-                },
-                {
-                  id: "ptptn",
-                  en: "PTPTN Ujrah Estimator",
-                  ms: "Anggaran Ujrah PTPTN",
-                  Icon: Coins,
-                },
-              ] as const
-            ).map(({ id, en, ms, Icon }) => {
-              const active = activeTab === id;
+                { id: "cgpa", en: "First-Class CGPA", ms: "PNGK Kelas Pertama" },
+                { id: "gpa", en: "Semester GPA", ms: "GPA Semester" },
+                { id: "income", en: "DOSM B40 / M40", ms: "DOSM B40 / M40" },
+                { id: "ptptn", en: "PTPTN Loan", ms: "Pinjaman PTPTN" },
+                { id: "budget", en: "Semester Budget", ms: "Bajet Semester" },
+              ] as Array<{ id: ToolTab; en: string; ms: string }>
+            ).map((tabItem) => {
+              const active = activeTab === tabItem.id;
               return (
                 <button
-                  key={id}
+                  key={tabItem.id}
                   type="button"
                   onClick={() => {
                     playUiSound("switch");
-                    setActiveTab(id);
+                    setActiveTab(tabItem.id);
                   }}
-                  className={`inline-flex shrink-0 items-center gap-1.5 rounded-full px-4 py-2 text-xs font-semibold transition cursor-pointer ${
+                  aria-pressed={active}
+                  className={`whitespace-nowrap rounded-full px-3.5 py-1.5 text-xs font-semibold transition cursor-pointer ${
                     active
                       ? "bg-[#020AFD] text-white shadow-xs dark:bg-[#4F6BFF]"
                       : "text-ink-secondary hover:text-ink"
                   }`}
                 >
-                  <Icon className="h-3.5 w-3.5" />
-                  <span>{lang === "ms" ? ms : en}</span>
+                  {lang === "ms" ? tabItem.ms : tabItem.en}
                 </button>
               );
             })}
@@ -343,6 +344,8 @@ export default function ToolsHubClient() {
         </div>
 
         {/* TAB 1: CGPA -> FIRST-CLASS WAIVER PLANNER */}
+                <div className="grid grid-cols-1 gap-6 lg:grid-cols-[minmax(0,1fr)_340px] lg:items-start">
+          <div className="min-w-0">
         {activeTab === "cgpa" && (
           <motion.div
             key="tab-cgpa"
@@ -1137,6 +1140,18 @@ export default function ToolsHubClient() {
             </section>
           </motion.div>
         )}
+        {activeTab === "gpa" && <SemesterGpaTool lang={lang} />}
+
+        {activeTab === "budget" && <SemesterBudgetTool lang={lang} />}
+          </div>
+
+          <MySavedPlanSidebar
+            lang={lang}
+            catalogBenefits={savedBenefits}
+            catalogCompetitions={savedCompetitions}
+          />
+        </div>
+
         <CommunityUpdateBanner
           route="/tools"
           lang={lang}
@@ -1158,19 +1173,16 @@ export default function ToolsHubClient() {
       {/* Quiet Editorial Footer */}
       <footer className="border-t border-line bg-surface/80 backdrop-blur-xs">
         <div className="mx-auto flex w-full max-w-[1280px] flex-wrap items-center justify-between gap-2 px-4 py-3 text-[11px] text-ink-muted sm:px-6">
-          <span>
-            SiswaMY:{" "}
-            {lang === "ms"
-              ? "Pengiraan terus di pelayar"
-              : "Client-side calculators"}
-          </span>
-          <div className="flex items-center gap-4">
+          <span className="font-semibold text-ink-secondary">SiswaMY</span>
+          <div className="flex items-center gap-2.5">
             <Link href="/benefits" className="hover:text-ink">
               {lang === "ms" ? "Bantuan" : "Benefits"}
             </Link>
+            <span aria-hidden="true" className="h-1 w-1 rounded-full bg-ink-muted/50" />
             <Link href="/certs" className="hover:text-ink">
               {lang === "ms" ? "Sijil" : "Certs"}
             </Link>
+            <span aria-hidden="true" className="h-1 w-1 rounded-full bg-ink-muted/50" />
             <Link href="/compete" className="hover:text-ink">
               {lang === "ms" ? "Pertandingan" : "Compete"}
             </Link>

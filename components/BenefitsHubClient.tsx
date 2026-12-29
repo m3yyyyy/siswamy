@@ -45,7 +45,6 @@ import QuickSummaryCard, {
 } from "@/components/QuickSummaryCard";
 import CommunityUpdateBanner from "@/components/CommunityUpdateBanner";
 import CorridorShareModal from "@/components/CorridorShareModal";
-import { getUniversityPresetById, type UniversityPreset } from "@/lib/benefits/universityPresets";
 import PortalReturnToast from "@/components/PortalReturnToast";
 import ReportBenefitModal, { type ReportTargetItem } from "@/components/ReportBenefitModal";
 import SpotlightSearchModal from "@/components/SpotlightSearchModal";
@@ -640,7 +639,6 @@ export default function BenefitsHubClient() {
     target: ReportTargetItem | null;
     mode: "OUTDATED" | "MISSING" | "FEEDBACK";
   } | null>(null);
-  const [selectedUniId, setSelectedUniId] = useState<string | null>(null);
   const [shareModalOpen, setShareModalOpen] = useState(false);
 
   const mapSectionRef = useRef<HTMLDivElement>(null);
@@ -703,20 +701,11 @@ export default function BenefitsHubClient() {
         const tier = params.get("tier")?.toUpperCase() as StudentProfile["income_tier"] | undefined;
         const tab = params.get("tab")?.toLowerCase();
         const fac = params.get("faculty")?.toUpperCase() as CertFaculty | undefined;
-        const uniParam = params.get("uni")?.toLowerCase() ?? null;
-        const uniPreset = getUniversityPresetById(uniParam);
 
         const validStates = new Set(STATE_OPTIONS.map((s) => s.code));
         const validTiers = new Set(["B40", "M40", "T20"]);
         const next: StudentProfile = { ...DEFAULT_PROFILE };
         let profileChanged = false;
-
-        if (uniPreset) {
-          next.campus_state = uniPreset.campusState;
-          next.institution_type = uniPreset.institutionType;
-          setSelectedUniId(uniPreset.id);
-          profileChanged = true;
-        }
         if (from && validStates.has(from)) {
           next.home_state = from;
           profileChanged = true;
@@ -793,25 +782,18 @@ export default function BenefitsHubClient() {
     key: K,
     value: StudentProfile[K]
   ) {
-    if (key === "campus_state" || key === "institution_type") {
-      setSelectedUniId(null);
-    }
     const next = { ...profile, [key]: value };
     setProfile(next);
     void runMatch(next);
   }
 
-  function applyPersona(nextProfile: StudentProfile, keepUniId = false) {
-    if (!keepUniId) {
-      setSelectedUniId(null);
-    }
+  function applyPersona(nextProfile: StudentProfile) {
     setProfile(nextProfile);
     setSelectedGroup("ALL");
     void runMatch(nextProfile);
   }
 
   function swapStates() {
-    setSelectedUniId(null);
     const next: StudentProfile = {
       ...profile,
       home_state: profile.campus_state,
@@ -896,9 +878,6 @@ export default function BenefitsHubClient() {
     if (profile.income_tier !== DEFAULT_PROFILE.income_tier) {
       params.set("tier", profile.income_tier);
     }
-    if (selectedUniId) {
-      params.set("uni", selectedUniId);
-    }
     if (activeView === "saved") {
       params.set("tab", "saved");
     } else if (activeView === "checklist") {
@@ -920,40 +899,19 @@ export default function BenefitsHubClient() {
     activeView,
     selectedGroup,
     certFaculty,
-    selectedUniId,
   ]);
 
-  const selectedUniPreset = useMemo(
-    () => getUniversityPresetById(selectedUniId),
-    [selectedUniId]
-  );
 
-  function handleSelectUniversityPreset(preset: UniversityPreset | null) {
-    if (!preset) {
-      setSelectedUniId(null);
-      return;
-    }
-    setSelectedUniId(preset.id);
-    applyPersona(
-      {
-        ...profile,
-        campus_state: preset.campusState,
-        institution_type: preset.institutionType,
-      },
-      true
-    );
-  }
 
   const shareDeepLink = useMemo(() => {
     const params = new URLSearchParams();
     params.set("from", profile.home_state);
     params.set("to", profile.campus_state);
     params.set("tier", profile.income_tier);
-    if (selectedUniId) params.set("uni", selectedUniId);
     const tabVal = GROUP_TO_TAB_PARAM[selectedGroup];
     if (tabVal) params.set("tab", tabVal);
     return `https://siswamy.vercel.app/benefits?${params.toString()}`;
-  }, [profile.home_state, profile.campus_state, profile.income_tier, selectedGroup, selectedUniId]);
+  }, [profile.home_state, profile.campus_state, profile.income_tier, selectedGroup]);
 
   const certFacultyCounts = useMemo(() => {
     const counts: Record<CertFaculty, number> = {
@@ -1471,13 +1429,6 @@ export default function BenefitsHubClient() {
                   lang={lang}
                   benefits={benefits}
                   onSelectBenefit={setSelectedBenefit}
-                  selectedUniId={
-                    selectedUniPreset &&
-                    selectedUniPreset.campusState === profile.campus_state
-                      ? selectedUniPreset.id
-                      : null
-                  }
-                  onSelectUniversity={handleSelectUniversityPreset}
                 />
               </motion.div>
             )}
@@ -1529,13 +1480,6 @@ export default function BenefitsHubClient() {
                 lang={lang}
                 benefits={benefits}
                 onSelectBenefit={setSelectedBenefit}
-                selectedUniId={
-                  selectedUniPreset &&
-                  selectedUniPreset.campusState === profile.campus_state
-                    ? selectedUniPreset.id
-                    : null
-                }
-                onSelectUniversity={handleSelectUniversityPreset}
               />
 
               <div className="pointer-events-none absolute inset-x-4 bottom-5 z-20 flex justify-center">
@@ -2203,12 +2147,6 @@ export default function BenefitsHubClient() {
         benefits={benefits}
         homeStateLabel={getStateName(profile.home_state)}
         campusStateLabel={getStateName(profile.campus_state)}
-        selectedCampusName={
-          selectedUniPreset &&
-          selectedUniPreset.campusState === profile.campus_state
-            ? selectedUniPreset.fullName
-            : null
-        }
         shareUrl={shareDeepLink}
         lang={lang}
       />
