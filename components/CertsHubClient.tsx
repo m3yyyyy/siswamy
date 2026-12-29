@@ -469,7 +469,7 @@ export default function CertsHubClient() {
               <span className="inline-flex items-center gap-1 rounded-full bg-[#424E2D]/12 px-2.5 py-0.5 text-[11px] font-semibold text-[#424E2D] dark:bg-[#8B915C]/22 dark:text-[#CFD5A2]">
                 <Sparkles className="h-3 w-3" />
                 <span>
-                  {loading ? "—" : certs.length}{" "}
+                  {loading ? "-" : certs.length}{" "}
                   {lang === "ms" ? "Sijil Disahkan" : "Verified Certs"}
                 </span>
               </span>

@@ -147,7 +147,7 @@ export default function FreshieHeroCard({
               {completedCount}/{totalCount}
             </span>
             <span className="text-[10px] font-medium text-ink-muted">
-              {lang === "ms" ? `Tugasan · ${pct}%` : `Tasks · ${pct}%`}
+              {lang === "ms" ? `Tugasan (${pct}%)` : `Tasks (${pct}%)`}
             </span>
           </div>
         </button>

@@ -113,7 +113,7 @@ export default function BenefitDetailDrawer({
             <div className="flex items-center justify-between gap-3 border-b border-line px-5 py-4">
               <div className="min-w-0">
                 <p className="truncate font-mono text-[11px] font-semibold uppercase tracking-wider text-emerald-600 dark:text-emerald-400">
-                  {benefit.provider_name} · {CATEGORY_LABELS[benefit.category][lang]}
+                  {benefit.provider_name} / {CATEGORY_LABELS[benefit.category][lang]}
                 </p>
                 <h2 className="mt-0.5 truncate text-base font-bold text-ink">
                   {title}
@@ -230,7 +230,7 @@ export default function BenefitDetailDrawer({
                         {lang === "ms" ? "Pengajian" : "Study"}
                       </p>
                       <p className="truncate font-semibold text-ink">
-                        {getEducationLabel(profile.education_level, lang)} · {getInstitutionLabel(profile.institution_type, lang)}
+                        {getEducationLabel(profile.education_level, lang)}, {getInstitutionLabel(profile.institution_type, lang)}
                       </p>
                     </div>
                   </div>
@@ -241,7 +241,7 @@ export default function BenefitDetailDrawer({
                         {lang === "ms" ? "Isi Rumah" : "Household"}
                       </p>
                       <p className="truncate font-semibold text-ink">
-                        {profile.income_tier} · {profile.age}{lang === "ms" ? " thn" : "y"}
+                        {profile.income_tier}, {profile.age}{lang === "ms" ? " thn" : "y"}
                       </p>
                     </div>
                   </div>

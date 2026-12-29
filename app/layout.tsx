@@ -30,7 +30,7 @@ export const viewport: Viewport = {
 export const metadata: Metadata = {
   metadataBase: new URL(siteUrl),
   title: {
-    default: "SiswaMY Benefits Hub — Malaysian Student Grants, Zakat & Perks",
+    default: "SiswaMY Benefits Hub | Malaysian Student Grants, Zakat & Perks",
     template: "%s",
   },
   description:
@@ -55,7 +55,7 @@ export const metadata: Metadata = {
     title: "SiswaMY",
   },
   openGraph: {
-    title: "SiswaMY Benefits Hub — Malaysian Student Grants, Zakat & Perks",
+    title: "SiswaMY Benefits Hub | Malaysian Student Grants, Zakat & Perks",
     description:
       "Match federal aid, state IPT grants, Zakat schemes, transit passes and .edu.my discounts in one place.",
     url: siteUrl,

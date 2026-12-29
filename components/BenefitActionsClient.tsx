@@ -25,7 +25,7 @@ export default function BenefitActionsClient({
   const [showReport, setShowReport] = useState(false);
 
   const waText = encodeURIComponent(
-    `${benefit.title_en} (${benefit.value_highlight}) — check eligibility on SiswaMY: ${shareUrl}`
+    `${benefit.title_en} (${benefit.value_highlight}). Check eligibility on SiswaMY: ${shareUrl}`
   );
 
   async function handleCopy() {

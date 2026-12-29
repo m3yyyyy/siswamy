@@ -300,9 +300,9 @@ export default function QuickSummaryCard({
         <div className="flex items-center justify-between gap-2">
           <div className="flex items-center gap-2 text-[11px] font-semibold text-ink-secondary dark:text-white/75">
             <span>{lang === "ms" ? "Ringkasan Pantas" : "Quick Summary"}</span>
-            <span className="text-ink-muted/60 dark:text-white/35">·</span>
+            <span className="text-ink-muted/60 dark:text-white/35">/</span>
             <span className="tabular-nums text-ink dark:text-white">
-              {loading ? "—" : summary.matchedCount}{" "}
+              {loading ? "-" : summary.matchedCount}{" "}
               {lang === "ms" ? "Padanan" : "Matches"}
             </span>
           </div>
@@ -329,7 +329,7 @@ export default function QuickSummaryCard({
         <div className="mt-1.5 flex items-baseline gap-2">
           <p className="font-mono text-2xl font-extrabold tracking-tight text-[#020AFD] dark:text-[#6C8CFF]">
             {loading ? (
-              "RM—"
+              "RM-"
             ) : (
               <>
                 RM <AnimatedRm value={summary.stackableRm} />+
@@ -340,8 +340,8 @@ export default function QuickSummaryCard({
 
         <p className="mt-0.5 text-[11px] text-ink-muted dark:text-white/70">
           {lang === "ms"
-            ? "Tunai & Bantuan Boleh Digabung · Anggaran"
-            : "Stackable Cash & Aid · Estimated"}
+            ? "Tunai & Bantuan Boleh Digabung (Anggaran)"
+            : "Stackable Cash & Aid (Estimated)"}
         </p>
         {certCount > 0 && (
           <p className="mt-0.5 text-[11px] font-medium text-[#424E2D] dark:text-[#CFC2A4]">
@@ -398,7 +398,7 @@ export default function QuickSummaryCard({
             {lang === "ms" ? "Ringkasan Pantas" : "Quick Summary"}
           </h2>
           <span className="rounded-full bg-emerald-500/12 px-2 py-0.5 font-mono text-[11px] font-semibold text-emerald-700 dark:text-emerald-300">
-            {loading ? "—" : summary.matchedCount}{" "}
+            {loading ? "-" : summary.matchedCount}{" "}
             {lang === "ms" ? "padanan" : "matched"}
           </span>
         </div>
@@ -406,12 +406,12 @@ export default function QuickSummaryCard({
         {/* Realistic Stackable Cash & Aid Figure */}
         <div>
           <p className="font-mono text-3xl font-bold tracking-tight text-emerald-600 dark:text-emerald-400">
-            {loading ? "RM—" : <>RM<AnimatedRm value={summary.stackableRm} />+</>}
+            {loading ? "RM-" : <>RM<AnimatedRm value={summary.stackableRm} />+</>}
           </p>
           <p className="mt-1 text-xs font-medium text-ink-secondary">
             {lang === "ms"
-              ? "Tunai, Sijil & Bantuan Boleh Digabung · Anggaran"
-              : "Stackable Aid, Perks & Certs · Estimated value"}
+              ? "Tunai, Sijil & Bantuan Boleh Digabung (Anggaran)"
+              : "Stackable Aid, Perks & Certs (Estimated)"}
           </p>
           {summary.majorAidCount > 0 && (
             <p className="mt-0.5 text-[11px] text-ink-muted">
@@ -442,7 +442,7 @@ export default function QuickSummaryCard({
           <span className="flex min-w-0 items-center gap-2 text-xs font-semibold">
             <AlertTriangle className="h-3.5 w-3.5 shrink-0 text-amber-600 dark:text-amber-400" />
             <span className="truncate">
-              {loading ? "—" : closingSoonCount}{" "}
+              {loading ? "-" : closingSoonCount}{" "}
               {lang === "ms"
                 ? "Tutup / Dibuka Terdekat"
                 : "Closing Soon & Opening"}
@@ -503,7 +503,7 @@ export default function QuickSummaryCard({
         <span className="flex min-w-0 items-center gap-2">
           <Send className="h-3.5 w-3.5 shrink-0 text-sky-500" />
           <span className="truncate font-medium">
-            @siswamy_reminders_bot ·{" "}
+            @siswamy_reminders_bot:{" "}
             <span className="text-ink-muted">
               {lang === "ms" ? "Peringatan 9 pagi" : "9 AM alerts"}
             </span>

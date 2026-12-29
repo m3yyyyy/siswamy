@@ -67,7 +67,7 @@ function buildStoredDetails(parsed: z.infer<typeof reportSchema>): string | null
     Boolean(parsed.entity_title && (!parsed.benefit_id || !UUID_REGEX.test(parsed.benefit_id)));
 
   if (hasContextTag) {
-    const header = `[${parsed.submission_kind} · ${parsed.source_route}]${
+    const header = `[${parsed.submission_kind} | ${parsed.source_route}]${
       parsed.entity_title ? ` ${parsed.entity_title}` : ""
     }`;
     parts.push(header);

@@ -280,16 +280,16 @@ const ROLLING_CORRIDORS: RollingCorridor[] = [
     highlightMs: "Zakat + Geran Negeri",
     originCardTitleEn: "Kelantan",
     originCardTitleMs: "Kelantan",
-    originCardSubEn: "MAIK Zakat · YAKIN IPT Aid",
-    originCardSubMs: "Zakat MAIK · Bantuan YAKIN",
+    originCardSubEn: "MAIK Zakat, YAKIN IPT Aid",
+    originCardSubMs: "Zakat MAIK, Bantuan YAKIN",
     destCardTitleEn: "Selangor",
     destCardTitleMs: "Selangor",
-    destCardSubEn: "LZS Zakat · My50 Transit",
-    destCardSubMs: "Zakat LZS · Pas My50",
+    destCardSubEn: "LZS Zakat, My50 Transit",
+    destCardSubMs: "Zakat LZS, Pas My50",
     extraCardTitleEn: "PTPTN & Federal",
     extraCardTitleMs: "PTPTN & Persekutuan",
-    extraCardSubEn: "RM1,500 WPP · Tuition Track",
-    extraCardSubMs: "WPP RM1,500 · Laluan Yuran",
+    extraCardSubEn: "RM1,500 WPP, Tuition Track",
+    extraCardSubMs: "WPP RM1,500, Laluan Yuran",
     viewBox: [-28, -32, 336, 316],
     bowFactor: -0.26,
     isFlight: false,
@@ -305,12 +305,12 @@ const ROLLING_CORRIDORS: RollingCorridor[] = [
     highlightMs: "FlySiswa RM400 + BKNS",
     originCardTitleEn: "Sabah",
     originCardTitleMs: "Sabah",
-    originCardSubEn: "BUDI RM2,000 · BKNS Grant",
-    originCardSubMs: "BUDI RM2,000 · Geran BKNS",
+    originCardSubEn: "BUDI RM2,000, BKNS Grant",
+    originCardSubMs: "BUDI RM2,000, Geran BKNS",
     destCardTitleEn: "Kuala Lumpur",
     destCardTitleMs: "Kuala Lumpur",
-    destCardSubEn: "MAIWP Aid · RapidKL Pass",
-    destCardSubMs: "Bantuan MAIWP · Pas RapidKL",
+    destCardSubEn: "MAIWP Aid, RapidKL Pass",
+    destCardSubMs: "Bantuan MAIWP, Pas RapidKL",
     extraCardTitleEn: "FlySiswa",
     extraCardTitleMs: "FlySiswa",
     extraCardSubEn: "RM400 Student Flight Voucher",
@@ -330,16 +330,16 @@ const ROLLING_CORRIDORS: RollingCorridor[] = [
     highlightMs: "Bantuan IPT + Transit",
     originCardTitleEn: "Penang",
     originCardTitleMs: "Pulau Pinang",
-    originCardSubEn: "i-Bita IPT Aid · Zakat PP",
-    originCardSubMs: "Bantuan i-Bita · Zakat PP",
+    originCardSubEn: "i-Bita IPT Aid, Zakat PP",
+    originCardSubMs: "Bantuan i-Bita, Zakat PP",
     destCardTitleEn: "Johor",
     destCardTitleMs: "Johor",
-    destCardSubEn: "MAINJ Zakat · YPJ Support",
-    destCardSubMs: "Zakat MAINJ · Sokongan YPJ",
+    destCardSubEn: "MAINJ Zakat, YPJ Support",
+    destCardSubMs: "Zakat MAINJ, Sokongan YPJ",
     extraCardTitleEn: "Student Perks",
     extraCardTitleMs: "Manfaat Pelajar",
-    extraCardSubEn: "Federal Grants · .edu.my Tools",
-    extraCardSubMs: "Geran Pusat · Alat .edu.my",
+    extraCardSubEn: "Federal Grants, .edu.my Tools",
+    extraCardSubMs: "Geran Pusat, Alat .edu.my",
     viewBox: [-22, -24, 332, 314],
     bowFactor: -0.24,
     isFlight: false,
@@ -355,12 +355,12 @@ const ROLLING_CORRIDORS: RollingCorridor[] = [
     highlightMs: "FlySiswa + Yayasan Sarawak",
     originCardTitleEn: "Sarawak",
     originCardTitleMs: "Sarawak",
-    originCardSubEn: "Yayasan Sarawak · Laptop Aid",
-    originCardSubMs: "Yayasan Sarawak · Baucar Laptop",
+    originCardSubEn: "Yayasan Sarawak, Laptop Aid",
+    originCardSubMs: "Yayasan Sarawak, Baucar Laptop",
     destCardTitleEn: "Selangor",
     destCardTitleMs: "Selangor",
-    destCardSubEn: "Campus Transit · Student Pass",
-    destCardSubMs: "Transit Kampus · Pas Pelajar",
+    destCardSubEn: "Campus Transit, Student Pass",
+    destCardSubMs: "Transit Kampus, Pas Pelajar",
     extraCardTitleEn: "FlySiswa",
     extraCardTitleMs: "FlySiswa",
     extraCardSubEn: "RM400 Student Flight Voucher",
@@ -1133,7 +1133,7 @@ export default function MainHubGateway() {
                       ? activeCorridor.labelMs
                       : activeCorridor.labelEn}
                   </span>
-                  <span className="hidden text-ink-muted sm:inline">·</span>
+                  <span className="hidden text-ink-muted sm:inline">/</span>
                   <span className="hidden text-ink-muted sm:inline">
                     {lang === "ms"
                       ? activeCorridor.highlightMs
@@ -1516,7 +1516,7 @@ export default function MainHubGateway() {
       <footer className="border-t border-line bg-surface/80 backdrop-blur-xs">
         <div className="mx-auto flex w-full max-w-[1440px] flex-wrap items-center justify-between gap-3 px-4 py-3 text-[11px] text-ink-muted sm:px-6">
           <span>
-            SiswaMY ·{" "}
+            SiswaMY:{" "}
             {lang === "ms"
               ? "Direktori Bantuan & Sijil Pelajar Rasmi Malaysia"
               : "Official Malaysian Student Aid & Certification Directory"}
@@ -1536,8 +1536,8 @@ export default function MainHubGateway() {
             </Link>
             <span>
               {lang === "ms"
-                ? "Direktori rasmi · Tanpa log masuk"
-                : "Verified student directory · No login required"}
+                ? "Direktori rasmi, tanpa log masuk"
+                : "Verified student directory, no login required"}
             </span>
           </div>
         </div>

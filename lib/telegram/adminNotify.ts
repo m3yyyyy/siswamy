@@ -40,7 +40,7 @@ export async function notifyAdminNewReport(
 
   const lines: string[] = [
     `<b>${badge}</b>`,
-    `<b>Route:</b> <code>${escapeHtml(payload.sourceRoute || "/benefits")}</code> · <code>${escapeHtml(payload.reportType)}</code>`,
+    `<b>Route:</b> <code>${escapeHtml(payload.sourceRoute || "/benefits")}</code> | <code>${escapeHtml(payload.reportType)}</code>`,
   ];
 
   if (payload.entityTitle) {
@@ -58,7 +58,7 @@ export async function notifyAdminNewReport(
 
   lines.push(
     payload.savedToDb
-      ? `<b>Queue:</b> Saved in Supabase · ${escapeHtml(siteBase)}/admin/triage`
+      ? `<b>Queue:</b> Saved in Supabase (${escapeHtml(siteBase)}/admin/triage)`
       : `<b>Queue:</b> Telegram-only (run optional DB nullable migration to also list in /admin/triage)`
   );
 

@@ -18,8 +18,8 @@ export const PROVIDER_TYPE_LABELS: Record<
 };
 
 export const STATUS_LABELS: Record<BenefitStatus, { en: string; ms: string }> = {
-  ACTIVE: { en: "Verified · Open", ms: "Disahkan · Aktif" },
-  UPCOMING: { en: "Verified · Upcoming", ms: "Disahkan · Akan Dibuka" },
+  ACTIVE: { en: "Open & Verified", ms: "Aktif & Disahkan" },
+  UPCOMING: { en: "Upcoming (Verified)", ms: "Akan Dibuka (Disahkan)" },
   EXPIRED: { en: "Cycle Closed", ms: "Permohonan Ditutup" },
   PAUSED: { en: "Paused", ms: "Ditangguhkan" },
 };

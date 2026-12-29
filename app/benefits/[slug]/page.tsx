@@ -62,11 +62,11 @@ export async function generateMetadata({
 }): Promise<Metadata> {
   const { slug } = await params;
   const benefit = getBenefitBySlug(slug);
-  if (!benefit) return { title: "Benefit Not Found — SiswaMY" };
+  if (!benefit) return { title: "Benefit Not Found | SiswaMY" };
 
   const siteUrl = getSiteUrl();
   const canonicalUrl = `${siteUrl}/benefits/${benefit.slug}`;
-  const description = `${benefit.value_highlight} — ${benefit.summary_en}`.slice(
+  const description = `${benefit.value_highlight}: ${benefit.summary_en}`.slice(
     0,
     160
   );
@@ -76,7 +76,7 @@ export async function generateMetadata({
     description,
     alternates: { canonical: canonicalUrl },
     openGraph: {
-      title: `${benefit.title_en} — ${benefit.value_highlight}`,
+      title: `${benefit.title_en} (${benefit.value_highlight})`,
       description,
       url: canonicalUrl,
       siteName: "SiswaMY Benefits Hub",
@@ -84,7 +84,7 @@ export async function generateMetadata({
     },
     twitter: {
       card: "summary_large_image",
-      title: `${benefit.title_en} — ${benefit.value_highlight}`,
+      title: `${benefit.title_en} (${benefit.value_highlight})`,
       description,
     },
   };

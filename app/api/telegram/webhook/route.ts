@@ -42,10 +42,10 @@ const HELP_TEXT = [
   "SiswaMY Deadline Reminder Bot",
   "",
   "Commands:",
-  "/state KTN SGR — Set home & campus state codes (e.g. JHR, KTN, SGR, SBH, SWK, WPKL)",
-  "/status — Check your active subscription",
-  "/stop — Pause deadline reminders",
-  "/help — Show this menu",
+  "/state KTN SGR - Set home & campus state codes (e.g. JHR, KTN, SGR, SBH, SWK, WPKL)",
+  "/status - Check your active subscription",
+  "/stop - Pause deadline reminders",
+  "/help - Show this menu",
 ].join("\n");
 
 export async function POST(req: Request) {

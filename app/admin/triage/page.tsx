@@ -5,7 +5,7 @@ import AdminTriageClient from "@/components/AdminTriageClient";
 import { isAdminAuthConfigured, isAdminAuthenticated } from "@/lib/admin/auth";
 
 export const metadata: Metadata = {
-  title: "Admin Triage — SiswaMY",
+  title: "Admin Triage | SiswaMY",
   robots: { index: false, follow: false },
 };
 

@@ -1104,7 +1104,7 @@ export default function BenefitsHubClient() {
               </select>
             </label>
 
-            <span className="text-ink-muted/50">·</span>
+            <span className="text-ink-muted/50">/</span>
 
             <label className="relative inline-flex items-center gap-0.5 rounded-full px-1.5 py-0.5 font-mono text-xs font-bold text-ink transition hover:bg-surface/80 cursor-pointer">
               <span>{profile.income_tier}</span>
@@ -1126,11 +1126,11 @@ export default function BenefitsHubClient() {
               </select>
             </label>
 
-            <span className="hidden text-ink-muted/50 2xl:inline">·</span>
+            <span className="hidden text-ink-muted/50 2xl:inline">/</span>
 
             <span className="hidden items-center gap-1.5 text-xs font-semibold text-ink 2xl:inline-flex">
               <span className="tabular-nums">
-                {loading ? "—" : benefits.length}{" "}
+                {loading ? "-" : benefits.length}{" "}
                 {lang === "ms" ? "Padanan Aktif" : "Active Matches"}
               </span>
               <span className="h-2 w-2 rounded-full bg-emerald-500" />
@@ -1223,7 +1223,7 @@ export default function BenefitsHubClient() {
               type="button"
               onClick={() => setProfileDrawerOpen(true)}
               aria-label="Edit student profile"
-              title={`${shortEdu} · ${shortInst} · ${profile.income_tier}`}
+              title={`${shortEdu}, ${shortInst}, ${profile.income_tier}`}
               className="inline-flex h-8 w-8 items-center justify-center rounded-full border border-line-strong bg-surface text-xs font-semibold text-ink shadow-2xs transition hover:border-[#020AFD]/50 cursor-pointer"
             >
               <UserRound className="h-4 w-4 text-[#020AFD] dark:text-[#7E96FF]" />
@@ -1328,7 +1328,7 @@ export default function BenefitsHubClient() {
             <span className="inline-flex items-center gap-1 text-[11px] font-semibold text-ink-secondary">
               <span className="h-1.5 w-1.5 rounded-full bg-emerald-500" />
               <span className="tabular-nums">
-                {loading ? "—" : benefits.length}
+                {loading ? "-" : benefits.length}
               </span>
               <span className="hidden sm:inline">
                 {lang === "ms" ? "padanan" : "matches"}
@@ -1377,7 +1377,7 @@ export default function BenefitsHubClient() {
               <div>
                 <p className="font-mono text-lg font-extrabold leading-tight tracking-tight text-[#020AFD] dark:text-[#6C8CFF]">
                   {loading
-                    ? "RM—"
+                    ? "RM-"
                     : `RM ${Math.round(stackableSummary.stackableRm).toLocaleString("en-MY")}+`}
                 </p>
                 <p className="text-[11px] text-ink-muted dark:text-white/70">
@@ -1539,7 +1539,7 @@ export default function BenefitsHubClient() {
                   </span>
                 </button>
                 <span className="font-mono text-xs font-semibold text-ink-muted tabular-nums">
-                  {loading ? "—" : visibleBenefits.length}{" "}
+                  {loading ? "-" : visibleBenefits.length}{" "}
                   {lang === "ms" ? "padanan" : "matches"}
                 </span>
               </div>
@@ -1629,7 +1629,7 @@ export default function BenefitsHubClient() {
                           : `Claim Tracker: ${savedTracker.claimed} of ${savedTracker.total} claimed`}
                         {savedTracker.applied > 0 && (
                           <span className="ml-1.5 font-medium text-amber-600 dark:text-amber-400">
-                            · {savedTracker.applied}{" "}
+                            / {savedTracker.applied}{" "}
                             {lang === "ms" ? "dimohon" : "applied"}
                           </span>
                         )}
@@ -1763,7 +1763,7 @@ export default function BenefitsHubClient() {
                 {/* Compact Saved + Sort Utility Bar (full width so category pills never crush on iPad) */}
                 <div className="flex w-full items-center justify-between gap-2">
                   <span className="text-xs font-medium text-ink-muted">
-                    {loading ? "—" : visibleBenefits.length}{" "}
+                    {loading ? "-" : visibleBenefits.length}{" "}
                     {lang === "ms" ? "padanan ditapis" : "filtered matches"}
                   </span>
                   <div className="flex items-center gap-2">
@@ -2105,7 +2105,7 @@ export default function BenefitsHubClient() {
           <div className="flex items-center gap-2">
             <span className="h-1.5 w-1.5 rounded-full bg-emerald-500" />
             <span>
-              SiswaMY ·{" "}
+              SiswaMY:{" "}
               {lang === "ms"
                 ? "Direktori bantuan rasmi untuk pelajar Malaysia"
                 : "Verified student aid directory for Malaysia"}

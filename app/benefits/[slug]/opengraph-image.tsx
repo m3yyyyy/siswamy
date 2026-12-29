@@ -122,7 +122,7 @@ export default async function BenefitOpenGraphImage({
         </div>
 
         <div style={{ display: "flex", fontSize: "20px", color: "#94a3b8" }}>
-          Verified {benefit?.last_verified_at.slice(0, 10) ?? "2026-12-24"} ·
+          Verified {benefit?.last_verified_at.slice(0, 10) ?? "2026-12-24"} |
           Check steps, docs & official portal on SiswaMY
         </div>
       </div>

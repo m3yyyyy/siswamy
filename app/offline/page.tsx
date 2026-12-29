@@ -11,7 +11,7 @@ import {
 import { ThemeToggle } from "@/components/ThemeProvider";
 
 export const metadata: Metadata = {
-  title: "Offline Crisis Card — HEAL 15555 & NSRC 997 | SiswaMY",
+  title: "Offline Crisis Card (HEAL 15555 & NSRC 997) | SiswaMY",
   description:
     "Quick offline Malaysian student emergency contacts: Talian HEAL 15555, NSRC 997 anti-scam hotline and 999.",
 };

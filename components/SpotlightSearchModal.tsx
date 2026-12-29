@@ -190,7 +190,7 @@ export default function SpotlightSearchModal({
                               {title}
                             </p>
                             <p className="truncate text-xs text-ink-muted">
-                              {benefit.provider_name} · {category}
+                              {benefit.provider_name} / {category}
                             </p>
                           </div>
                           <div className="flex shrink-0 items-center gap-2">

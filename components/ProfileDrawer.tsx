@@ -376,8 +376,8 @@ export default function ProfileDrawer({
                 >
                   <span>
                     {lang === "ms"
-                      ? "Tapisan tambahan · Negeri, Umur, Fasa, eKasih"
-                      : "More filters · State, Age, Stage, eKasih, Working"}
+                      ? "Tapisan tambahan: Negeri, Umur, Fasa, eKasih"
+                      : "More filters: State, Age, Stage, eKasih, Working"}
                   </span>
                   <ChevronDown
                     className={`h-4 w-4 shrink-0 text-ink-muted transition-transform duration-200 ${

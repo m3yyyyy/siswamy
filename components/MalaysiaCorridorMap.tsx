@@ -272,7 +272,7 @@ export default function MalaysiaCorridorMap({
                 {benefits.length > 0 && (
                   <span className="text-ink-muted">
                     {" "}
-                    · {benefits.length} {lang === "ms" ? "Skim" : "Schemes"}
+                    / {benefits.length} {lang === "ms" ? "Skim" : "Schemes"}
                   </span>
                 )}
               </span>
@@ -568,7 +568,7 @@ export default function MalaysiaCorridorMap({
             const isHome = role === "home";
             const labelText =
               isFull || isEdgeCanvas
-                ? `${getShortStateLabel(geo.code)} (${geo.code}) · ${isHome ? (lang === "ms" ? "Asal" : "Home") : lang === "ms" ? "Kampus" : "Campus"}`
+                ? `${getShortStateLabel(geo.code)} (${geo.code}) - ${isHome ? (lang === "ms" ? "Asal" : "Home") : lang === "ms" ? "Kampus" : "Campus"}`
                 : geo.code;
 
             return (
@@ -835,7 +835,7 @@ export default function MalaysiaCorridorMap({
                 </button>
               </div>
               <p className="mt-1 truncate text-xs text-ink-muted">
-                {shortEdu} · {shortInst} · {profile.income_tier} ·{" "}
+                {shortEdu}, {shortInst}, {profile.income_tier},{" "}
                 {getStateLabel(homeState)} {lang === "ms" ? "ke" : "to"}{" "}
                 {getStateLabel(campusState)}
               </p>

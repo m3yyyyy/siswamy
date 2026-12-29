@@ -376,7 +376,7 @@ function createPinMarkerElement(
   strong.style.color = isDark ? "#F4F4F2" : "#0B0E08";
 
   const sep = document.createElement("span");
-  sep.textContent = "·";
+  sep.textContent = "/";
   sep.style.color = isDark ? "#7C8275" : "#9E9A8E";
 
   const role = document.createElement("span");
@@ -847,7 +847,7 @@ export default function CartographicCorridorMap(
           <span>
             {getShortStateName(hoveredState)} ({hoveredState})
           </span>
-          <span className="opacity-55">·</span>
+          <span className="opacity-55">/</span>
           <span className="font-normal opacity-85">
             {selectTarget === "home"
               ? lang === "ms"

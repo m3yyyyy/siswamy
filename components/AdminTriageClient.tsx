@@ -316,7 +316,7 @@ void loadTriage(filter);
             <div>
               <h1 className="text-lg font-bold text-slate-900">SiswaMY Admin Triage</h1>
               <p className="text-xs text-slate-500">
-                Community reports & staleness watchlist ·{" "}
+                Community reports & staleness watchlist |{" "}
                 <span className="font-medium text-emerald-700">
                   {data?.source ?? "connecting"}
                 </span>
@@ -372,7 +372,7 @@ void loadTriage(filter);
               Open Reports
             </p>
             <p className="mt-1 text-2xl font-bold text-slate-900">
-              {data?.stats.open_reports ?? "—"}
+              {data?.stats.open_reports ?? "-"}
             </p>
           </div>
           <div className="rounded-xl border border-slate-200 bg-white p-4">
@@ -380,7 +380,7 @@ void loadTriage(filter);
               Watchlist Flagged
             </p>
             <p className="mt-1 text-2xl font-bold text-amber-600">
-              {data?.stats.flagged_watchlist ?? "—"}
+              {data?.stats.flagged_watchlist ?? "-"}
             </p>
           </div>
           <div className="rounded-xl border border-slate-200 bg-white p-4">
@@ -390,7 +390,7 @@ void loadTriage(filter);
             <p className="mt-1 text-2xl font-bold text-slate-900">
               {data
                 ? `${data.stats.broken_link_count} / ${data.stats.inactive_count}`
-                : "—"}
+                : "-"}
             </p>
           </div>
           <div className="rounded-xl border border-slate-200 bg-white p-4">
@@ -398,7 +398,7 @@ void loadTriage(filter);
               Catalog Size
             </p>
             <p className="mt-1 text-2xl font-bold text-emerald-700">
-              {data?.stats.total_benefits ?? "—"}
+              {data?.stats.total_benefits ?? "-"}
             </p>
           </div>
         </section>
@@ -557,7 +557,7 @@ void loadTriage(filter);
               </h2>
               <p className="text-xs text-slate-500">
                 {data?.watchlist_showing_fallback
-                  ? `No benefits exceed ${data.stale_days_threshold} days or have broken links — showing 10 oldest verified records.`
+                  ? `No benefits exceed ${data.stale_days_threshold} days or have broken links, showing 10 oldest verified records.`
                   : `Showing benefits older than ${data?.stale_days_threshold ?? 60} days, inactive (EXPIRED/PAUSED) or returning HTTP errors.`}
               </p>
             </div>

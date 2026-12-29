@@ -39,14 +39,14 @@ export async function generateMetadata({
 }): Promise<Metadata> {
   const { slug } = await params;
   const category = slugToCategory(slug);
-  if (!category) return { title: "Category Not Found — SiswaMY" };
+  if (!category) return { title: "Category Not Found | SiswaMY" };
 
   const label = CATEGORY_LABELS[category];
   const siteUrl = getSiteUrl();
   const count = getBenefitsByCategory(category).length;
 
   return {
-    title: `${label.en} (${count}) — SiswaMY Benefits Hub`,
+    title: `${label.en} (${count}) | SiswaMY Benefits Hub`,
     description: `Browse ${count} verified Malaysian student schemes under ${label.en} (${label.ms}).`,
     alternates: { canonical: `${siteUrl}/categories/${slug}` },
   };

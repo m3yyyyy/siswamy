@@ -1,7 +1,7 @@
 import { ImageResponse } from "next/og";
 import { getAllBenefits } from "@/lib/benefits/catalog";
 
-export const alt = "SiswaMY Benefits Hub — Malaysian Student Grants, Zakat & Perks";
+export const alt = "SiswaMY Benefits Hub | Malaysian Student Grants, Zakat & Perks";
 export const size = { width: 1200, height: 630 };
 export const contentType = "image/png";
 
@@ -86,7 +86,7 @@ export default function OpenGraphImage() {
             }}
           >
             Match federal aid, all 14 state IPT grants, transit passes and
-            .edu.my discounts — plus offline HEAL 15555 & NSRC 997 support.
+            .edu.my discounts, plus offline HEAL 15555 & NSRC 997 support.
           </div>
         </div>
 
@@ -98,7 +98,7 @@ export default function OpenGraphImage() {
             fontWeight: 600,
           }}
         >
-          siswamy · Bilingual EN / BM · Free for students
+          siswamy | Bilingual EN & BM | Free for students
         </div>
       </div>
     ),
