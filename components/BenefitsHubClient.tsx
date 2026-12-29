@@ -43,7 +43,9 @@ import QuickSummaryCard, {
   calculateStackableSummary,
   isClosingOrUpcoming,
 } from "@/components/QuickSummaryCard";
-import ReportBenefitModal from "@/components/ReportBenefitModal";
+import CommunityUpdateBanner from "@/components/CommunityUpdateBanner";
+import PortalReturnToast from "@/components/PortalReturnToast";
+import ReportBenefitModal, { type ReportTargetItem } from "@/components/ReportBenefitModal";
 import SpotlightSearchModal from "@/components/SpotlightSearchModal";
 import SoundToggle from "@/components/SoundToggle";
 import WorkspaceNavSwitcher from "@/components/WorkspaceNavSwitcher";
@@ -632,6 +634,10 @@ export default function BenefitsHubClient() {
     null
   );
   const [reportTarget, setReportTarget] = useState<MatchedBenefit | null>(null);
+  const [communityModal, setCommunityModal] = useState<{
+    target: ReportTargetItem | null;
+    mode: "OUTDATED" | "MISSING" | "FEEDBACK";
+  } | null>(null);
 
   const mapSectionRef = useRef<HTMLDivElement>(null);
   const { savedSlugs, toggleSlug } = useSavedSlugs();
@@ -2128,6 +2134,13 @@ export default function BenefitsHubClient() {
             </footer>
           </div>
         </div>
+              <div className="mx-auto w-full max-w-[1360px] px-4 pb-6 sm:px-6">
+          <CommunityUpdateBanner
+            route="/benefits"
+            lang={lang}
+            onOpenModal={(mode) => setCommunityModal({ target: null, mode })}
+          />
+        </div>
       </main>
 
       {/* Modals, Drawers & Mobile PWA Nav */}
@@ -2162,6 +2175,33 @@ export default function BenefitsHubClient() {
           setReportTarget(b);
         }}
       />
+
+      <PortalReturnToast
+        route="/benefits"
+        lang={lang}
+        onFlagUpdate={(visit) =>
+          setCommunityModal({
+            mode: "OUTDATED",
+            target: {
+              id: visit.id,
+              slug: visit.slug,
+              title_en: visit.title_en,
+              title_ms: visit.title_ms,
+              official_url: visit.official_url,
+            },
+          })
+        }
+      />
+
+      {communityModal && (
+        <ReportBenefitModal
+          benefit={communityModal.target}
+          sourceRoute="/benefits"
+          initialMode={communityModal.mode}
+          lang={lang}
+          onClose={() => setCommunityModal(null)}
+        />
+      )}
 
       {reportTarget && (
         <ReportBenefitModal

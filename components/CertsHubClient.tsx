@@ -22,7 +22,9 @@ import {
 import { CertLogoTile } from "@/components/AgencyLogo";
 import BenefitDetailDrawer from "@/components/BenefitDetailDrawer";
 import { isClosingOrUpcoming } from "@/components/QuickSummaryCard";
-import ReportBenefitModal from "@/components/ReportBenefitModal";
+import CommunityUpdateBanner from "@/components/CommunityUpdateBanner";
+import PortalReturnToast from "@/components/PortalReturnToast";
+import ReportBenefitModal, { type ReportTargetItem } from "@/components/ReportBenefitModal";
 import SoundToggle from "@/components/SoundToggle";
 import WorkspaceNavSwitcher from "@/components/WorkspaceNavSwitcher";
 import SpotlightSearchModal from "@/components/SpotlightSearchModal";
@@ -191,7 +193,10 @@ export default function CertsHubClient() {
   const [claimMap, setClaimMap] = useState<Record<string, ClaimStatus>>({});
   const [spotlightOpen, setSpotlightOpen] = useState(false);
   const [selectedBenefit, setSelectedBenefit] = useState<MatchedBenefit | null>(null);
-  const [reportTarget, setReportTarget] = useState<MatchedBenefit | null>(null);
+  const [reportModal, setReportModal] = useState<{
+    target: ReportTargetItem | null;
+    mode: "OUTDATED" | "MISSING" | "FEEDBACK";
+  } | null>(null);
 
   const nowMs = useSyncExternalStore(subscribeNoop, getClientNowMs, getServerNowMs);
   const savedSet = useMemo(() => new Set(savedSlugs), [savedSlugs]);
@@ -848,6 +853,12 @@ export default function CertsHubClient() {
           )}
         </section>
 
+        <CommunityUpdateBanner
+          route="/certs"
+          lang={lang}
+          onOpenModal={(mode) => setReportModal({ target: null, mode })}
+        />
+
         {/* Footer */}
         <footer className="mt-12 flex flex-wrap items-center justify-between gap-3 border-t border-line pt-6 text-[11px] text-ink-muted">
           <div className="flex items-center gap-2">
@@ -899,20 +910,43 @@ export default function CertsHubClient() {
         onClose={() => setSelectedBenefit(null)}
         onReport={(b) => {
           setSelectedBenefit(null);
-          setReportTarget(b);
+          setReportModal({
+            mode: "OUTDATED",
+            target: {
+              id: b.id,
+              slug: b.slug,
+              title_en: b.title_en,
+              title_ms: b.title_ms,
+              official_url: b.official_url,
+            },
+          });
         }}
       />
 
-      {reportTarget && (
+      <PortalReturnToast
+        route="/certs"
+        lang={lang}
+        onFlagUpdate={(visit) =>
+          setReportModal({
+            mode: "OUTDATED",
+            target: {
+              id: visit.id,
+              slug: visit.slug,
+              title_en: visit.title_en,
+              title_ms: visit.title_ms,
+              official_url: visit.official_url,
+            },
+          })
+        }
+      />
+
+      {reportModal && (
         <ReportBenefitModal
-          benefit={{
-            id: reportTarget.id,
-            slug: reportTarget.slug,
-            title_en: reportTarget.title_en,
-            title_ms: reportTarget.title_ms,
-          }}
+          benefit={reportModal.target}
+          sourceRoute="/certs"
+          initialMode={reportModal.mode}
           lang={lang}
-          onClose={() => setReportTarget(null)}
+          onClose={() => setReportModal(null)}
         />
       )}
 

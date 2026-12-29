@@ -18,6 +18,8 @@ import {
 } from "lucide-react";
 import SoundToggle from "@/components/SoundToggle";
 import { ThemeToggle } from "@/components/ThemeProvider";
+import CommunityUpdateBanner from "@/components/CommunityUpdateBanner";
+import ReportBenefitModal from "@/components/ReportBenefitModal";
 import WorkspaceNavSwitcher from "@/components/WorkspaceNavSwitcher";
 import { STATE_OPTIONS, type IncomeTier, type MalaysianState } from "@/lib/benefits/types";
 import { playUiSound } from "@/lib/ui/sound";
@@ -79,6 +81,7 @@ function classifyDosm2024(rm: number): DecileResult {
 export default function ToolsHubClient() {
   const [lang, setLang] = useState<"en" | "ms">("en");
   const [activeTab, setActiveTab] = useState<ToolTab>("cgpa");
+  const [feedbackOpen, setFeedbackOpen] = useState(false);
 
   // Tab 1: CGPA Waiver Planner state
   const [currentCgpa, setCurrentCgpa] = useState(3.42);
@@ -1134,7 +1137,23 @@ export default function ToolsHubClient() {
             </section>
           </motion.div>
         )}
+        <CommunityUpdateBanner
+          route="/tools"
+          lang={lang}
+          compact
+          onOpenModal={() => setFeedbackOpen(true)}
+        />
       </main>
+
+      {feedbackOpen && (
+        <ReportBenefitModal
+          benefit={null}
+          sourceRoute="/tools"
+          initialMode="FEEDBACK"
+          lang={lang}
+          onClose={() => setFeedbackOpen(false)}
+        />
+      )}
 
       {/* Quiet Editorial Footer */}
       <footer className="border-t border-line bg-surface/80 backdrop-blur-xs">

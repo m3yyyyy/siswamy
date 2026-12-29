@@ -239,7 +239,7 @@ export async function PATCH(req: Request) {
       );
     }
 
-    if (payload.mark_benefit_verified && payload.status === "RESOLVED") {
+    if (payload.mark_benefit_verified && payload.status === "RESOLVED" && updated.benefit_id) {
       const { error: verifyErr } = await supabase
         .from("benefits")
         .update({ last_verified_at: nowIso })

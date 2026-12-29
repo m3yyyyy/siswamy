@@ -11,6 +11,7 @@ import {
   CheckCircle2,
   Cpu,
   ExternalLink,
+  Flag,
   Globe,
   GraduationCap,
   MapPin,
@@ -24,7 +25,11 @@ import {
 } from "lucide-react";
 import SoundToggle from "@/components/SoundToggle";
 import { ThemeToggle } from "@/components/ThemeProvider";
+import CommunityUpdateBanner from "@/components/CommunityUpdateBanner";
+import PortalReturnToast from "@/components/PortalReturnToast";
+import ReportBenefitModal, { type ReportTargetItem } from "@/components/ReportBenefitModal";
 import WorkspaceNavSwitcher from "@/components/WorkspaceNavSwitcher";
+import { recordPortalVisit } from "@/lib/ui/portalVisit";
 import {
   COMPETITIONS_DATA,
   type CompetitionFormat,
@@ -228,6 +233,10 @@ export default function CompeteHubClient() {
   const [searchQuery, setSearchQuery] = useState("");
   const [savedSlugs, setSavedSlugs] = useState<string[]>([]);
   const [selected, setSelected] = useState<CompetitionItem | null>(null);
+  const [reportModal, setReportModal] = useState<{
+    target: ReportTargetItem | null;
+    mode: "OUTDATED" | "MISSING" | "FEEDBACK";
+  } | null>(null);
   const searchInputRef = useRef<HTMLInputElement | null>(null);
 
   const savedSet = useMemo(() => new Set(savedSlugs), [savedSlugs]);
@@ -736,6 +745,11 @@ export default function CompeteHubClient() {
             })}
           </div>
         )}
+        <CommunityUpdateBanner
+          route="/compete"
+          lang={lang}
+          onOpenModal={(mode) => setReportModal({ target: null, mode })}
+        />
       </main>
 
       {/* Centered Editorial Detail Modal */}
@@ -872,11 +886,21 @@ export default function CompeteHubClient() {
               </div>
 
               {/* Sticky Modal Footer */}
-              <div className="flex items-center gap-2.5 border-t border-line bg-surface/95 px-5 py-4">
+              <div className="flex flex-wrap items-center gap-2 border-t border-line bg-surface/95 px-5 py-4">
                 <a
                   href={selected.official_url}
                   target="_blank"
                   rel="noopener noreferrer"
+                  onClick={() =>
+                    recordPortalVisit({
+                      slug: selected.slug,
+                      title_en: selected.title_en,
+                      title_ms: selected.title_ms,
+                      provider: selected.organizer,
+                      route: "/compete",
+                      official_url: selected.official_url,
+                    })
+                  }
                   className="inline-flex flex-1 items-center justify-center gap-2 rounded-full bg-[#020AFD] py-2.5 text-xs font-bold text-white shadow-sm transition hover:bg-[#020AFD]/90 dark:bg-[#4F6BFF] dark:hover:bg-[#5E77FF]"
                 >
                   <span>
@@ -888,16 +912,56 @@ export default function CompeteHubClient() {
                 </a>
                 <button
                   type="button"
-                  onClick={() => setSelected(null)}
-                  className="rounded-full border border-line bg-elevated/70 px-4 py-2.5 text-xs font-semibold text-ink-secondary hover:text-ink cursor-pointer"
+                  onClick={() => {
+                    const target = selected;
+                    setSelected(null);
+                    setReportModal({
+                      mode: "OUTDATED",
+                      target: {
+                        slug: target.slug,
+                        title_en: target.title_en,
+                        title_ms: target.title_ms,
+                        official_url: target.official_url,
+                      },
+                    });
+                  }}
+                  title={lang === "ms" ? "Lapor info lapuk" : "Flag outdated info"}
+                  className="inline-flex items-center gap-1.5 rounded-full border border-line bg-elevated/70 px-3.5 py-2.5 text-xs font-semibold text-ink-secondary transition hover:border-[#020AFD]/45 hover:text-ink cursor-pointer"
                 >
-                  {lang === "ms" ? "Tutup" : "Close"}
+                  <Flag className="h-3.5 w-3.5" />
+                  <span>{lang === "ms" ? "Lapor" : "Flag"}</span>
                 </button>
               </div>
             </motion.div>
           </div>
         )}
       </AnimatePresence>
+
+      <PortalReturnToast
+        route="/compete"
+        lang={lang}
+        onFlagUpdate={(visit) =>
+          setReportModal({
+            mode: "OUTDATED",
+            target: {
+              slug: visit.slug,
+              title_en: visit.title_en,
+              title_ms: visit.title_ms,
+              official_url: visit.official_url,
+            },
+          })
+        }
+      />
+
+      {reportModal && (
+        <ReportBenefitModal
+          benefit={reportModal.target}
+          sourceRoute="/compete"
+          initialMode={reportModal.mode}
+          lang={lang}
+          onClose={() => setReportModal(null)}
+        />
+      )}
 
       {/* Quiet Editorial Footer */}
       <footer className="border-t border-line bg-surface/80 backdrop-blur-xs">

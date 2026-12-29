@@ -17,6 +17,7 @@ import {
   X,
 } from "lucide-react";
 import DeadlineCard from "@/components/DeadlineCard";
+import { recordPortalVisit } from "@/lib/ui/portalVisit";
 import {
   getEducationLabel,
   getInstitutionLabel,
@@ -173,6 +174,20 @@ export default function BenefitDetailDrawer({
                       href={href}
                       target="_blank"
                       rel="noopener noreferrer"
+                      onClick={() =>
+                        recordPortalVisit({
+                          id: benefit.id,
+                          slug: benefit.slug,
+                          title_en: benefit.title_en,
+                          title_ms: benefit.title_ms,
+                          provider: benefit.provider_name,
+                          route:
+                            benefit.category === "CERTIFICATIONS_UPSKILLING"
+                              ? "/certs"
+                              : "/benefits",
+                          official_url: benefit.official_url,
+                        })
+                      }
                       className="inline-flex flex-1 items-center justify-center gap-2 rounded-full bg-emerald-600 px-4 py-2.5 text-xs font-semibold text-white shadow-xs transition hover:bg-emerald-500 sm:flex-none"
                     >
                       <span>
