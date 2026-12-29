@@ -49,6 +49,33 @@ const STATE_COORDS: Record<MalaysianState, [number, number]> = {
   SBH: [116.85, 5.6],
 };
 
+const WEST_COAST_STATES = new Set<MalaysianState>([
+  "PLS",
+  "KDH",
+  "PNG",
+  "PRK",
+  "SGR",
+  "MLK",
+]);
+
+function shouldOpenPinRight(
+  state: MalaysianState,
+  peerState: MalaysianState,
+  sameState: boolean
+): boolean {
+  // Always keep SGR opening left so its label never covers KL / Putrajaya dots
+  if (state === "SGR") return false;
+  // Keep Sabah opening left so its pill stays inside the eastern map edge
+  if (state === "SBH") return false;
+
+  if (sameState) {
+    return !WEST_COAST_STATES.has(state) && state !== "WPLB";
+  }
+
+  // Auto-flip the western pin to the left so labels open outward away from the arc
+  return STATE_COORDS[state][0] > STATE_COORDS[peerState][0];
+}
+
 // Multi-anchor region points so clicking anywhere inside large states selects accurately
 const REGION_ANCHORS: Array<{
   code: MalaysianState;
@@ -584,8 +611,6 @@ export default function CartographicCorridorMap(
                   "case",
                   ["==", ["get", "isHovered"], 1],
                   darkNow ? "#6C8CFF" : "#020AFD",
-                  ["==", ["get", "isEnclave"], 1],
-                  darkNow ? "#8BA0FF" : "#3B5BFF",
                   darkNow ? "#9A9A96" : "#5D5B54",
                 ],
                 "circle-opacity": [
@@ -594,9 +619,7 @@ export default function CartographicCorridorMap(
                   0,
                   ["==", ["get", "isHovered"], 1],
                   0.95,
-                  ["==", ["get", "isEnclave"], 1],
-                  0.85,
-                  0.45,
+                  0.58,
                 ],
                 "circle-stroke-color": darkNow ? "#0E110C" : "#FFFFFF",
                 "circle-stroke-width": [
@@ -684,8 +707,6 @@ export default function CartographicCorridorMap(
         "case",
         ["==", ["get", "isHovered"], 1],
         isDark ? "#6C8CFF" : "#020AFD",
-        ["==", ["get", "isEnclave"], 1],
-        isDark ? "#8BA0FF" : "#3B5BFF",
         isDark ? "#9A9A96" : "#5D5B54",
       ]);
       map.setPaintProperty(
@@ -734,7 +755,7 @@ export default function CartographicCorridorMap(
     const homeCoord = STATE_COORDS[homeState];
     const campusCoord = STATE_COORDS[campusState];
 
-    const homeRight = homeState !== "SGR" && homeCoord[0] < 113;
+    const homeRight = shouldOpenPinRight(homeState, campusState, sameState);
     const homeEl = createPinMarkerElement(
       `${getShortStateName(homeState)} (${homeState})`,
       sameState
@@ -758,7 +779,7 @@ export default function CartographicCorridorMap(
     markersRef.current.push(homeMarker);
 
     if (!sameState) {
-      const campusRight = campusState !== "SGR" && campusCoord[0] < 113;
+      const campusRight = shouldOpenPinRight(campusState, homeState, sameState);
       const campusEl = createPinMarkerElement(
         `${getShortStateName(campusState)} (${campusState})`,
         lang === "ms" ? "Kampus" : "Campus",
