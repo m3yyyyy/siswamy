@@ -1161,8 +1161,8 @@ export default function ToolsHubClient() {
           <span>
             SiswaMY:{" "}
             {lang === "ms"
-              ? "Pengiraan terus di pelayar, tanpa log masuk"
-              : "Client-side calculators, no login required"}
+              ? "Pengiraan terus di pelayar"
+              : "Client-side calculators"}
           </span>
           <div className="flex items-center gap-4">
             <Link href="/benefits" className="hover:text-ink">

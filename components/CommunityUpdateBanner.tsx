@@ -79,8 +79,8 @@ export default function CommunityUpdateBanner({
           </p>
           <p className="mt-0.5 text-[11px] text-ink-muted sm:text-xs">
             {lang === "ms"
-              ? "Bantu kekalkan SiswaMY tepat dalam 10 saat, tanpa log masuk."
-              : "Help keep SiswaMY accurate in 10 seconds, no login required."}
+              ? "Bantu kekalkan SiswaMY tepat dalam 10 saat."
+              : "Help keep SiswaMY accurate in 10 seconds."}
           </p>
         </div>
       </div>

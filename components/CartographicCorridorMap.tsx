@@ -861,6 +861,9 @@ export default function CartographicCorridorMap(
         } else {
           const members = UNIVERSITY_PRESETS.filter((u) => u.cluster === c.id);
           const hasActive = members.some((u) => u.id === activeUniPreset?.id);
+          const root = document.createElement("div");
+          root.style.cssText = "display:flex;align-items:center;justify-content:center;";
+
           const btn = document.createElement("button");
           btn.type = "button";
           btn.setAttribute("aria-label", `${c.labelEn} (${members.length})`);
@@ -875,6 +878,7 @@ export default function CartographicCorridorMap(
             "font-size:10px",
             "font-weight:800",
             "cursor:pointer",
+            "transform-origin:center",
             "transition:transform 140ms ease, box-shadow 140ms ease",
             hasActive
               ? "background:#4F6BFF;color:#FFFFFF;border:2px solid #FFFFFF;box-shadow:0 2px 10px rgba(79,107,255,0.55);"
@@ -884,8 +888,11 @@ export default function CartographicCorridorMap(
           ].join(";");
           btn.textContent = String(members.length);
 
+          const stopClusterBubble = (e: Event) => e.stopPropagation();
+          btn.addEventListener("pointerdown", stopClusterBubble);
+          btn.addEventListener("mousedown", stopClusterBubble);
           btn.addEventListener("mouseenter", () => {
-            btn.style.transform = "scale(1.12)";
+            btn.style.transform = "scale(1.14)";
             setHoveredClusterLabel(
               `${lang === "ms" ? c.labelMs : c.labelEn} (${members.length}) / ${
                 lang === "ms" ? "Klik untuk zum" : "Click to zoom"
@@ -911,10 +918,26 @@ export default function CartographicCorridorMap(
             });
           });
 
-          const marker = new Marker({ element: btn, anchor: "center" })
+          root.appendChild(btn);
+
+          const hCoord = STATE_COORDS[homeState];
+          const cCoord: [number, number] = activeUniPreset
+            ? [activeUniPreset.lng, activeUniPreset.lat]
+            : STATE_COORDS[campusState];
+          const nearHome =
+            Math.hypot(c.center[0] - hCoord[0], c.center[1] - hCoord[1]) < 0.45;
+          const nearCampus =
+            !sameState &&
+            Math.hypot(c.center[0] - cCoord[0], c.center[1] - cCoord[1]) < 0.45;
+
+          const marker = new Marker({
+            element: root,
+            anchor: "center",
+            offset: nearHome || nearCampus ? [0, -24] : [0, 0],
+          })
             .setLngLat(c.center)
             .addTo(liveMap);
-          marker.getElement().style.zIndex = hasActive ? "5" : "3";
+          marker.getElement().style.zIndex = hasActive ? "7" : "5";
           campusMarkersRef.current.push(marker);
         }
       }
@@ -922,7 +945,12 @@ export default function CartographicCorridorMap(
       for (const preset of UNIVERSITY_PRESETS) {
         if (preset.cluster && !expandedSet.has(preset.cluster)) continue;
         const isActive = activeUniPreset?.id === preset.id;
+        // Skip duplicate pin when this university is already rendered as the active Campus pin
+        if (isActive && !sameState) continue;
         const showLabel = Boolean(preset.cluster && expandedSet.has(preset.cluster));
+
+        const root = document.createElement("div");
+        root.style.cssText = "display:flex;align-items:center;";
 
         const wrap = document.createElement("button");
         wrap.type = "button";
@@ -935,6 +963,7 @@ export default function CartographicCorridorMap(
           "border:none",
           "padding:2px",
           "cursor:pointer",
+          `transform-origin:${showLabel ? "6px center" : "center"}`,
           "transition:transform 140ms ease",
         ].join(";");
 
@@ -971,6 +1000,9 @@ export default function CartographicCorridorMap(
           wrap.appendChild(lbl);
         }
 
+        const stopPinBubble = (e: Event) => e.stopPropagation();
+        wrap.addEventListener("pointerdown", stopPinBubble);
+        wrap.addEventListener("mousedown", stopPinBubble);
         wrap.addEventListener("mouseenter", () => {
           wrap.style.transform = "scale(1.08)";
           setHoveredUni(preset);
@@ -986,14 +1018,16 @@ export default function CartographicCorridorMap(
           props.onSelectUniversity?.(isActive ? null : preset);
         });
 
+        root.appendChild(wrap);
+
         const marker = new Marker({
-          element: wrap,
+          element: root,
           anchor: showLabel ? "left" : "center",
           offset: showLabel ? [-5, 0] : [0, 0],
         })
           .setLngLat([preset.lng, preset.lat])
           .addTo(liveMap);
-        marker.getElement().style.zIndex = isActive ? "6" : showLabel ? "4" : "3";
+        marker.getElement().style.zIndex = isActive ? "6" : showLabel ? "5" : "4";
         campusMarkersRef.current.push(marker);
       }
     });
@@ -1002,7 +1036,7 @@ export default function CartographicCorridorMap(
       cancelled = true;
       clearCampusMarkers();
     };
-  }, [mapReady, mapZoom, isDark, lang, activeUniPreset, props.compact, props.onSelectUniversity]);
+  }, [mapReady, mapZoom, isDark, lang, activeUniPreset, props.compact, props.onSelectUniversity, homeState, campusState, sameState]);
 
   function handleSelectPresetFromMenu(preset: UniversityPreset | null) {
     playUiSound("switch");

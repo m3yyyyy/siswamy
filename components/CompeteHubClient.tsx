@@ -969,8 +969,8 @@ export default function CompeteHubClient() {
           <span>
             SiswaMY:{" "}
             {lang === "ms"
-              ? "Direktori rasmi pertandingan pelajar Malaysia, tanpa log masuk"
-              : "Malaysian student competitions directory, no login required"}
+              ? "Direktori rasmi pertandingan pelajar Malaysia"
+              : "Malaysian student competitions directory"}
           </span>
           <div className="flex items-center gap-4">
             <Link href="/benefits" className="hover:text-ink">

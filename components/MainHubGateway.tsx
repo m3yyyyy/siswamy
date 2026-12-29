@@ -1534,11 +1534,6 @@ export default function MainHubGateway() {
             <Link href="/compete" className="hidden hover:text-ink sm:inline">
               {lang === "ms" ? "Pertandingan" : "Compete"}
             </Link>
-            <span>
-              {lang === "ms"
-                ? "Direktori rasmi, tanpa log masuk"
-                : "Verified student directory, no login required"}
-            </span>
           </div>
         </div>
       </footer>
