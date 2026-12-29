@@ -103,8 +103,9 @@ function findStateAtLngLat(lng: number, lat: number): MalaysianState | null {
   for (const a of REGION_ANCHORS) {
     const d = Math.hypot(lng - a.lng, lat - a.lat);
     if (d <= a.maxDist) {
-      // Slightly prefer tight territories (KL, Putrajaya, Labuan, Penang) only on direct hits
-      const score = d;
+      // Slightly prefer tight Federal Territories (KL, Putrajaya, Labuan) on direct hits
+      const isFt = a.code === "WPKL" || a.code === "WPPJ" || a.code === "WPLB";
+      const score = isFt && d <= 0.1 ? d * 0.65 : d;
       if (score < bestScore) {
         bestScore = score;
         bestCode = a.code;
@@ -575,12 +576,16 @@ export default function CartographicCorridorMap(
                   6.5,
                   ["==", ["get", "isActive"], 1],
                   4.5,
+                  ["==", ["get", "isEnclave"], 1],
+                  3.2,
                   4,
                 ],
                 "circle-color": [
                   "case",
                   ["==", ["get", "isHovered"], 1],
                   darkNow ? "#6C8CFF" : "#020AFD",
+                  ["==", ["get", "isEnclave"], 1],
+                  darkNow ? "#8BA0FF" : "#3B5BFF",
                   darkNow ? "#9A9A96" : "#5D5B54",
                 ],
                 "circle-opacity": [
@@ -590,7 +595,7 @@ export default function CartographicCorridorMap(
                   ["==", ["get", "isHovered"], 1],
                   0.95,
                   ["==", ["get", "isEnclave"], 1],
-                  0,
+                  0.85,
                   0.45,
                 ],
                 "circle-stroke-color": darkNow ? "#0E110C" : "#FFFFFF",
@@ -601,7 +606,7 @@ export default function CartographicCorridorMap(
                   ["==", ["get", "isHovered"], 1],
                   1.5,
                   ["==", ["get", "isEnclave"], 1],
-                  0,
+                  1.2,
                   1.5,
                 ],
               },
@@ -679,6 +684,8 @@ export default function CartographicCorridorMap(
         "case",
         ["==", ["get", "isHovered"], 1],
         isDark ? "#6C8CFF" : "#020AFD",
+        ["==", ["get", "isEnclave"], 1],
+        isDark ? "#8BA0FF" : "#3B5BFF",
         isDark ? "#9A9A96" : "#5D5B54",
       ]);
       map.setPaintProperty(
@@ -727,7 +734,7 @@ export default function CartographicCorridorMap(
     const homeCoord = STATE_COORDS[homeState];
     const campusCoord = STATE_COORDS[campusState];
 
-    const homeRight = homeCoord[0] < 113;
+    const homeRight = homeState !== "SGR" && homeCoord[0] < 113;
     const homeEl = createPinMarkerElement(
       `${getShortStateName(homeState)} (${homeState})`,
       sameState
@@ -751,7 +758,7 @@ export default function CartographicCorridorMap(
     markersRef.current.push(homeMarker);
 
     if (!sameState) {
-      const campusRight = campusCoord[0] < 113;
+      const campusRight = campusState !== "SGR" && campusCoord[0] < 113;
       const campusEl = createPinMarkerElement(
         `${getShortStateName(campusState)} (${campusState})`,
         lang === "ms" ? "Kampus" : "Campus",
