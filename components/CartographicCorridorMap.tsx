@@ -414,6 +414,7 @@ export default function CartographicCorridorMap(
   const markersRef = useRef<MapLibreMarker[]>([]);
   const campusMarkersRef = useRef<MapLibreMarker[]>([]);
   const uniMenuRef = useRef<HTMLDivElement>(null);
+  const lastMarkerClickAtRef = useRef<number>(0);
   const [mapZoom, setMapZoom] = useState(4.6);
   const [hoveredUni, setHoveredUni] = useState<UniversityPreset | null>(null);
   const [hoveredClusterLabel, setHoveredClusterLabel] = useState<string | null>(null);
@@ -616,7 +617,7 @@ export default function CartographicCorridorMap(
                   0.95,
                   ["==", ["get", "isEnclave"], 1],
                   0,
-                  0.45,
+                  0,
                 ],
                 "circle-stroke-color": darkNow ? "#0E110C" : "#FFFFFF",
                 "circle-stroke-width": [
@@ -627,7 +628,7 @@ export default function CartographicCorridorMap(
                   1.5,
                   ["==", ["get", "isEnclave"], 1],
                   0,
-                  1.5,
+                  0,
                 ],
               },
             }, "corridor-route-glow");
@@ -649,6 +650,8 @@ export default function CartographicCorridorMap(
 
         // Click any Malaysian state land area or pin to update Home or Campus
         instance.on("click", (e) => {
+          if (Date.now() - lastMarkerClickAtRef.current < 260) return;
+          if (e.originalEvent?.target && e.originalEvent.target !== instance.getCanvas()) return;
           const found = findStateAtLngLat(e.lngLat.lng, e.lngLat.lat);
           if (!found) return;
           playUiSound("tick");
@@ -735,7 +738,10 @@ export default function CartographicCorridorMap(
     if (!map || !maplibregl || !mapReady) return;
 
     const src = map.getSource("corridor-route") as GeoJSONSource | undefined;
-    const homeCoord = STATE_COORDS[homeState];
+    const homeCoord: [number, number] =
+      sameState && activeUniPreset
+        ? [activeUniPreset.lng, activeUniPreset.lat]
+        : STATE_COORDS[homeState];
     const campusCoord: [number, number] = activeUniPreset
       ? [activeUniPreset.lng, activeUniPreset.lat]
       : STATE_COORDS[campusState];
@@ -755,9 +761,14 @@ export default function CartographicCorridorMap(
     markersRef.current.forEach((m) => m.remove());
     markersRef.current = [];
 
-    const homeRight = homeCoord[0] < 113;
+    const homeRight =
+      sameState && activeUniPreset?.labelSide
+        ? activeUniPreset.labelSide !== "left"
+        : homeCoord[0] < 113;
     const homeEl = createPinMarkerElement(
-      `${getShortStateName(homeState)} (${homeState})`,
+      sameState && activeUniPreset
+        ? `${activeUniPreset.shortLabel} (${homeState})`
+        : `${getShortStateName(homeState)} (${homeState})`,
       sameState
         ? lang === "ms"
           ? "Asal & Kampus"
@@ -807,8 +818,8 @@ export default function CartographicCorridorMap(
     const syncZoom = () => {
       const z = map.getZoom();
       setMapZoom((prev) => {
-        const prevKey = `${prev >= 7.2 ? 1 : 0}-${prev >= 8.0 ? 1 : 0}`;
-        const nextKey = `${z >= 7.2 ? 1 : 0}-${z >= 8.0 ? 1 : 0}`;
+        const prevKey = CAMPUS_CLUSTERS.map((c) => (prev >= c.expandZoom ? "1" : "0")).join("-");
+        const nextKey = CAMPUS_CLUSTERS.map((c) => (z >= c.expandZoom ? "1" : "0")).join("-");
         return prevKey === nextKey ? prev : z;
       });
     };
@@ -826,8 +837,10 @@ export default function CartographicCorridorMap(
     const map = mapRef.current;
     if (!mapReady || !map || !map.getLayer("malaysia-states-dots")) return;
     const hiddenCodes: string[] = [];
-    if (mapZoom >= 8.0) hiddenCodes.push("SGR", "WPKL", "WPPJ");
-    if (mapZoom >= 7.2) hiddenCodes.push("KTN");
+    const kv = CAMPUS_CLUSTERS.find((c) => c.id === "klang_valley");
+    const ktn = CAMPUS_CLUSTERS.find((c) => c.id === "kelantan");
+    if (kv && mapZoom >= kv.expandZoom) hiddenCodes.push("SGR", "WPKL", "WPPJ");
+    if (ktn && mapZoom >= ktn.expandZoom) hiddenCodes.push("KTN");
     map.setFilter(
       "malaysia-states-dots",
       hiddenCodes.length > 0
@@ -871,6 +884,16 @@ export default function CartographicCorridorMap(
       const liveMap = mapRef.current;
       clearCampusMarkers();
 
+      const hCoord = STATE_COORDS[homeState];
+      const cCoord: [number, number] = activeUniPreset
+        ? [activeUniPreset.lng, activeUniPreset.lat]
+        : STATE_COORDS[campusState];
+
+      const stopBubbleAndStamp = (e: Event) => {
+        lastMarkerClickAtRef.current = Date.now();
+        e.stopPropagation();
+      };
+
       const expandedSet = new Set<string>();
       for (const c of CAMPUS_CLUSTERS) {
         if (mapZoom >= c.expandZoom) {
@@ -878,6 +901,7 @@ export default function CartographicCorridorMap(
         } else {
           const members = UNIVERSITY_PRESETS.filter((u) => u.cluster === c.id);
           const hasActive = members.some((u) => u.id === activeUniPreset?.id);
+
           const root = document.createElement("div");
           root.style.cssText = "display:flex;align-items:center;justify-content:center;";
 
@@ -905,11 +929,13 @@ export default function CartographicCorridorMap(
           ].join(";");
           btn.textContent = String(members.length);
 
-          const stopClusterBubble = (e: Event) => e.stopPropagation();
-          btn.addEventListener("pointerdown", stopClusterBubble);
-          btn.addEventListener("mousedown", stopClusterBubble);
+          btn.addEventListener("pointerdown", stopBubbleAndStamp);
+          btn.addEventListener("mousedown", stopBubbleAndStamp);
+          btn.addEventListener("pointerup", stopBubbleAndStamp);
+          btn.addEventListener("mouseup", stopBubbleAndStamp);
           btn.addEventListener("mouseenter", () => {
             btn.style.transform = "scale(1.14)";
+            root.style.zIndex = "12";
             setHoveredClusterLabel(
               `${lang === "ms" ? c.labelMs : c.labelEn} (${members.length}) / ${
                 lang === "ms" ? "Klik untuk zum" : "Click to zoom"
@@ -918,10 +944,11 @@ export default function CartographicCorridorMap(
           });
           btn.addEventListener("mouseleave", () => {
             btn.style.transform = "scale(1)";
+            root.style.zIndex = hasActive ? "8" : "5";
             setHoveredClusterLabel(null);
           });
           btn.addEventListener("click", (e) => {
-            e.stopPropagation();
+            stopBubbleAndStamp(e);
             playUiSound("tick");
             setHoveredClusterLabel(null);
             liveMap.fitBounds(c.bounds, {
@@ -937,24 +964,34 @@ export default function CartographicCorridorMap(
 
           root.appendChild(btn);
 
-          const hCoord = STATE_COORDS[homeState];
-          const cCoord: [number, number] = activeUniPreset
-            ? [activeUniPreset.lng, activeUniPreset.lat]
-            : STATE_COORDS[campusState];
-          const nearHome =
-            Math.hypot(c.center[0] - hCoord[0], c.center[1] - hCoord[1]) < 0.45;
-          const nearCampus =
-            !sameState &&
-            Math.hypot(c.center[0] - cCoord[0], c.center[1] - cCoord[1]) < 0.45;
+          // If a university in this cluster is active, anchor the badge opposite the route exit
+          // directly above or below the active dot so it never covers the label or arc.
+          let anchorLngLat: [number, number] = c.center;
+          let markerOffset: [number, number] = [0, 0];
+          if (hasActive && activeUniPreset) {
+            anchorLngLat = [activeUniPreset.lng, activeUniPreset.lat];
+            const routeExitsUp = !sameState && hCoord[1] > activeUniPreset.lat;
+            markerOffset = routeExitsUp ? [0, 26] : [0, -26];
+          } else {
+            const nearHome =
+              Math.hypot(c.center[0] - hCoord[0], c.center[1] - hCoord[1]) < 0.45;
+            const nearCampus =
+              !sameState &&
+              Math.hypot(c.center[0] - cCoord[0], c.center[1] - cCoord[1]) < 0.45;
+            if (nearHome || nearCampus) {
+              const routeExitsUp = !sameState && hCoord[1] > c.center[1];
+              markerOffset = routeExitsUp ? [0, 26] : [0, -26];
+            }
+          }
 
           const marker = new Marker({
             element: root,
             anchor: "center",
-            offset: nearHome || nearCampus ? [0, -24] : [0, 0],
+            offset: markerOffset,
           })
-            .setLngLat(c.center)
+            .setLngLat(anchorLngLat)
             .addTo(liveMap);
-          marker.getElement().style.zIndex = hasActive ? "7" : "5";
+          marker.getElement().style.zIndex = hasActive ? "8" : "5";
           campusMarkersRef.current.push(marker);
         }
       }
@@ -962,94 +999,110 @@ export default function CartographicCorridorMap(
       for (const preset of UNIVERSITY_PRESETS) {
         if (preset.cluster && !expandedSet.has(preset.cluster)) continue;
         const isActive = activeUniPreset?.id === preset.id;
-        // Skip duplicate pin when this university is already rendered as the active Campus pin
-        if (isActive && !sameState) continue;
+        // Skip duplicate dot when this university is already rendered as the active Campus or Home & Campus pin
+        if (isActive) continue;
         const showLabel = Boolean(preset.cluster && expandedSet.has(preset.cluster));
         const side = preset.labelSide ?? "right";
 
         const root = document.createElement("div");
-        root.style.cssText = "position:relative;width:14px;height:14px;";
+        root.style.cssText = "position:relative;width:26px;height:26px;";
 
+        // Generous 26x26 transparent hit box so standalone dots are easy to click accurately
         const wrap = document.createElement("button");
         wrap.type = "button";
-        wrap.setAttribute("aria-label", `${preset.fullName} (${preset.campusState}, ${preset.institutionType})`);
+        wrap.setAttribute(
+          "aria-label",
+          `${preset.fullName} (${preset.campusState}, ${preset.institutionType})`
+        );
         wrap.style.cssText = [
           "position:relative",
           "display:flex",
           "align-items:center",
           "justify-content:center",
-          "width:14px",
-          "height:14px",
+          "width:26px",
+          "height:26px",
           "background:transparent",
           "border:none",
           "padding:0",
           "cursor:pointer",
-          "transform-origin:center",
-          "transition:transform 140ms ease",
         ].join(";");
 
         const dot = document.createElement("span");
         dot.style.cssText = [
           "display:block",
-          `width:${isActive ? 12 : 9}px`,
-          `height:${isActive ? 12 : 9}px`,
+          "width:10px",
+          "height:10px",
           "border-radius:9999px",
-          isActive
-            ? "background:#4F6BFF;border:2px solid #FFFFFF;box-shadow:0 0 0 4px rgba(79,107,255,0.34);"
-            : isDark
-              ? "background:#8BA0FF;border:1.5px solid #0E110C;box-shadow:0 1px 6px rgba(0,0,0,0.6);"
-              : "background:#020AFD;border:1.5px solid #FFFFFF;box-shadow:0 1px 4px rgba(2,10,253,0.32);",
+          "transform-origin:center",
+          "transition:transform 140ms ease, box-shadow 140ms ease",
+          isDark
+            ? "background:#8BA0FF;border:1.5px solid #0E110C;box-shadow:0 1px 6px rgba(0,0,0,0.6);"
+            : "background:#020AFD;border:1.5px solid #FFFFFF;box-shadow:0 1px 4px rgba(2,10,253,0.32);",
         ].join(";");
         wrap.appendChild(dot);
 
+        let lbl: HTMLSpanElement | null = null;
         if (showLabel) {
-          const lbl = document.createElement("span");
+          lbl = document.createElement("span");
           lbl.textContent = preset.shortLabel;
-          let posCss = "left:15px;top:50%;transform:translateY(-50%);";
+          let posCss = "left:21px;top:50%;transform:translateY(-50%);";
           if (side === "left") {
-            posCss = "right:15px;top:50%;transform:translateY(-50%);";
+            posCss = "right:21px;top:50%;transform:translateY(-50%);";
           } else if (side === "top") {
-            posCss = "bottom:15px;left:50%;transform:translateX(-50%);";
+            posCss = "bottom:21px;left:50%;transform:translateX(-50%);";
           } else if (side === "bottom") {
-            posCss = "top:15px;left:50%;transform:translateX(-50%);";
+            posCss = "top:21px;left:50%;transform:translateX(-50%);";
           }
           lbl.style.cssText = [
             "position:absolute",
             posCss,
             "white-space:nowrap",
             "border-radius:9999px",
-            "padding:1px 6px",
+            "padding:2px 7px",
             "font-size:10px",
             "font-weight:700",
             "line-height:1.35",
             "pointer-events:auto",
-            isActive
-              ? "background:#4F6BFF;color:#FFFFFF;box-shadow:0 2px 8px rgba(79,107,255,0.45);"
-              : isDark
-                ? "background:rgba(14,17,12,0.9);color:#E8ECE6;border:1px solid rgba(255,255,255,0.16);"
-                : "background:rgba(255,255,255,0.94);color:#111510;border:1px solid rgba(0,0,0,0.14);",
+            "transition:border-color 140ms ease, background-color 140ms ease, color 140ms ease",
+            isDark
+              ? "background:rgba(14,17,12,0.92);color:#E8ECE6;border:1px solid rgba(255,255,255,0.16);"
+              : "background:rgba(255,255,255,0.95);color:#111510;border:1px solid rgba(0,0,0,0.14);",
           ].join(";");
           wrap.appendChild(lbl);
         }
 
-        const stopPinBubble = (e: Event) => e.stopPropagation();
-        wrap.addEventListener("pointerdown", stopPinBubble);
-        wrap.addEventListener("mousedown", stopPinBubble);
-        wrap.addEventListener("mouseenter", () => {
-          wrap.style.transform = "scale(1.08)";
-          root.style.zIndex = "12";
-          setHoveredUni(preset);
-        });
-        wrap.addEventListener("mouseleave", () => {
-          wrap.style.transform = "scale(1)";
-          root.style.zIndex = isActive ? "6" : showLabel ? "5" : "4";
-          setHoveredUni(null);
-        });
+        // Only scale the dot and highlight label border on hover (keeps label text crisp & steady)
+        const setHoveredStyle = (hovered: boolean) => {
+          dot.style.transform = hovered ? "scale(1.28)" : "scale(1)";
+          dot.style.boxShadow = hovered
+            ? "0 0 0 4px rgba(79,107,255,0.32)"
+            : isDark
+              ? "0 1px 6px rgba(0,0,0,0.6)"
+              : "0 1px 4px rgba(2,10,253,0.32)";
+          if (lbl) {
+            lbl.style.borderColor = hovered
+              ? isDark
+                ? "#7E96FF"
+                : "#020AFD"
+              : isDark
+                ? "rgba(255,255,255,0.16)"
+                : "rgba(0,0,0,0.14)";
+          }
+          root.style.zIndex = hovered ? "12" : showLabel ? "5" : "4";
+          setHoveredUni(hovered ? preset : null);
+        };
+
+        wrap.addEventListener("pointerdown", stopBubbleAndStamp);
+        wrap.addEventListener("mousedown", stopBubbleAndStamp);
+        wrap.addEventListener("pointerup", stopBubbleAndStamp);
+        wrap.addEventListener("mouseup", stopBubbleAndStamp);
+        wrap.addEventListener("mouseenter", () => setHoveredStyle(true));
+        wrap.addEventListener("mouseleave", () => setHoveredStyle(false));
         wrap.addEventListener("click", (e) => {
-          e.stopPropagation();
+          stopBubbleAndStamp(e);
           playUiSound("switch");
           setHoveredUni(null);
-          props.onSelectUniversity?.(isActive ? null : preset);
+          props.onSelectUniversity?.(preset);
         });
 
         root.appendChild(wrap);
@@ -1060,7 +1113,7 @@ export default function CartographicCorridorMap(
         })
           .setLngLat([preset.lng, preset.lat])
           .addTo(liveMap);
-        marker.getElement().style.zIndex = isActive ? "6" : showLabel ? "5" : "4";
+        marker.getElement().style.zIndex = showLabel ? "5" : "4";
         campusMarkersRef.current.push(marker);
       }
     });

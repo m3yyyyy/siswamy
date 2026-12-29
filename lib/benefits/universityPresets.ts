@@ -34,7 +34,7 @@ export const CAMPUS_CLUSTERS: CampusClusterMeta[] = [
       [101.28, 2.84],
       [101.94, 3.32],
     ],
-    expandZoom: 8.0,
+    expandZoom: 8.8,
   },
   {
     id: "kelantan",
