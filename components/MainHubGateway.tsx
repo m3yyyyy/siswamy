@@ -1521,16 +1521,19 @@ export default function MainHubGateway() {
               ? "Direktori Bantuan & Sijil Pelajar Rasmi Malaysia"
               : "Official Malaysian Student Aid & Certification Directory"}
           </span>
-          <div className="flex items-center gap-3">
+          <div className="flex items-center gap-2.5">
             <Link href="/benefits" className="hidden hover:text-ink sm:inline">
               {lang === "ms" ? "Bantuan" : "Benefits"}
             </Link>
+            <span aria-hidden="true" className="hidden h-1 w-1 rounded-full bg-ink-muted/50 sm:inline-block" />
             <Link href="/certs" className="hidden hover:text-ink sm:inline">
               {lang === "ms" ? "Sijil" : "Certs"}
             </Link>
+            <span aria-hidden="true" className="hidden h-1 w-1 rounded-full bg-ink-muted/50 sm:inline-block" />
             <Link href="/tools" className="hidden hover:text-ink sm:inline">
               {lang === "ms" ? "Kalkulator" : "Tools"}
             </Link>
+            <span aria-hidden="true" className="hidden h-1 w-1 rounded-full bg-ink-muted/50 sm:inline-block" />
             <Link href="/compete" className="hidden hover:text-ink sm:inline">
               {lang === "ms" ? "Pertandingan" : "Compete"}
             </Link>

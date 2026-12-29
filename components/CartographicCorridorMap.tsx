@@ -516,7 +516,7 @@ export default function CartographicCorridorMap(
             padding: boundsPadding,
           },
           minZoom: compact ? 2.4 : 3.2,
-          maxZoom: 9.5,
+          maxZoom: 10.5,
           dragRotate: false,
           pitchWithRotate: false,
           attributionControl: { compact: true },
@@ -779,7 +779,7 @@ export default function CartographicCorridorMap(
     markersRef.current.push(homeMarker);
 
     if (!sameState) {
-      const campusRight = campusCoord[0] < 113;
+      const campusRight = activeUniPreset?.labelSide ? activeUniPreset.labelSide !== "left" : campusCoord[0] < 113;
       const campusEl = createPinMarkerElement(
         activeUniPreset
           ? `${activeUniPreset.shortLabel} (${campusState})`
@@ -813,11 +813,28 @@ export default function CartographicCorridorMap(
       });
     };
     syncZoom();
+    map.on("zoom", syncZoom);
     map.on("zoomend", syncZoom);
     return () => {
+      map.off("zoom", syncZoom);
       map.off("zoomend", syncZoom);
     };
   }, [mapReady]);
+
+  // Hide raw state center dots inside clusters once expanded so no stray dots appear
+  useEffect(() => {
+    const map = mapRef.current;
+    if (!mapReady || !map || !map.getLayer("malaysia-states-dots")) return;
+    const hiddenCodes: string[] = [];
+    if (mapZoom >= 8.0) hiddenCodes.push("SGR", "WPKL", "WPPJ");
+    if (mapZoom >= 7.2) hiddenCodes.push("KTN");
+    map.setFilter(
+      "malaysia-states-dots",
+      hiddenCodes.length > 0
+        ? ["!", ["in", ["get", "code"], ["literal", hiddenCodes]]]
+        : ["has", "code"]
+    );
+  }, [mapReady, mapZoom]);
 
   // Close campus dropdown on outside click or Escape
   useEffect(() => {
@@ -948,22 +965,26 @@ export default function CartographicCorridorMap(
         // Skip duplicate pin when this university is already rendered as the active Campus pin
         if (isActive && !sameState) continue;
         const showLabel = Boolean(preset.cluster && expandedSet.has(preset.cluster));
+        const side = preset.labelSide ?? "right";
 
         const root = document.createElement("div");
-        root.style.cssText = "display:flex;align-items:center;";
+        root.style.cssText = "position:relative;width:14px;height:14px;";
 
         const wrap = document.createElement("button");
         wrap.type = "button";
         wrap.setAttribute("aria-label", `${preset.fullName} (${preset.campusState}, ${preset.institutionType})`);
         wrap.style.cssText = [
-          "display:inline-flex",
+          "position:relative",
+          "display:flex",
           "align-items:center",
-          "gap:4px",
+          "justify-content:center",
+          "width:14px",
+          "height:14px",
           "background:transparent",
           "border:none",
-          "padding:2px",
+          "padding:0",
           "cursor:pointer",
-          `transform-origin:${showLabel ? "6px center" : "center"}`,
+          "transform-origin:center",
           "transition:transform 140ms ease",
         ].join(";");
 
@@ -984,18 +1005,29 @@ export default function CartographicCorridorMap(
         if (showLabel) {
           const lbl = document.createElement("span");
           lbl.textContent = preset.shortLabel;
+          let posCss = "left:15px;top:50%;transform:translateY(-50%);";
+          if (side === "left") {
+            posCss = "right:15px;top:50%;transform:translateY(-50%);";
+          } else if (side === "top") {
+            posCss = "bottom:15px;left:50%;transform:translateX(-50%);";
+          } else if (side === "bottom") {
+            posCss = "top:15px;left:50%;transform:translateX(-50%);";
+          }
           lbl.style.cssText = [
+            "position:absolute",
+            posCss,
             "white-space:nowrap",
             "border-radius:9999px",
             "padding:1px 6px",
             "font-size:10px",
             "font-weight:700",
             "line-height:1.35",
+            "pointer-events:auto",
             isActive
               ? "background:#4F6BFF;color:#FFFFFF;box-shadow:0 2px 8px rgba(79,107,255,0.45);"
               : isDark
-                ? "background:rgba(14,17,12,0.88);color:#E8ECE6;border:1px solid rgba(255,255,255,0.16);"
-                : "background:rgba(255,255,255,0.92);color:#111510;border:1px solid rgba(0,0,0,0.14);",
+                ? "background:rgba(14,17,12,0.9);color:#E8ECE6;border:1px solid rgba(255,255,255,0.16);"
+                : "background:rgba(255,255,255,0.94);color:#111510;border:1px solid rgba(0,0,0,0.14);",
           ].join(";");
           wrap.appendChild(lbl);
         }
@@ -1005,10 +1037,12 @@ export default function CartographicCorridorMap(
         wrap.addEventListener("mousedown", stopPinBubble);
         wrap.addEventListener("mouseenter", () => {
           wrap.style.transform = "scale(1.08)";
+          root.style.zIndex = "12";
           setHoveredUni(preset);
         });
         wrap.addEventListener("mouseleave", () => {
           wrap.style.transform = "scale(1)";
+          root.style.zIndex = isActive ? "6" : showLabel ? "5" : "4";
           setHoveredUni(null);
         });
         wrap.addEventListener("click", (e) => {
@@ -1022,8 +1056,7 @@ export default function CartographicCorridorMap(
 
         const marker = new Marker({
           element: root,
-          anchor: showLabel ? "left" : "center",
-          offset: showLabel ? [-5, 0] : [0, 0],
+          anchor: "center",
         })
           .setLngLat([preset.lng, preset.lat])
           .addTo(liveMap);

@@ -1,6 +1,7 @@
 import type { InstitutionType, MalaysianState } from "@/lib/benefits/types";
 
 export type CampusClusterId = "klang_valley" | "kelantan";
+export type CampusLabelSide = "left" | "right" | "top" | "bottom";
 
 export interface UniversityPreset {
   id: string;
@@ -11,6 +12,7 @@ export interface UniversityPreset {
   lng: number;
   lat: number;
   cluster?: CampusClusterId;
+  labelSide?: CampusLabelSide;
 }
 
 export interface CampusClusterMeta {
@@ -29,8 +31,8 @@ export const CAMPUS_CLUSTERS: CampusClusterMeta[] = [
     labelMs: "Kampus Lembah Klang",
     center: [101.62, 3.065],
     bounds: [
-      [101.36, 2.86],
-      [101.86, 3.31],
+      [101.28, 2.84],
+      [101.94, 3.32],
     ],
     expandZoom: 8.0,
   },
@@ -40,8 +42,8 @@ export const CAMPUS_CLUSTERS: CampusClusterMeta[] = [
     labelMs: "Kampus Kelantan",
     center: [102.35, 5.88],
     bounds: [
-      [102.15, 5.65],
-      [102.55, 6.12],
+      [102.08, 5.62],
+      [102.62, 6.14],
     ],
     expandZoom: 7.2,
   },
@@ -57,6 +59,7 @@ export const UNIVERSITY_PRESETS: UniversityPreset[] = [
     lng: 101.497,
     lat: 3.070,
     cluster: "klang_valley",
+    labelSide: "left",
   },
   {
     id: "uitm-puncak-alam",
@@ -67,6 +70,7 @@ export const UNIVERSITY_PRESETS: UniversityPreset[] = [
     lng: 101.451,
     lat: 3.195,
     cluster: "klang_valley",
+    labelSide: "left",
   },
   {
     id: "uitm-machang",
@@ -77,6 +81,7 @@ export const UNIVERSITY_PRESETS: UniversityPreset[] = [
     lng: 102.273,
     lat: 5.757,
     cluster: "kelantan",
+    labelSide: "left",
   },
   {
     id: "um-kl",
@@ -87,6 +92,7 @@ export const UNIVERSITY_PRESETS: UniversityPreset[] = [
     lng: 101.653,
     lat: 3.120,
     cluster: "klang_valley",
+    labelSide: "right",
   },
   {
     id: "utm-skudai",
@@ -115,6 +121,7 @@ export const UNIVERSITY_PRESETS: UniversityPreset[] = [
     lng: 101.709,
     lat: 2.999,
     cluster: "klang_valley",
+    labelSide: "right",
   },
   {
     id: "ukm-bangi",
@@ -125,6 +132,7 @@ export const UNIVERSITY_PRESETS: UniversityPreset[] = [
     lng: 101.778,
     lat: 2.929,
     cluster: "klang_valley",
+    labelSide: "right",
   },
   {
     id: "iium-gombak",
@@ -135,6 +143,7 @@ export const UNIVERSITY_PRESETS: UniversityPreset[] = [
     lng: 101.735,
     lat: 3.251,
     cluster: "klang_valley",
+    labelSide: "right",
   },
   {
     id: "politeknik-sgr",
@@ -145,6 +154,7 @@ export const UNIVERSITY_PRESETS: UniversityPreset[] = [
     lng: 101.558,
     lat: 3.088,
     cluster: "klang_valley",
+    labelSide: "bottom",
   },
   {
     id: "mmu-cyberjaya",
@@ -155,6 +165,7 @@ export const UNIVERSITY_PRESETS: UniversityPreset[] = [
     lng: 101.642,
     lat: 2.928,
     cluster: "klang_valley",
+    labelSide: "left",
   },
   {
     id: "utp-seri-iskandar",
@@ -192,6 +203,7 @@ export const UNIVERSITY_PRESETS: UniversityPreset[] = [
     lng: 102.427,
     lat: 6.008,
     cluster: "kelantan",
+    labelSide: "right",
   },
   {
     id: "umt-terengganu",

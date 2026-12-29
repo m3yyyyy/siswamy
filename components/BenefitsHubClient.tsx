@@ -793,18 +793,25 @@ export default function BenefitsHubClient() {
     key: K,
     value: StudentProfile[K]
   ) {
+    if (key === "campus_state" || key === "institution_type") {
+      setSelectedUniId(null);
+    }
     const next = { ...profile, [key]: value };
     setProfile(next);
     void runMatch(next);
   }
 
-  function applyPersona(nextProfile: StudentProfile) {
+  function applyPersona(nextProfile: StudentProfile, keepUniId = false) {
+    if (!keepUniId) {
+      setSelectedUniId(null);
+    }
     setProfile(nextProfile);
     setSelectedGroup("ALL");
     void runMatch(nextProfile);
   }
 
   function swapStates() {
+    setSelectedUniId(null);
     const next: StudentProfile = {
       ...profile,
       home_state: profile.campus_state,
@@ -927,11 +934,14 @@ export default function BenefitsHubClient() {
       return;
     }
     setSelectedUniId(preset.id);
-    applyPersona({
-      ...profile,
-      campus_state: preset.campusState,
-      institution_type: preset.institutionType,
-    });
+    applyPersona(
+      {
+        ...profile,
+        campus_state: preset.campusState,
+        institution_type: preset.institutionType,
+      },
+      true
+    );
   }
 
   const shareDeepLink = useMemo(() => {
