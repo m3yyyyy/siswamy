@@ -146,7 +146,12 @@ export default function ToolsHubClient({
     const totalCredits = completedCredits + safeRem;
     const reqGpa =
       (targetCgpa * totalCredits - currentCgpa * completedCredits) / safeRem;
-    const clampedPct = Math.max(0, Math.min(100, ((4.0 - Math.max(0, reqGpa)) / 2.0) * 100));
+    const clampedPct =
+      reqGpa <= 2.0
+        ? 100
+        : reqGpa > 4.0
+          ? 6
+          : Math.round(100 - ((reqGpa - 2.0) / 2.0) * 88);
 
     let status: "MET" | "ACHIEVABLE" | "STRETCH" | "IMPOSSIBLE";
     if (reqGpa <= 0) status = "MET";
@@ -287,15 +292,15 @@ export default function ToolsHubClient({
       {/* Main Calculator Workspace */}
       <main className="mx-auto w-full max-w-[1280px] flex-1 px-4 py-7 sm:px-6 sm:py-9">
         {/* Header */}
-        <div className="flex flex-col gap-4 sm:flex-row sm:items-end sm:justify-between">
+        <div className="flex flex-col gap-3 sm:flex-row sm:items-center sm:justify-between">
           <div>
             <h1 className="text-2xl font-extrabold tracking-tight text-ink sm:text-3xl">
               {lang === "ms" ? "Kalkulator Pelajar" : "Student Calculators"}
             </h1>
             <p className="mt-1 text-xs text-ink-secondary sm:text-sm">
               {lang === "ms"
-                ? "Kiraan pantas pengecualian PNGK, semakan kategori DOSM & anggaran PTPTN"
-                : "Instant CGPA waiver math, DOSM income tier check & PTPTN estimates"}
+                ? "Kiraan PNGK, GPA semester, kategori DOSM, PTPTN & pembahagi bajet"
+                : "CGPA waiver math, semester GPA, DOSM income tier, PTPTN & budget splitter"}
             </p>
           </div>
           <span className="inline-flex w-fit items-center gap-1.5 rounded-full border border-line bg-surface px-3 py-1 text-[11px] font-medium text-ink-secondary">
@@ -308,8 +313,8 @@ export default function ToolsHubClient({
           </span>
         </div>
 
-        {/* 3-Tab Segmented Switcher */}
-        <div className="mb-6 flex items-center gap-1.5 overflow-x-auto pb-1 [scrollbar-width:none] [&::-webkit-scrollbar]:hidden">
+        {/* 5-Tab Segmented Switcher */}
+        <div className="mt-6 mb-5 flex items-center gap-1.5 overflow-x-auto py-0.5 [scrollbar-width:none] [&::-webkit-scrollbar]:hidden">
           <div className="inline-flex min-w-max items-center gap-1 rounded-full border border-line bg-elevated/80 p-1 shadow-2xs">
             {(
               [
@@ -352,7 +357,7 @@ export default function ToolsHubClient({
             initial={{ opacity: 0, y: 8 }}
             animate={{ opacity: 1, y: 0 }}
             transition={{ duration: 0.22 }}
-            className="mt-6 grid grid-cols-1 gap-5 lg:grid-cols-2"
+            className="grid grid-cols-1 gap-5 lg:grid-cols-2"
           >
             {/* Left Card: Inputs */}
             <section className="rounded-2xl border border-line bg-surface p-5 shadow-2xs sm:p-6">
@@ -384,7 +389,7 @@ export default function ToolsHubClient({
                         const v = Number(e.target.value);
                         if (!Number.isNaN(v)) setCurrentCgpa(Math.max(0, Math.min(4, v)));
                       }}
-                      className="w-20 rounded-xl border border-line bg-elevated/70 px-2.5 py-1.5 text-right font-mono text-xs font-bold text-ink focus:border-[#020AFD] focus:outline-none dark:focus:border-[#4F6BFF]"
+                      className="w-20 rounded-xl border border-line bg-elevated/70 px-2.5 py-1.5 text-center font-mono text-xs font-bold tabular-nums text-ink focus:border-[#020AFD] focus:outline-none dark:focus:border-[#4F6BFF] [appearance:textfield] [&::-webkit-inner-spin-button]:appearance-none [&::-webkit-outer-spin-button]:appearance-none"
                     />
                   </div>
                   <input
@@ -421,7 +426,7 @@ export default function ToolsHubClient({
                         const v = Number(e.target.value);
                         if (!Number.isNaN(v)) setCompletedCredits(Math.max(0, Math.min(180, v)));
                       }}
-                      className="w-20 rounded-xl border border-line bg-elevated/70 px-2.5 py-1.5 text-right font-mono text-xs font-bold text-ink focus:border-[#020AFD] focus:outline-none dark:focus:border-[#4F6BFF]"
+                      className="w-20 rounded-xl border border-line bg-elevated/70 px-2.5 py-1.5 text-center font-mono text-xs font-bold tabular-nums text-ink focus:border-[#020AFD] focus:outline-none dark:focus:border-[#4F6BFF] [appearance:textfield] [&::-webkit-inner-spin-button]:appearance-none [&::-webkit-outer-spin-button]:appearance-none"
                     />
                   </div>
                   <input
@@ -458,7 +463,7 @@ export default function ToolsHubClient({
                         const v = Number(e.target.value);
                         if (!Number.isNaN(v)) setRemainingCredits(Math.max(1, Math.min(120, v)));
                       }}
-                      className="w-20 rounded-xl border border-line bg-elevated/70 px-2.5 py-1.5 text-right font-mono text-xs font-bold text-ink focus:border-[#020AFD] focus:outline-none dark:focus:border-[#4F6BFF]"
+                      className="w-20 rounded-xl border border-line bg-elevated/70 px-2.5 py-1.5 text-center font-mono text-xs font-bold tabular-nums text-ink focus:border-[#020AFD] focus:outline-none dark:focus:border-[#4F6BFF] [appearance:textfield] [&::-webkit-inner-spin-button]:appearance-none [&::-webkit-outer-spin-button]:appearance-none"
                     />
                   </div>
                   <input
@@ -621,14 +626,16 @@ export default function ToolsHubClient({
                               : "Above 4.00 Limit"}
                     </span>
                   </div>
-                  <div className="mt-2.5 h-2 w-full overflow-hidden rounded-full bg-surface">
+                  <div className="mt-2.5 h-2 w-full overflow-hidden rounded-full border border-line/70 bg-canvas/80">
                     <div
                       className={`h-full rounded-full transition-all duration-300 ${
-                        cgpaCalc.status === "IMPOSSIBLE"
-                          ? "bg-rose-500"
-                          : cgpaCalc.status === "STRETCH"
-                            ? "bg-amber-500"
-                            : "bg-[#020AFD] dark:bg-[#4F6BFF]"
+                        cgpaCalc.status === "MET"
+                          ? "bg-emerald-500"
+                          : cgpaCalc.status === "IMPOSSIBLE"
+                            ? "bg-rose-500"
+                            : cgpaCalc.status === "STRETCH"
+                              ? "bg-amber-500"
+                              : "bg-[#020AFD] dark:bg-[#4F6BFF]"
                       }`}
                       style={{ width: `${cgpaCalc.clampedPct}%` }}
                     />
@@ -731,7 +738,7 @@ export default function ToolsHubClient({
             initial={{ opacity: 0, y: 8 }}
             animate={{ opacity: 1, y: 0 }}
             transition={{ duration: 0.22 }}
-            className="mt-6 grid grid-cols-1 gap-5 lg:grid-cols-2"
+            className="grid grid-cols-1 gap-5 lg:grid-cols-2"
           >
             <section className="rounded-2xl border border-line bg-surface p-5 shadow-2xs sm:p-6">
               <div className="flex items-center gap-2 text-[11px] font-bold uppercase tracking-[0.1em] text-ink-muted">
@@ -964,7 +971,7 @@ export default function ToolsHubClient({
             initial={{ opacity: 0, y: 8 }}
             animate={{ opacity: 1, y: 0 }}
             transition={{ duration: 0.22 }}
-            className="mt-6 grid grid-cols-1 gap-5 lg:grid-cols-2"
+            className="grid grid-cols-1 gap-5 lg:grid-cols-2"
           >
             <section className="rounded-2xl border border-line bg-surface p-5 shadow-2xs sm:p-6">
               <div className="flex items-center gap-2 text-[11px] font-bold uppercase tracking-[0.1em] text-ink-muted">
