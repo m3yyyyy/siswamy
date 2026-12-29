@@ -186,8 +186,8 @@ export default function ReportBenefitModal({
           <div className="min-w-0">
             <p className="text-[10px] font-bold uppercase tracking-[0.12em] text-[#020AFD] dark:text-[#7E96FF]">
               {lang === "ms"
-                ? "KEMAS KINI KOMUNITI · TANPA LOG MASUK"
-                : "COMMUNITY UPDATE · ZERO LOGIN"}
+                ? "KEMAS KINI KOMUNITI"
+                : "COMMUNITY UPDATE"}
             </p>
             <h2
               id="report-modal-title"
@@ -273,8 +273,7 @@ export default function ReportBenefitModal({
                 <div className="inline-flex max-w-full items-center gap-1.5 rounded-full border border-[#020AFD]/30 bg-[#020AFD]/10 px-3 py-1 text-[11px] font-semibold text-[#020AFD] dark:border-[#4F6BFF]/40 dark:bg-[#4F6BFF]/16 dark:text-[#A5B8FF]">
                   <Link2 className="h-3.5 w-3.5 shrink-0" />
                   <span className="truncate">
-                    {lang === "ms" ? "Dipautkan:" : "Linked to:"} {linkedTitle} ·{" "}
-                    {sourceRoute}
+                    {lang === "ms" ? "Dipautkan:" : "Linked to:"} {linkedTitle} ({sourceRoute})
                   </span>
                 </div>
               )}
@@ -357,8 +356,8 @@ export default function ReportBenefitModal({
             <div className="flex flex-wrap items-center justify-between gap-3 border-t border-line bg-surface/95 px-5 py-3.5">
               <span className="text-[11px] text-ink-muted">
                 {lang === "ms"
-                  ? "Disemak dalam triage SiswaMY · Tanpa akaun"
-                  : "Reviewed in SiswaMY triage · No account needed"}
+                  ? "Disemak oleh pasukan SiswaMY, tanpa akaun"
+                  : "Reviewed by SiswaMY team, no account needed"}
               </span>
               <button
                 type="submit"

@@ -482,7 +482,7 @@ export default function CertsHubClient() {
             </h1>
             <p className="mt-1.5 text-xs leading-relaxed text-ink-muted sm:text-sm">
               {lang === "ms"
-                ? "Baucar peperiksaan percuma, tajaan profesional dan sijil global untuk pelajar IPT Malaysia — tapis mengikut fakulti anda."
+                ? "Baucar peperiksaan percuma, tajaan profesional dan sijil global untuk pelajar IPT Malaysia. Tapis mengikut fakulti anda."
                 : "Verified free exam vouchers, professional sponsorships and student exam discounts across every major faculty in Malaysia."}
             </p>
           </div>
@@ -864,7 +864,7 @@ export default function CertsHubClient() {
           <div className="flex items-center gap-2">
             <span className="h-1.5 w-1.5 rounded-full bg-emerald-500" />
             <span>
-              SiswaMY ·{" "}
+              SiswaMY:{" "}
               {lang === "ms"
                 ? "Direktori sijil & kemahiran pelajar Malaysia"
                 : "Verified student certifications directory for Malaysia"}

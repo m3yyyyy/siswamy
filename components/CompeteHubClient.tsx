@@ -424,7 +424,7 @@ export default function CompeteHubClient() {
             </h1>
             <p className="mt-1 text-xs text-ink-secondary sm:text-sm">
               {lang === "ms"
-                ? "Pertandingan pelajar Malaysia berimpak tinggi — teknologi, kewangan, kejuruteraan & penyelidikan"
+                ? "Pertandingan pelajar Malaysia dalam teknologi, kewangan, kejuruteraan & penyelidikan"
                 : "Curated Malaysian university competitions across AI, finance, engineering & research"}
             </p>
           </div>
@@ -583,8 +583,8 @@ export default function CompeteHubClient() {
                     {getTrackLabel(featuredItem.track, lang)}
                   </span>
                   <span className="rounded-md border border-line bg-elevated/80 px-2 py-0.5 text-[10px] font-medium text-ink-secondary">
-                    {lang === "ms" ? featuredItem.team_ms : featuredItem.team_en}{" "}
-                    · {getFormatLabel(featuredItem.format, lang)}
+                    {lang === "ms" ? featuredItem.team_ms : featuredItem.team_en},{" "}
+                    {getFormatLabel(featuredItem.format, lang)}
                   </span>
                 </div>
               </div>
@@ -681,7 +681,7 @@ export default function CompeteHubClient() {
                       <span>{lang === "ms" ? item.cycle_ms : item.cycle_en}</span>
                     </div>
                     <span className="text-[11px] text-ink-muted">
-                      {getFormatLabel(item.format, lang)} ·{" "}
+                      {getFormatLabel(item.format, lang)},{" "}
                       {lang === "ms" ? item.team_ms : item.team_en}
                     </span>
                   </div>
@@ -778,7 +778,7 @@ export default function CompeteHubClient() {
               <div className="flex items-start justify-between gap-3 border-b border-line px-5 py-4">
                 <div className="min-w-0">
                   <p className="text-[10px] font-bold uppercase tracking-[0.12em] text-[#020AFD] dark:text-[#7E96FF]">
-                    {selected.organizer} · {getTrackLabel(selected.track, lang)}
+                    {selected.organizer} / {getTrackLabel(selected.track, lang)}
                   </p>
                   <h2 className="mt-0.5 text-sm font-bold text-ink sm:text-base">
                     {lang === "ms" ? selected.title_ms : selected.title_en}
@@ -967,20 +967,18 @@ export default function CompeteHubClient() {
       <footer className="border-t border-line bg-surface/80 backdrop-blur-xs">
         <div className="mx-auto flex w-full max-w-[1280px] flex-wrap items-center justify-between gap-2 px-4 py-3 text-[11px] text-ink-muted sm:px-6">
           <span>
-            SiswaMY ·{" "}
+            SiswaMY:{" "}
             {lang === "ms"
-              ? "Direktori rasmi pertandingan pelajar Malaysia · Tanpa log masuk"
-              : "Direct connection to Malaysian student competitions · No login required"}
+              ? "Direktori rasmi pertandingan pelajar Malaysia, tanpa log masuk"
+              : "Malaysian student competitions directory, no login required"}
           </span>
-          <div className="flex items-center gap-3">
+          <div className="flex items-center gap-4">
             <Link href="/benefits" className="hover:text-ink">
               {lang === "ms" ? "Bantuan" : "Benefits"}
             </Link>
-            <span>·</span>
             <Link href="/certs" className="hover:text-ink">
               {lang === "ms" ? "Sijil" : "Certs"}
             </Link>
-            <span>·</span>
             <Link href="/tools" className="hover:text-ink">
               {lang === "ms" ? "Kalkulator" : "Tools"}
             </Link>

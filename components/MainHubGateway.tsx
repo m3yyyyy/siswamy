@@ -1487,8 +1487,8 @@ export default function MainHubGateway() {
               <Calculator className="h-3.5 w-3.5 text-[#020AFD] dark:text-[#7E96FF]" />
               <span>
                 {lang === "ms"
-                  ? "Kalkulator · PNGK & B40"
-                  : "Student Calculators · CGPA & B40"}
+                  ? "Kalkulator PNGK & B40"
+                  : "Student Calculators (CGPA & B40)"}
               </span>
               <ArrowRight className="h-3 w-3 opacity-70" />
             </Link>
@@ -1503,8 +1503,8 @@ export default function MainHubGateway() {
               <Trophy className="h-3.5 w-3.5 text-amber-500" />
               <span>
                 {lang === "ms"
-                  ? "Hackathon & Cabaran · 10 Aktif"
-                  : "Hackathons & Case Challenges · 10 Live"}
+                  ? "Hackathon & Cabaran (10)"
+                  : "Hackathons & Challenges (10)"}
               </span>
               <ArrowRight className="h-3 w-3 opacity-70" />
             </Link>
@@ -1525,19 +1525,15 @@ export default function MainHubGateway() {
             <Link href="/benefits" className="hidden hover:text-ink sm:inline">
               {lang === "ms" ? "Bantuan" : "Benefits"}
             </Link>
-            <span className="hidden text-line-strong sm:inline">·</span>
             <Link href="/certs" className="hidden hover:text-ink sm:inline">
               {lang === "ms" ? "Sijil" : "Certs"}
             </Link>
-            <span className="hidden text-line-strong sm:inline">·</span>
             <Link href="/tools" className="hidden hover:text-ink sm:inline">
               {lang === "ms" ? "Kalkulator" : "Tools"}
             </Link>
-            <span className="hidden text-line-strong sm:inline">·</span>
             <Link href="/compete" className="hidden hover:text-ink sm:inline">
               {lang === "ms" ? "Pertandingan" : "Compete"}
             </Link>
-            <span className="hidden text-line-strong sm:inline">·</span>
             <span>
               {lang === "ms"
                 ? "Direktori rasmi · Tanpa log masuk"

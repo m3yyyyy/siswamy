@@ -607,8 +607,8 @@ export default function ToolsHubClient() {
                           : "Target Already Met"
                         : cgpaCalc.status === "ACHIEVABLE"
                           ? lang === "ms"
-                            ? "Boleh Dicapai · Landasan Baik"
-                            : "Achievable · On Track"
+                            ? "Boleh Dicapai"
+                            : "Achievable"
                           : cgpaCalc.status === "STRETCH"
                             ? lang === "ms"
                               ? "Mencabar (3.76 – 4.00)"
@@ -860,7 +860,7 @@ export default function ToolsHubClient() {
 
                 <div className="mt-6 text-center">
                   <span className="inline-flex items-center gap-1.5 rounded-full bg-[#020AFD]/10 px-3 py-1 font-mono text-[11px] font-bold text-[#020AFD] dark:bg-[#4F6BFF]/20 dark:text-[#A5B8FF]">
-                    {incomeResult.decile} ({incomeResult.legacyCode}) ·{" "}
+                    {incomeResult.decile} ({incomeResult.legacyCode}),{" "}
                     {incomeResult.rangeLabel}
                   </span>
                   <p className="mt-3 font-mono text-5xl font-extrabold tracking-tight text-[#020AFD] dark:text-[#6C8CFF]">
@@ -945,8 +945,8 @@ export default function ToolsHubClient() {
                 {appliedToast && (
                   <p className="text-center text-[11px] font-medium text-emerald-600 dark:text-emerald-400">
                     {lang === "ms"
-                      ? "Profil disimpan — membuka padanan bantuan..."
-                      : "Saved to profile — opening matching benefits..."}
+                      ? "Profil disimpan, membuka padanan bantuan..."
+                      : "Saved to profile, opening matching benefits..."}
                   </p>
                 )}
               </div>
@@ -1159,20 +1159,18 @@ export default function ToolsHubClient() {
       <footer className="border-t border-line bg-surface/80 backdrop-blur-xs">
         <div className="mx-auto flex w-full max-w-[1280px] flex-wrap items-center justify-between gap-2 px-4 py-3 text-[11px] text-ink-muted sm:px-6">
           <span>
-            SiswaMY ·{" "}
+            SiswaMY:{" "}
             {lang === "ms"
-              ? "Pengiraan terus di pelayar · Tanpa log masuk"
-              : "Direct client-side calculator math · No login required"}
+              ? "Pengiraan terus di pelayar, tanpa log masuk"
+              : "Client-side calculators, no login required"}
           </span>
-          <div className="flex items-center gap-3">
+          <div className="flex items-center gap-4">
             <Link href="/benefits" className="hover:text-ink">
               {lang === "ms" ? "Bantuan" : "Benefits"}
             </Link>
-            <span>·</span>
             <Link href="/certs" className="hover:text-ink">
               {lang === "ms" ? "Sijil" : "Certs"}
             </Link>
-            <span>·</span>
             <Link href="/compete" className="hover:text-ink">
               {lang === "ms" ? "Pertandingan" : "Compete"}
             </Link>
