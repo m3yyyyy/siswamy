@@ -30,6 +30,11 @@ const COPY_BY_ROUTE: Record<
     titleMs: "Jumpa info lapuk atau pertandingan yang belum ada?",
     defaultMode: "MISSING",
   },
+  "/career": {
+    titleEn: "Spot an outdated internship allowance or missing LI track?",
+    titleMs: "Jumpa elaun LI lapuk atau trek latihan industri belum tersenarai?",
+    defaultMode: "MISSING",
+  },
   "/tools": {
     titleEn: "Notice a PTPTN 2026 or DOSM threshold change?",
     titleMs: "Perasan perubahan syarat PTPTN 2026 atau ambang DOSM?",

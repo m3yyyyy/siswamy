@@ -1,4 +1,4 @@
-export type UpdateSourceRoute = "/benefits" | "/certs" | "/tools" | "/compete";
+export type UpdateSourceRoute = "/benefits" | "/certs" | "/tools" | "/compete" | "/career";
 
 export interface PortalVisitRecord {
   id?: string;

@@ -632,6 +632,7 @@ export default function MainHubGateway() {
     router.prefetch("/certs");
     router.prefetch("/tools");
     router.prefetch("/compete");
+    router.prefetch("/career");
 
     try {
       const saved = localStorage.getItem(LANG_STORAGE_KEY);
@@ -1508,6 +1509,22 @@ export default function MainHubGateway() {
               </span>
               <ArrowRight className="h-3 w-3 opacity-70" />
             </Link>
+
+            <span className="hidden h-4 w-px bg-line sm:inline-block" />
+
+            <Link
+              href="/career"
+              onClick={() => playUiSound("tick")}
+              className="inline-flex items-center gap-2 rounded-xl border border-transparent px-3 py-1.5 text-[11px] font-semibold text-ink transition hover:border-[#020AFD]/35 hover:bg-[#020AFD]/8 hover:text-[#020AFD] dark:hover:border-[#4F6BFF]/45 dark:hover:bg-[#4F6BFF]/16 dark:hover:text-[#A5B8FF]"
+            >
+              <Briefcase className="h-3.5 w-3.5 text-emerald-500" />
+              <span>
+                {lang === "ms"
+                  ? "LI & Templat Pelajar"
+                  : "Internships & Templates"}
+              </span>
+              <ArrowRight className="h-3 w-3 opacity-70" />
+            </Link>
           </div>
         </div>
       </main>
@@ -1536,6 +1553,10 @@ export default function MainHubGateway() {
             <span aria-hidden="true" className="hidden h-1 w-1 rounded-full bg-ink-muted/50 sm:inline-block" />
             <Link href="/compete" className="hidden hover:text-ink sm:inline">
               {lang === "ms" ? "Pertandingan" : "Compete"}
+            </Link>
+            <span aria-hidden="true" className="hidden h-1 w-1 rounded-full bg-ink-muted/50 sm:inline-block" />
+            <Link href="/career" className="hidden hover:text-ink sm:inline">
+              {lang === "ms" ? "Kerjaya" : "Career"}
             </Link>
           </div>
         </div>

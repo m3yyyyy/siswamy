@@ -3,7 +3,7 @@
 import Link from "next/link";
 import { playUiSound } from "@/lib/ui/sound";
 
-export type WorkspaceTab = "home" | "benefits" | "certs" | "tools" | "compete";
+export type WorkspaceTab = "home" | "benefits" | "certs" | "tools" | "compete" | "career";
 
 interface WorkspaceNavSwitcherProps {
   active: WorkspaceTab;
@@ -20,6 +20,7 @@ const ITEMS: Array<{
   { id: "certs", href: "/certs", en: "Certs", ms: "Sijil" },
   { id: "tools", href: "/tools", en: "Tools", ms: "Kalkulator" },
   { id: "compete", href: "/compete", en: "Compete", ms: "Pertandingan" },
+  { id: "career", href: "/career", en: "Career", ms: "Kerjaya" },
 ];
 
 export default function WorkspaceNavSwitcher({

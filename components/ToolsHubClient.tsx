@@ -1193,6 +1193,10 @@ export default function ToolsHubClient({
             <Link href="/compete" className="hover:text-ink">
               {lang === "ms" ? "Pertandingan" : "Compete"}
             </Link>
+            <span aria-hidden="true" className="h-1 w-1 rounded-full bg-ink-muted/50" />
+            <Link href="/career" className="hover:text-ink">
+              {lang === "ms" ? "Kerjaya" : "Career"}
+            </Link>
           </div>
         </div>
       </footer>
