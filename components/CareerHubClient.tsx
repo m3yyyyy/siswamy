@@ -51,8 +51,8 @@ function CenteredEmployerWatermark({
   compact?: boolean;
 }) {
   const sizeClass = compact
-    ? "h-12 w-24"
-    : "h-14 w-28 sm:h-16 sm:w-32";
+    ? "h-12 w-32"
+    : "h-14 w-36 sm:h-16 sm:w-44";
 
   return (
     <div
@@ -66,7 +66,22 @@ function CenteredEmployerWatermark({
             : "opacity-[0.14] group-hover:scale-105 group-hover:opacity-[0.24] dark:opacity-[0.18] dark:group-hover:opacity-[0.28]"
         }`}
       >
-        {item.logoSrc ? (
+        {item.logoSrc && item.logoSrcDark ? (
+          <>
+            {/* eslint-disable-next-line @next/next/no-img-element */}
+            <img
+              src={item.logoSrc}
+              alt=""
+              className={`${sizeClass} object-contain dark:hidden`}
+            />
+            {/* eslint-disable-next-line @next/next/no-img-element */}
+            <img
+              src={item.logoSrcDark}
+              alt=""
+              className={`${sizeClass} hidden object-contain dark:block`}
+            />
+          </>
+        ) : item.logoSrc ? (
           // eslint-disable-next-line @next/next/no-img-element
           <img
             src={item.logoSrc}

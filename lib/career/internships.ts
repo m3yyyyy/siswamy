@@ -22,6 +22,7 @@ export interface InternshipOpportunity {
   slug: string;
   company: string;
   logoSrc?: string;
+  logoSrcDark?: string;
   logoDarkInvert?: boolean;
   watermarkKey: EmployerWatermarkKey;
   programEn: string;
@@ -82,6 +83,8 @@ export const INTERNSHIPS_DATA: InternshipOpportunity[] = [
   {
     slug: "maybank-global-banking-tech",
     company: "Maybank",
+    logoSrc: "/logos/career-maybank.png",
+    logoSrcDark: "/logos/career-maybank-dark.png",
     watermarkKey: "maybank",
     programEn: "Global Banking & Tech Internship",
     programMs: "Latihan Industri Perbankan & Teknologi",
@@ -148,6 +151,7 @@ export const INTERNSHIPS_DATA: InternshipOpportunity[] = [
   {
     slug: "shell-malaysia-assessed-internship",
     company: "Shell Malaysia",
+    logoSrc: "/logos/career-shell.png",
     watermarkKey: "shell",
     programEn: "Shell Assessed Internship Programme",
     programMs: "Program Latihan Industri Dinilai Shell",
@@ -280,6 +284,8 @@ export const INTERNSHIPS_DATA: InternshipOpportunity[] = [
   {
     slug: "khazanah-nasional-internship",
     company: "Khazanah Nasional",
+    logoSrc: "/logos/career-khazanah.png",
+    logoSrcDark: "/logos/career-khazanah-dark.png",
     watermarkKey: "khazanah",
     programEn: "Investments & Corporate Internship",
     programMs: "Latihan Industri Pelaburan & Korporat",
@@ -313,6 +319,8 @@ export const INTERNSHIPS_DATA: InternshipOpportunity[] = [
   {
     slug: "tnb-industrial-training",
     company: "Tenaga Nasional (TNB)",
+    logoSrc: "/logos/career-tnb.png",
+    logoDarkInvert: true,
     watermarkKey: "tnb",
     programEn: "Electrical, Grid & Digital IT LI",
     programMs: "LI Kejuruteraan Elektrik, Grid & IT Digital",
@@ -346,6 +354,8 @@ export const INTERNSHIPS_DATA: InternshipOpportunity[] = [
   {
     slug: "celcomdigi-axiata-digital",
     company: "CelcomDigi / Axiata",
+    logoSrc: "/logos/career-celcomdigi.png",
+    logoSrcDark: "/logos/career-celcomdigi-dark.png",
     watermarkKey: "celcomdigi",
     programEn: "Network, Cloud & Data Internship",
     programMs: "Latihan Industri Rangkaian, Awan & Data",
@@ -412,6 +422,8 @@ export const INTERNSHIPS_DATA: InternshipOpportunity[] = [
   {
     slug: "mystep-gov-glc-track",
     company: "MySTEP (Ministry of Finance)",
+    logoSrc: "/logos/career-mystep.png",
+    logoDarkInvert: true,
     watermarkKey: "mystep",
     programEn: "Short-Term Employment & Gov/GLC Track",
     programMs: "Program Pekerjaan Jangka Pendek Kerajaan & GLC",
