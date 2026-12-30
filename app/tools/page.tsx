@@ -12,7 +12,7 @@ import type {
 export const metadata: Metadata = {
   title: "Student Calculators & Saved Plan (GPA, Budget, B40 & PTPTN) | SiswaMY",
   description:
-    "Malaysian student calculators: First-Class CGPA waiver planner, course-by-course semester GPA, DOSM B40/M40/T20 checker, PTPTN 1% Ujrah estimator, semester budget splitter, and saved plan .ics export.",
+    "Malaysian student calculators: First-Class CGPA waiver planner, course-by-course semester GPA, DOSM B40/M40/T20 checker, PTPTN 1% Ujrah estimator, semester budget splitter and saved plan .ics export.",
 };
 
 function readString(rec: Record<string, unknown>, keys: string[]): string {

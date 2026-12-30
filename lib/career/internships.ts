@@ -7,6 +7,9 @@ export type CareerTrack =
 export interface InternshipOpportunity {
   slug: string;
   company: string;
+  logoDomain: string;
+  logoMark: string;
+  brandColor: string;
   programEn: string;
   programMs: string;
   track: CareerTrack;
@@ -31,6 +34,9 @@ export const INTERNSHIPS_DATA: InternshipOpportunity[] = [
   {
     slug: "petronas-industrial-training",
     company: "PETRONAS",
+    logoDomain: "petronas.com",
+    logoMark: "PET",
+    brandColor: "#00A19B",
     programEn: "Industrial Training (LI) Programme",
     programMs: "Program Latihan Industri (LI)",
     track: "ENGINEERING",
@@ -45,9 +51,9 @@ export const INTERNSHIPS_DATA: InternshipOpportunity[] = [
     location: "KLCC, Kerteh, Bintulu, Melaka",
     status: "OPEN",
     summaryEn:
-      "Structured 3 to 8 month industrial training across engineering, geoscience, cloud/IT, and corporate functions.",
+      "Structured 3 to 8 month industrial training across engineering, geoscience, cloud/IT and corporate functions.",
     summaryMs:
-      "Latihan industri berstruktur 3 hingga 8 bulan merangkumi kejuruteraan, geosains, IT/awan, dan korporat.",
+      "Latihan industri berstruktur 3 hingga 8 bulan merangkumi kejuruteraan, geosains, IT/awan dan korporat.",
     highlightsEn: [
       "Open to Malaysian Diploma and Degree students (CGPA 3.00+ preferred)",
       "Assigned dedicated supervisor and structured technical project",
@@ -63,6 +69,9 @@ export const INTERNSHIPS_DATA: InternshipOpportunity[] = [
   {
     slug: "maybank-global-banking-tech",
     company: "Maybank",
+    logoDomain: "maybank.com",
+    logoMark: "MBB",
+    brandColor: "#E5A800",
     programEn: "Global Banking & Tech Internship",
     programMs: "Latihan Industri Perbankan & Teknologi",
     track: "FINANCE_AUDIT",
@@ -77,9 +86,9 @@ export const INTERNSHIPS_DATA: InternshipOpportunity[] = [
     location: "Menara Maybank, Kuala Lumpur",
     status: "ROLLING",
     summaryEn:
-      "Hands-on placements across Global Banking, Risk, Data Analytics, Cybersecurity, and Digital Channels.",
+      "Hands-on placements across Global Banking, Risk, Data Analytics, Cybersecurity and Digital Channels.",
     summaryMs:
-      "Penempatan praktikal dalam Perbankan Global, Risiko, Analitik Data, Keselamatan Siber, dan Saluran Digital.",
+      "Penempatan praktikal dalam Perbankan Global, Risiko, Analitik Data, Keselamatan Siber dan Saluran Digital.",
     highlightsEn: [
       "Direct feeder into Global Maybank Apprentice Programme (GMAP)",
       "Hybrid work arrangement for most headquarters tech and analytics teams",
@@ -95,6 +104,9 @@ export const INTERNSHIPS_DATA: InternshipOpportunity[] = [
   {
     slug: "grab-malaysia-tech-data",
     company: "Grab Malaysia",
+    logoDomain: "grab.com",
+    logoMark: "GRB",
+    brandColor: "#00B14F",
     programEn: "Software, Data & Ops Internships",
     programMs: "Latihan Industri Perisian, Data & Operasi",
     track: "TECH_CLOUD",
@@ -109,9 +121,9 @@ export const INTERNSHIPS_DATA: InternshipOpportunity[] = [
     location: "Petaling Jaya, Selangor",
     status: "OPEN",
     summaryEn:
-      "Product engineering, data analytics, business operations, and marketing internships at Grab Malaysia HQ.",
+      "Product engineering, data analytics, business operations and marketing internships at Grab Malaysia HQ.",
     summaryMs:
-      "Latihan industri kejuruteraan produk, analitik data, operasi perniagaan, dan pemasaran di HQ Grab Malaysia.",
+      "Latihan industri kejuruteraan produk, analitik data, operasi perniagaan dan pemasaran di HQ Grab Malaysia.",
     highlightsEn: [
       "Work laptop provided for the duration of the internship",
       "Real production ownership with regional Southeast Asia teams",
@@ -127,6 +139,9 @@ export const INTERNSHIPS_DATA: InternshipOpportunity[] = [
   {
     slug: "shell-malaysia-assessed-internship",
     company: "Shell Malaysia",
+    logoDomain: "shell.com.my",
+    logoMark: "SHL",
+    brandColor: "#DD1D21",
     programEn: "Shell Assessed Internship Programme",
     programMs: "Program Latihan Industri Dinilai Shell",
     track: "ENGINEERING",
@@ -134,8 +149,8 @@ export const INTERNSHIPS_DATA: InternshipOpportunity[] = [
     trackLabelMs: "Kejuruteraan / Perniagaan",
     allowanceEn: "RM1,800 to RM2,200/mo allowance",
     allowanceMs: "Elaun RM1,800 hingga RM2,200/bln",
-    intakeEn: "Seasonal (Apply 4 to 6 months early)",
-    intakeMs: "Bermusim (Mohon 4 hingga 6 bulan awal)",
+    intakeEn: "Seasonal (4-6 mo early)",
+    intakeMs: "Bermusim (4-6 bln awal)",
     workModeEn: "Hybrid / Site",
     workModeMs: "Hibrid / Tapak",
     location: "Cyberjaya, KL, Miri, Kota Kinabalu",
@@ -146,12 +161,12 @@ export const INTERNSHIPS_DATA: InternshipOpportunity[] = [
       "Latihan industri dinilai selama 10 hingga 12 minggu dengan peluang serapan terus ke Shell Graduate Programme.",
     highlightsEn: [
       "Formal mid-point and final assessment for full-time graduate offer",
-      "Roles across IT, Finance Operations, Commercial, and Engineering",
+      "Roles across IT, Finance Operations, Commercial and Engineering",
       "Strong mentorship from senior technical and business leads",
     ],
     highlightsMs: [
       "Penilaian pertengahan dan akhir untuk tawaran kerja tetap siswazah",
-      "Peranan merangkumi IT, Operasi Kewangan, Komersial, dan Kejuruteraan",
+      "Peranan merangkumi IT, Operasi Kewangan, Komersial dan Kejuruteraan",
       "Bimbingan rapat daripada ketua teknikal dan perniagaan kanan",
     ],
     officialUrl: "https://www.shell.com.my/careers/students-and-graduates.html",
@@ -159,6 +174,9 @@ export const INTERNSHIPS_DATA: InternshipOpportunity[] = [
   {
     slug: "shopee-malaysia-apprentice",
     company: "Shopee Malaysia",
+    logoDomain: "shopee.com.my",
+    logoMark: "SHP",
+    brandColor: "#EE4D2D",
     programEn: "Tech, Product & E-Commerce Internship",
     programMs: "Latihan Industri Tech, Produk & E-Dagang",
     track: "TECH_CLOUD",
@@ -173,9 +191,9 @@ export const INTERNSHIPS_DATA: InternshipOpportunity[] = [
     location: "Mid Valley Southpoint, Kuala Lumpur",
     status: "ROLLING",
     summaryEn:
-      "Fast-paced placements in Business Intelligence, Operations, Campaign Marketing, and Software Engineering.",
+      "Fast-paced placements in Business Intelligence, Operations, Campaign Marketing and Software Engineering.",
     summaryMs:
-      "Penempatan pantas dalam Kepintaran Perniagaan, Operasi, Pemasaran Kempen, dan Kejuruteraan Perisian.",
+      "Penempatan pantas dalam Kepintaran Perniagaan, Operasi, Pemasaran Kempen dan Kejuruteraan Perisian.",
     highlightsEn: [
       "Direct exposure to high-volume e-commerce data and SQL/Python workflows",
       "Accessible by KTM / LRT Abdullah Hukum",
@@ -191,6 +209,9 @@ export const INTERNSHIPS_DATA: InternshipOpportunity[] = [
   {
     slug: "big4-audit-advisory-tech",
     company: "Big 4 (PwC, EY, Deloitte, KPMG)",
+    logoDomain: "pwc.com",
+    logoMark: "B4",
+    brandColor: "#D04A02",
     programEn: "Audit, Tax & Technology Consulting LI",
     programMs: "LI Audit, Cukai & Perundingan Teknologi",
     track: "FINANCE_AUDIT",
@@ -198,16 +219,16 @@ export const INTERNSHIPS_DATA: InternshipOpportunity[] = [
     trackLabelMs: "Audit / Perundingan",
     allowanceEn: "RM1,200 to RM1,600/mo + OT / Claims",
     allowanceMs: "RM1,200 hingga RM1,600/bln + Tuntutan",
-    intakeEn: "Peak: Jan - Mar & Jul - Sep",
-    intakeMs: "Puncak: Jan - Mac & Jul - Sep",
+    intakeEn: "Jan - Mar & Jul - Sep",
+    intakeMs: "Jan - Mac & Jul - Sep",
     workModeEn: "Hybrid / Client Site",
     workModeMs: "Hibrid / Lokasi Klien",
     location: "KL Sentral, Bandar Utama, Damansara",
     status: "OPEN",
     summaryEn:
-      "Structured accounting, tax, risk assurance, and cloud/cyber advisory internships across Malaysia's Big 4 firms.",
+      "Structured accounting, tax, risk assurance and cloud/cyber advisory internships across Malaysia's Big 4 firms.",
     summaryMs:
-      "Latihan industri berstruktur dalam perakaunan, cukai, risiko, dan khidmat nasihat awan/siber di firma Big 4 Malaysia.",
+      "Latihan industri berstruktur dalam perakaunan, cukai, risiko dan khidmat nasihat awan/siber di firma Big 4 Malaysia.",
     highlightsEn: [
       "High conversion rate to full-time Associate roles upon graduation",
       "Counts toward professional body experience (ACCA, MICPA, ICAEW)",
@@ -223,6 +244,9 @@ export const INTERNSHIPS_DATA: InternshipOpportunity[] = [
   {
     slug: "intel-malaysia-engineering-it",
     company: "Intel Malaysia",
+    logoDomain: "intel.com",
+    logoMark: "INT",
+    brandColor: "#0071C5",
     programEn: "Semiconductor, Hardware & Software Intern",
     programMs: "Latihan Industri Semikonduktor, Perkakasan & Perisian",
     track: "TECH_CLOUD",
@@ -230,24 +254,24 @@ export const INTERNSHIPS_DATA: InternshipOpportunity[] = [
     trackLabelMs: "Semikonduktor / IT",
     allowanceEn: "RM1,800 to RM2,400/mo allowance",
     allowanceMs: "Elaun RM1,800 hingga RM2,400/bln",
-    intakeEn: "Year-round (6 to 8 months preferred)",
-    intakeMs: "Sepanjang Tahun (6 hingga 8 bulan diutamakan)",
+    intakeEn: "Year-round (6-8 mo)",
+    intakeMs: "Sepanjang Tahun (6-8 bln)",
     workModeEn: "On-site / Hybrid",
     workModeMs: "Pejabat / Hibrid",
     location: "Bayan Lepas, Penang & Kulim, Kedah",
     status: "ROLLING",
     summaryEn:
-      "Deep technical internships in IC design, validation, embedded systems, automation, and enterprise IT.",
+      "Deep technical internships in IC design, validation, embedded systems, automation and enterprise IT.",
     summaryMs:
-      "Latihan industri teknikal mendalam dalam reka bentuk IC, pengesahan, sistem terbenam, automasi, dan IT perusahaan.",
+      "Latihan industri teknikal mendalam dalam reka bentuk IC, pengesahan, sistem terbenam, automasi dan IT perusahaan.",
     highlightsEn: [
       "One of the highest technical intern allowances in northern Malaysia",
-      "Ideal for Electrical, Electronic, Computer Science, and Mechatronics students",
+      "Ideal for Electrical, Electronic, Computer Science and Mechatronics students",
       "Hands-on lab and silicon validation exposure",
     ],
     highlightsMs: [
       "Antara elaun pelatih teknikal tertinggi di utara Malaysia",
-      "Sesuai untuk pelajar Kejuruteraan Elektrik, Elektronik, Sains Komputer, dan Mekatronik",
+      "Sesuai untuk pelajar Kejuruteraan Elektrik, Elektronik, Sains Komputer dan Mekatronik",
       "Pendedahan makmal dan pengesahan silikon secara langsung",
     ],
     officialUrl: "https://jobs.intel.com/en/internships",
@@ -255,6 +279,9 @@ export const INTERNSHIPS_DATA: InternshipOpportunity[] = [
   {
     slug: "khazanah-nasional-internship",
     company: "Khazanah Nasional",
+    logoDomain: "khazanah.com.my",
+    logoMark: "KHZ",
+    brandColor: "#1B4965",
     programEn: "Investments & Corporate Internship",
     programMs: "Latihan Industri Pelaburan & Korporat",
     track: "FINANCE_AUDIT",
@@ -262,16 +289,16 @@ export const INTERNSHIPS_DATA: InternshipOpportunity[] = [
     trackLabelMs: "Pelaburan / Strategi",
     allowanceEn: "RM1,500 to RM2,000/mo allowance",
     allowanceMs: "Elaun RM1,500 hingga RM2,000/bln",
-    intakeEn: "Seasonal (Summer & Year-End)",
-    intakeMs: "Bermusim (Pertengahan & Akhir Tahun)",
+    intakeEn: "Mid & Year-End",
+    intakeMs: "Pertengahan & Akhir Tahun",
     workModeEn: "Hybrid",
     workModeMs: "Hibrid",
     location: "KLCC, Kuala Lumpur",
     status: "SEASONAL",
     summaryEn:
-      "Sovereign wealth fund internship covering financial modeling, sector research, sustainability, and legal.",
+      "Sovereign wealth fund internship covering financial modeling, sector research, sustainability and legal.",
     summaryMs:
-      "Latihan industri dana kekayaan negara merangkumi pemodelan kewangan, penyelidikan sektor, kelestarian, dan perundangan.",
+      "Latihan industri dana kekayaan negara merangkumi pemodelan kewangan, penyelidikan sektor, kelestarian dan perundangan.",
     highlightsEn: [
       "Exposure to national strategic investments and GLC portfolio analysis",
       "Open to penultimate and final-year undergraduates",
@@ -287,6 +314,9 @@ export const INTERNSHIPS_DATA: InternshipOpportunity[] = [
   {
     slug: "tnb-industrial-training",
     company: "Tenaga Nasional (TNB)",
+    logoDomain: "tnb.com.my",
+    logoMark: "TNB",
+    brandColor: "#0052A5",
     programEn: "Electrical, Grid & Digital IT LI",
     programMs: "LI Kejuruteraan Elektrik, Grid & IT Digital",
     track: "ENGINEERING",
@@ -294,23 +324,23 @@ export const INTERNSHIPS_DATA: InternshipOpportunity[] = [
     trackLabelMs: "Tenaga / Kejuruteraan",
     allowanceEn: "RM800 to RM1,200/mo allowance",
     allowanceMs: "Elaun RM800 hingga RM1,200/bln",
-    intakeEn: "Year-round via TNB Career Portal",
-    intakeMs: "Sepanjang Tahun melalui Portal Kerjaya TNB",
+    intakeEn: "Year-round / TNB Portal",
+    intakeMs: "Sepanjang Tahun / Portal",
     workModeEn: "On-site",
     workModeMs: "Di Tapak / Pejabat",
     location: "Nationwide (Bangsar HQ & State Branches)",
     status: "ROLLING",
     summaryEn:
-      "Nationwide industrial training placements across power generation, grid distribution, renewable energy, and ICT.",
+      "Nationwide industrial training placements across power generation, grid distribution, renewable energy and ICT.",
     summaryMs:
-      "Penempatan latihan industri seluruh negara merangkumi penjanaan kuasa, pengagihan grid, tenaga boleh baharu, dan ICT.",
+      "Penempatan latihan industri seluruh negara merangkumi penjanaan kuasa, pengagihan grid, tenaga boleh baharu dan ICT.",
     highlightsEn: [
-      "Available in almost every Malaysian state, including Kelantan, Sabah, and Sarawak",
+      "Available in almost every Malaysian state including Kelantan, Sabah and Sarawak",
       "Accepts both Diploma and Degree LI applications",
       "Apply at least 2 to 3 months before your semester LI start date",
     ],
     highlightsMs: [
-      "Tersedia di hampir semua negeri termasuk Kelantan, Sabah, dan Sarawak",
+      "Tersedia di hampir semua negeri termasuk Kelantan, Sabah dan Sarawak",
       "Menerima permohonan LI peringkat Diploma dan Ijazah",
       "Mohon sekurang-kurangnya 2 hingga 3 bulan sebelum tarikh mula LI",
     ],
@@ -319,6 +349,9 @@ export const INTERNSHIPS_DATA: InternshipOpportunity[] = [
   {
     slug: "celcomdigi-axiata-digital",
     company: "CelcomDigi / Axiata",
+    logoDomain: "celcomdigi.com",
+    logoMark: "CD",
+    brandColor: "#0066CC",
     programEn: "Network, Cloud & Data Internship",
     programMs: "Latihan Industri Rangkaian, Awan & Data",
     track: "TECH_CLOUD",
@@ -333,16 +366,16 @@ export const INTERNSHIPS_DATA: InternshipOpportunity[] = [
     location: "Subang Jaya & KL Sentral",
     status: "ROLLING",
     summaryEn:
-      "5G network operations, cloud infrastructure, cybersecurity, and commercial analytics placements.",
+      "5G network operations, cloud infrastructure, cybersecurity and commercial analytics placements.",
     summaryMs:
-      "Penempatan operasi rangkaian 5G, infrastruktur awan, keselamatan siber, dan analitik komersial.",
+      "Penempatan operasi rangkaian 5G, infrastruktur awan, keselamatan siber dan analitik komersial.",
     highlightsEn: [
-      "Great fit for Network, IT, Cloud, and Telco Engineering students",
+      "Great fit for Network, IT, Cloud and Telco Engineering students",
       "Modern hybrid workspace with direct exposure to 5G and enterprise cloud",
       "Pathway to Axiata Young Talent Programme",
     ],
     highlightsMs: [
-      "Sangat sesuai untuk pelajar Rangkaian, IT, Awan, dan Kejuruteraan Telko",
+      "Sangat sesuai untuk pelajar Rangkaian, IT, Awan dan Kejuruteraan Telko",
       "Ruang kerja hibrid moden dengan pendedahan terus kepada 5G dan awan",
       "Laluan ke Program Bakat Muda Axiata",
     ],
@@ -351,6 +384,9 @@ export const INTERNSHIPS_DATA: InternshipOpportunity[] = [
   {
     slug: "cimb-internship-programme",
     company: "CIMB",
+    logoDomain: "cimb.com",
+    logoMark: "CMB",
+    brandColor: "#D71920",
     programEn: "CIMB Student Internship & Digital Track",
     programMs: "Latihan Industri Pelajar & Trek Digital CIMB",
     track: "FINANCE_AUDIT",
@@ -365,9 +401,9 @@ export const INTERNSHIPS_DATA: InternshipOpportunity[] = [
     location: "KL Sentral, Kuala Lumpur",
     status: "ROLLING",
     summaryEn:
-      "Placements in Group Technology, Islamic Banking, Treasury, and Consumer Analytics across ASEAN's leading bank.",
+      "Placements in Group Technology, Islamic Banking, Treasury and Consumer Analytics across ASEAN's leading bank.",
     summaryMs:
-      "Penempatan dalam Teknologi Kumpulan, Perbankan Islam, Perbendaharaan, dan Analitik Pengguna.",
+      "Penempatan dalam Teknologi Kumpulan, Perbankan Islam, Perbendaharaan dan Analitik Pengguna.",
     highlightsEn: [
       "Feeder into The Complete Banker (TCB) graduate management programme",
       "Located right at KL Sentral transport hub",
@@ -383,6 +419,9 @@ export const INTERNSHIPS_DATA: InternshipOpportunity[] = [
   {
     slug: "mystep-gov-glc-track",
     company: "MySTEP (Ministry of Finance)",
+    logoDomain: "mof.gov.my",
+    logoMark: "MY",
+    brandColor: "#020AFD",
     programEn: "Short-Term Employment & Gov/GLC Track",
     programMs: "Program Pekerjaan Jangka Pendek Kerajaan & GLC",
     track: "GOV_GLC",
@@ -390,8 +429,8 @@ export const INTERNSHIPS_DATA: InternshipOpportunity[] = [
     trackLabelMs: "Kerajaan / GLC",
     allowanceEn: "RM1,700 (Diploma) to RM2,100/mo (Degree)",
     allowanceMs: "RM1,700 (Diploma) hingga RM2,100/bln (Ijazah)",
-    intakeEn: "Year-round via MyFutureJobs",
-    intakeMs: "Sepanjang Tahun melalui MyFutureJobs",
+    intakeEn: "Year-round / MyFutureJobs",
+    intakeMs: "Sepanjang Tahun / MyFutureJobs",
     workModeEn: "On-site",
     workModeMs: "Pejabat",
     location: "Putrajaya, KL & All States",
@@ -399,7 +438,7 @@ export const INTERNSHIPS_DATA: InternshipOpportunity[] = [
     summaryEn:
       "Government-backed contract placements for fresh graduates and final-semester completers across ministries and GLCs.",
     summaryMs:
-      "Penempatan kontrak sokongan kerajaan untuk graduan baharu di kementerian, agensi kerajaan, dan GLC.",
+      "Penempatan kontrak sokongan kerajaan untuk graduan baharu di kementerian, agensi kerajaan dan GLC.",
     highlightsEn: [
       "Includes EPF (KWSP) and SOCSO (PERKESO) statutory contributions",
       "Paid annual leave and medical leave entitlement",

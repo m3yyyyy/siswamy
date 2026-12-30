@@ -357,7 +357,7 @@ export default function MySavedPlanSidebar({
             <p className="mt-1 text-[11px] leading-relaxed text-ink-muted">
               {lang === "ms"
                 ? "Tekan ikon simpan pada Bantuan, Sijil atau Pertandingan untuk bina senarai dokumen & kalendar di sini."
-                : "Bookmark any item in Benefits, Certs, or Compete to build your document checklist and calendar here."}
+                : "Bookmark any item in Benefits, Certs or Compete to build your document checklist and calendar here."}
             </p>
             <div className="mt-3 flex flex-wrap justify-center gap-1.5">
               <Link

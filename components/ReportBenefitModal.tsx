@@ -152,14 +152,14 @@ export default function ReportBenefitModal({
     mode === "MISSING"
       ? lang === "ms"
         ? "cth., Bantuan Zakat IPT negeri atau hackathon universiti baharu beserta jumlah & tarikh..."
-        : "e.g., Name of the missing grant, cert voucher, or hackathon + key deadline..."
+        : "e.g., Name of the missing grant, cert voucher or hackathon + key deadline..."
       : mode === "FEEDBACK"
         ? lang === "ms"
           ? "cth., Cadangan ciri baharu untuk kalkulator PNGK/DOSM atau penambahbaikan UI..."
           : "e.g., Threshold update for PTPTN/DOSM or a feature idea for SiswaMY..."
         : lang === "ms"
           ? "cth., Tarikh tutup pusingan awal Malaysia berubah ke 15 Feb 2027 atau pautan baharu..."
-          : "e.g., Registration deadline moved to 15 Feb 2027, or official portal moved to a new URL...";
+          : "e.g., Registration deadline moved to 15 Feb 2027 or official portal moved to a new URL...";
 
   return (
     <div

@@ -160,7 +160,7 @@ export default function SemesterBudgetTool({ lang }: { lang: "en" | "ms" }) {
         <p className="mt-1 text-xs text-ink-muted">
           {lang === "ms"
             ? "Agihkan bayaran PTPTN, biasiswa atau elaun kepada had belanja mingguan selamat."
-            : "Split your PTPTN, scholarship, or allowance into a safe weekly spending limit."}
+            : "Split your PTPTN, scholarship or allowance into a safe weekly spending limit."}
         </p>
       </div>
 
@@ -404,7 +404,7 @@ export default function SemesterBudgetTool({ lang }: { lang: "en" | "ms" }) {
             {calc.isDeficit
               ? lang === "ms"
                 ? "Kos tetap melebihi jumlah dana. Kurangkan sewa, peratusan simpanan atau semak bantuan Zakat di /benefits."
-                : "Fixed costs exceed your disbursement. Adjust rent, buffer, or check extra Zakat aid in /benefits."
+                : "Fixed costs exceed your disbursement. Adjust rent, buffer or check extra Zakat aid in /benefits."
               : `~RM${Math.floor(calc.dailyLimit)} / ${lang === "ms" ? "hari" : "day"} (${Math.round(calc.livingRm).toLocaleString("en-MY")} ${lang === "ms" ? "baki belanja" : "total living pool"})`}
           </p>
         </div>

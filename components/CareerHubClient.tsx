@@ -7,7 +7,6 @@ import {
   ArrowRight,
   Bookmark,
   Briefcase,
-  Building2,
   Calendar,
   Check,
   CheckCircle2,
@@ -43,6 +42,57 @@ type FilterTab = "ALL" | CareerTrack | "SAVED";
 type TemplateModalId = "surat_pendapatan" | "li_email" | "intern_rights" | null;
 type EmailPresetId = "initial" | "followup" | "accept";
 
+function CompanyLogo({
+  company,
+  domain,
+  mark,
+  brandColor,
+  size = "md",
+}: {
+  company: string;
+  domain: string;
+  mark: string;
+  brandColor: string;
+  size?: "sm" | "md";
+}) {
+  const [failed, setFailed] = useState(false);
+  const boxCls = size === "sm" ? "h-10 w-10 rounded-xl" : "h-11 w-11 rounded-xl";
+  const imgCls = size === "sm" ? "h-6 w-6" : "h-7 w-7";
+
+  if (failed) {
+    return (
+      <div
+        style={{ backgroundColor: brandColor }}
+        className={`flex ${boxCls} shrink-0 items-center justify-center font-mono text-[11px] font-extrabold tracking-tight text-white shadow-2xs`}
+        aria-hidden="true"
+      >
+        {mark}
+      </div>
+    );
+  }
+
+  return (
+    <div
+      className={`flex ${boxCls} shrink-0 items-center justify-center overflow-hidden border border-line bg-white p-1.5 shadow-2xs`}
+    >
+      {/* eslint-disable-next-line @next/next/no-img-element */}
+      <img
+        src={`https://www.google.com/s2/favicons?domain=${encodeURIComponent(domain)}&sz=128`}
+        alt={`${company} logo`}
+        loading="lazy"
+        decoding="async"
+        onError={() => setFailed(true)}
+        onLoad={(e) => {
+          if (e.currentTarget.naturalWidth < 24) {
+            setFailed(true);
+          }
+        }}
+        className={`${imgCls} object-contain`}
+      />
+    </div>
+  );
+}
+
 const EMAIL_TEMPLATES: Record<
   EmailPresetId,
   {
@@ -62,9 +112,9 @@ const EMAIL_TEMPLATES: Record<
 
 I hope this email finds you well. My name is [Your Full Name], a [Year/Semester] [Course Name] student at [University Name]. I am writing to apply for an Industrial Training (Internship) placement in your [Department / Team] from [Start Date] to [End Date] ([Duration] weeks).
 
-During my studies, I have worked on [1-2 key projects, tools, or skills relevant to the role]. I am eager to contribute to your team while gaining hands-on industry experience.
+During my studies, I have worked on [1-2 key projects, tools or skills relevant to the role]. I am eager to contribute to your team while gaining hands-on industry experience.
 
-I have attached my resume, university official LI placement letter, and latest academic transcript for your review. I would welcome the opportunity to discuss how I can contribute to [Company Name].
+I have attached my resume, university official LI placement letter and latest academic transcript for your review. I would welcome the opportunity to discuss how I can contribute to [Company Name].
 
 Thank you for your time and consideration.
 
@@ -78,7 +128,7 @@ Salam sejahtera. Saya [Nama Penuh], pelajar Tahun [Tahun] program [Nama Kursus] 
 
 Sepanjang pengajian, saya telah membangunkan kemahiran dalam [1-2 projek atau kemahiran utama]. Saya amat berminat untuk menyumbang tenaga kepada pasukan [Nama Syarikat] sambil menimba pengalaman industri sebenar.
 
-Bersama-sama emel ini saya lampirkan resume, surat rasmi pengesahan LI daripada universiti, dan transkrip akademik terkini untuk rujukan pihak tuan/puan.
+Bersama-sama emel ini saya lampirkan resume, surat rasmi pengesahan LI daripada universiti dan transkrip akademik terkini untuk rujukan pihak tuan/puan.
 
 Sekian, terima kasih atas perhatian dan pertimbangan pihak tuan/puan.
 
@@ -153,7 +203,6 @@ export default function CareerHubClient() {
   const [activeTemplate, setActiveTemplate] = useState<TemplateModalId>(null);
   const [feedbackOpen, setFeedbackOpen] = useState(false);
 
-  // Template 1: Surat Akuan Pengesahan Pendapatan fields
   const [parentName, setParentName] = useState("AHMAD BIN ALI");
   const [parentIc, setParentIc] = useState("700101-03-5123");
   const [parentJob, setParentJob] = useState("Bekerja Sendiri / Peniaga Kecil");
@@ -161,7 +210,6 @@ export default function CareerHubClient() {
   const [studentName, setStudentName] = useState("MUHAMMAD AMIR BIN AHMAD");
   const [studentUni, setStudentUni] = useState("Universiti Teknologi MARA (UiTM) Shah Alam");
 
-  // Template 2: Email pack state
   const [emailPreset, setEmailPreset] = useState<EmailPresetId>("initial");
   const [emailLang, setEmailLang] = useState<"en" | "ms">("en");
   const [copiedKey, setCopiedKey] = useState<string | null>(null);
@@ -426,8 +474,8 @@ Tarikh:`;
             </h1>
             <p className="mt-1 text-xs text-ink-secondary sm:text-sm">
               {lang === "ms"
-                ? "Trek latihan industri Malaysia, anggaran elaun, surat rasmi, dan panduan hak pelatih."
-                : "Curated Malaysian internship tracks, allowance ranges, official templates, and intern rights."}
+                ? "Trek latihan industri Malaysia, anggaran elaun, surat rasmi dan panduan hak pelatih."
+                : "Curated Malaysian internship tracks, allowance ranges, official templates and intern rights."}
             </p>
           </div>
           <span className="inline-flex w-fit items-center gap-1.5 rounded-full border border-line bg-surface px-3 py-1 text-[11px] font-semibold text-ink-secondary">
@@ -449,8 +497,8 @@ Tarikh:`;
               onChange={(e) => setQuery(e.target.value)}
               placeholder={
                 lang === "ms"
-                  ? "Cari latihan industri, syarikat, lokasi, atau elaun..."
-                  : "Search internships, LI placements, employers, or locations..."
+                  ? "Cari latihan industri, syarikat, lokasi atau elaun..."
+                  : "Search internships, LI placements, employers or locations..."
               }
               className="w-full rounded-2xl border border-line bg-surface py-3 pl-10 pr-10 text-xs font-medium text-ink placeholder:text-ink-muted shadow-2xs focus:border-[#020AFD] focus:outline-none dark:focus:border-[#4F6BFF] sm:text-sm"
             />
@@ -517,6 +565,10 @@ Tarikh:`;
           ) : (
             filtered.map((item) => {
               const isSaved = savedSet.has(item.slug);
+              const intakeLabel = lang === "ms" ? item.intakeMs : item.intakeEn;
+              const workModeLabel =
+                lang === "ms" ? item.workModeMs : item.workModeEn;
+
               return (
                 <div
                   key={item.slug}
@@ -532,23 +584,33 @@ Tarikh:`;
                       setSelectedItem(item);
                     }
                   }}
-                  className="group flex flex-col gap-3 rounded-2xl border border-line bg-surface p-4 shadow-2xs transition hover:border-[#020AFD]/45 dark:hover:border-[#4F6BFF]/55 sm:flex-row sm:items-center sm:justify-between sm:p-5 cursor-pointer"
+                  className="group flex flex-col gap-3.5 rounded-2xl border border-line bg-surface p-4 shadow-2xs transition hover:border-[#020AFD]/45 dark:hover:border-[#4F6BFF]/55 sm:flex-row sm:items-center sm:justify-between sm:gap-5 sm:p-5 cursor-pointer"
                 >
-                  <div className="flex min-w-0 flex-1 flex-col gap-2 sm:flex-row sm:items-center sm:gap-5">
-                    {/* Left Meta Column */}
-                    <div className="flex shrink-0 items-center gap-2 text-[11px] text-ink-muted sm:w-40 sm:flex-col sm:items-start sm:gap-1">
-                      <span className="inline-flex items-center gap-1.5 font-medium">
-                        <Calendar className="h-3.5 w-3.5 shrink-0 opacity-75" />
-                        <span className="truncate">
-                          {lang === "ms" ? item.intakeMs : item.intakeEn}
-                        </span>
-                      </span>
-                      <span className="inline-flex items-center gap-1.5 opacity-80">
-                        <MapPin className="h-3.5 w-3.5 shrink-0 opacity-75" />
-                        <span className="truncate">
-                          {lang === "ms" ? item.workModeMs : item.workModeEn}
-                        </span>
-                      </span>
+                  <div className="flex min-w-0 flex-1 flex-col gap-3 sm:flex-row sm:items-center sm:gap-5">
+                    {/* Brand Logo + Intake Meta */}
+                    <div className="flex min-w-0 shrink-0 items-center gap-3.5 sm:w-[232px]">
+                      <CompanyLogo
+                        company={item.company}
+                        domain={item.logoDomain}
+                        mark={item.logoMark}
+                        brandColor={item.brandColor}
+                      />
+                      <div className="min-w-0 flex-1 space-y-1 overflow-hidden text-[11px] text-ink-muted">
+                        <div
+                          title={intakeLabel}
+                          className="flex min-w-0 items-center gap-1.5 font-medium"
+                        >
+                          <Calendar className="h-3.5 w-3.5 shrink-0 opacity-75" />
+                          <span className="truncate">{intakeLabel}</span>
+                        </div>
+                        <div
+                          title={workModeLabel}
+                          className="flex min-w-0 items-center gap-1.5 opacity-80"
+                        >
+                          <MapPin className="h-3.5 w-3.5 shrink-0 opacity-75" />
+                          <span className="truncate">{workModeLabel}</span>
+                        </div>
+                      </div>
                     </div>
 
                     {/* Center Details */}
@@ -569,7 +631,7 @@ Tarikh:`;
                       <p className="mt-1 font-mono text-xs font-bold text-[#020AFD] dark:text-[#7E96FF] sm:text-sm">
                         {lang === "ms" ? item.allowanceMs : item.allowanceEn}
                       </p>
-                      <div className="mt-2 flex flex-wrap items-center gap-1.5">
+                      <div className="mt-2 flex flex-wrap items-center gap-2">
                         <span className="rounded-full border border-line bg-elevated/70 px-2.5 py-0.5 text-[10px] font-semibold text-ink-muted">
                           {lang === "ms" ? item.trackLabelMs : item.trackLabelEn}
                         </span>
@@ -581,7 +643,7 @@ Tarikh:`;
                   </div>
 
                   {/* Right Actions */}
-                  <div className="flex shrink-0 items-center justify-end gap-2 border-t border-line pt-3 sm:border-t-0 sm:pt-0">
+                  <div className="flex shrink-0 items-center justify-end gap-2.5 border-t border-line pt-3 sm:border-t-0 sm:pt-0">
                     <button
                       type="button"
                       onClick={(e) => {
@@ -599,7 +661,7 @@ Tarikh:`;
                         className={`h-4 w-4 ${isSaved ? "fill-current" : ""}`}
                       />
                     </button>
-                    <span className="inline-flex items-center gap-1 text-xs font-bold text-ink transition group-hover:text-[#020AFD] dark:group-hover:text-[#8BA0FF]">
+                    <span className="inline-flex items-center gap-1 whitespace-nowrap text-xs font-bold text-ink transition group-hover:text-[#020AFD] dark:group-hover:text-[#8BA0FF]">
                       <span>{lang === "ms" ? "Lihat butiran" : "View details"}</span>
                       <ArrowRight className="h-3.5 w-3.5 transition-transform group-hover:translate-x-0.5" />
                     </span>
@@ -620,8 +682,8 @@ Tarikh:`;
             </h2>
             <p className="mt-1 text-xs text-ink-muted">
               {lang === "ms"
-                ? "Dokumen siap salin dan cetak PDF untuk permohonan LI, Zakat, dan PTPTN."
-                : "Ready-to-copy templates and print-to-PDF documents for LI, Zakat, and PTPTN applications."}
+                ? "Dokumen siap salin dan cetak PDF untuk permohonan LI, Zakat dan PTPTN."
+                : "Ready-to-copy templates and print-to-PDF documents for LI, Zakat and PTPTN applications."}
             </p>
           </div>
 
@@ -665,8 +727,8 @@ Tarikh:`;
                 </h3>
                 <p className="mt-1 text-xs leading-relaxed text-ink-muted">
                   {lang === "ms"
-                    ? "Templat emel EN & BM untuk permohonan terus, susulan, dan penerimaan tawaran HR."
-                    : "EN & BM outreach templates for HR managers, 1-week follow-ups, and offer replies."}
+                    ? "Templat emel EN & BM untuk permohonan terus, susulan dan penerimaan tawaran HR."
+                    : "EN & BM outreach templates for HR managers, 1-week follow-ups and offer replies."}
                 </p>
               </div>
               <button
@@ -695,8 +757,8 @@ Tarikh:`;
                 </h3>
                 <p className="mt-1 text-xs leading-relaxed text-ink-muted">
                   {lang === "ms"
-                    ? "Penanda aras elaun LI Malaysia, perlindungan insurans, dan tanda amaran surat tawaran."
-                    : "Malaysia allowance benchmarks, SOCSO coverage, and offer letter red flags."}
+                    ? "Penanda aras elaun LI Malaysia, perlindungan insurans dan tanda amaran surat tawaran."
+                    : "Malaysia allowance benchmarks, SOCSO coverage and offer letter red flags."}
                 </p>
               </div>
               <button
@@ -745,18 +807,24 @@ Tarikh:`;
               className="relative z-10 max-h-[90vh] w-full max-w-lg overflow-y-auto rounded-3xl border border-line-strong bg-surface p-6 shadow-2xl"
             >
               <div className="flex items-start justify-between gap-3">
-                <div>
-                  <div className="flex items-center gap-2">
-                    <Building2 className="h-4 w-4 text-[#020AFD] dark:text-[#7E96FF]" />
+                <div className="flex items-center gap-3">
+                  <CompanyLogo
+                    company={selectedItem.company}
+                    domain={selectedItem.logoDomain}
+                    mark={selectedItem.logoMark}
+                    brandColor={selectedItem.brandColor}
+                    size="sm"
+                  />
+                  <div>
                     <h2 className="text-lg font-extrabold tracking-tight text-ink">
                       {selectedItem.company}
                     </h2>
+                    <p className="mt-0.5 text-xs font-medium text-ink-secondary">
+                      {lang === "ms"
+                        ? selectedItem.programMs
+                        : selectedItem.programEn}
+                    </p>
                   </div>
-                  <p className="mt-0.5 text-xs font-medium text-ink-secondary">
-                    {lang === "ms"
-                      ? selectedItem.programMs
-                      : selectedItem.programEn}
-                  </p>
                 </div>
                 <button
                   type="button"
@@ -1082,8 +1150,8 @@ Tarikh:`;
                     </h3>
                     <p className="mt-1.5">
                       {lang === "ms"
-                        ? "Pelatih LI yang menerima elaun tidak semestinya dicarum KWSP, tetapi kebanyakan universiti mewajibkan perlindungan insurans pelajar (Takaful/Insurans Berkelompok HEP). Semak sama ada majikan menyediakan perlindungan kemalangan kerja sebelum melapor diri."
-                        : "University LI interns are generally exempt from mandatory EPF, though universities cover students under group student insurance. Confirm workplace injury coverage with HR and keep your university indemnity letter ready before day one."}
+                        ? "Pelatih LI yang menerima elaun tidak semestinya dicarum KWSP tetapi kebanyakan universiti mewajibkan perlindungan insurans pelajar (Takaful/Insurans Berkelompok HEP). Semak sama ada majikan menyediakan perlindungan kemalangan kerja sebelum melapor diri."
+                        : "University LI interns are generally exempt from mandatory EPF though universities cover students under group student insurance. Confirm workplace injury coverage with HR and keep your university indemnity letter ready before day one."}
                     </p>
                   </div>
 
@@ -1099,8 +1167,8 @@ Tarikh:`;
                     <ul className="mt-2 space-y-1">
                       <li>
                         {lang === "ms"
-                          ? "Tiada surat tawaran bertulis yang menyatakan elaun, tempoh tarikh, dan waktu kerja."
-                          : "No written offer letter specifying exact allowance, start/end dates, and working hours."}
+                          ? "Tiada surat tawaran bertulis yang menyatakan elaun, tempoh tarikh dan waktu kerja."
+                          : "No written offer letter specifying exact allowance, start/end dates and working hours."}
                       </li>
                       <li>
                         {lang === "ms"
