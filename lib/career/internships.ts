@@ -78,7 +78,7 @@ export const INTERNSHIPS_DATA: InternshipOpportunity[] = [
       "Penyelia khusus dan projek teknikal berstruktur",
       "Laluan kukuh ke program siswazah PETRONAS (GEES)",
     ],
-    officialUrl: "https://www.petronas.com/careers",
+    officialUrl: "https://www.petronas.com/careers/students-graduates",
   },
   {
     slug: "maybank-global-banking-tech",
@@ -113,7 +113,7 @@ export const INTERNSHIPS_DATA: InternshipOpportunity[] = [
       "Mod kerja hibrid bagi kebanyakan pasukan teknologi dan analitik HQ",
       "Tempoh minimum 12 minggu untuk kredit LI universiti",
     ],
-    officialUrl: "https://www.maybank.com/en/careers/students-graduates.page",
+    officialUrl: "https://maybankjobs.com/",
   },
   {
     slug: "grab-malaysia-tech-data",
@@ -146,7 +146,7 @@ export const INTERNSHIPS_DATA: InternshipOpportunity[] = [
       "Penglibatan projek sebenar bersama pasukan serantau Asia Tenggara",
       "Elaun kompetitif beserta kredit Grab dan faedah pasukan",
     ],
-    officialUrl: "https://grab.careers/students/",
+    officialUrl: "https://www.grab.careers/en/my-internships/",
   },
   {
     slug: "shell-malaysia-assessed-internship",
@@ -180,7 +180,7 @@ export const INTERNSHIPS_DATA: InternshipOpportunity[] = [
       "Peranan merangkumi IT, Operasi Kewangan, Komersial dan Kejuruteraan",
       "Bimbingan rapat daripada ketua teknikal dan perniagaan kanan",
     ],
-    officialUrl: "https://www.shell.com.my/careers/students-and-graduates.html",
+    officialUrl: "https://www.shell.com.my/about-us/careers/early-careers/assessed-internships.html",
   },
   {
     slug: "shopee-malaysia-apprentice",
@@ -213,7 +213,7 @@ export const INTERNSHIPS_DATA: InternshipOpportunity[] = [
       "Mudah diakses melalui KTM / LRT Abdullah Hukum",
       "Proses temuduga pantas untuk pelajar LI 3 hingga 6 bulan",
     ],
-    officialUrl: "https://careers.shopee.com.my/students",
+    officialUrl: "https://careers.shopee.com.my/early-careers",
   },
   {
     slug: "big4-audit-advisory-tech",
@@ -246,7 +246,7 @@ export const INTERNSHIPS_DATA: InternshipOpportunity[] = [
       "Diiktiraf untuk pengalaman badan profesional (ACCA, MICPA, ICAEW)",
       "Tuntutan pengangkutan dan makan semasa tugasan klien",
     ],
-    officialUrl: "https://www.pwc.com/my/en/careers/students.html",
+    officialUrl: "https://www.pwc.com/my/en/careers/internships.html",
   },
   {
     slug: "intel-malaysia-engineering-it",
@@ -314,7 +314,7 @@ export const INTERNSHIPS_DATA: InternshipOpportunity[] = [
       "Terbuka kepada pelajar tahun kedua akhir dan tahun akhir",
       "Bimbingan dan rangkaian kukuh bersama penganalisis kanan",
     ],
-    officialUrl: "https://www.khazanah.com.my/careers/",
+    officialUrl: "https://career.khazanah.com.my/go/Internship/575744/",
   },
   {
     slug: "tnb-industrial-training",
@@ -349,7 +349,7 @@ export const INTERNSHIPS_DATA: InternshipOpportunity[] = [
       "Menerima permohonan LI peringkat Diploma dan Ijazah",
       "Mohon sekurang-kurangnya 2 hingga 3 bulan sebelum tarikh mula LI",
     ],
-    officialUrl: "https://jobs.tnb.com.my/",
+    officialUrl: "https://jobs.tnb.com.my/go/Internship-Application/2803901/",
   },
   {
     slug: "celcomdigi-axiata-digital",
@@ -384,7 +384,7 @@ export const INTERNSHIPS_DATA: InternshipOpportunity[] = [
       "Ruang kerja hibrid moden dengan pendedahan terus kepada 5G dan awan",
       "Laluan ke Program Bakat Muda Axiata",
     ],
-    officialUrl: "https://corporate.celcomdigi.com/careers",
+    officialUrl: "https://corporate.celcomdigi.com/people/all-programmes",
   },
   {
     slug: "cimb-internship-programme",
@@ -417,7 +417,7 @@ export const INTERNSHIPS_DATA: InternshipOpportunity[] = [
       "Terletak terus di hab pengangkutan KL Sentral",
       "Minimum 10 hingga 12 minggu untuk kredit universiti",
     ],
-    officialUrl: "https://www.cimb.com/en/careers/students.html",
+    officialUrl: "https://www.cimb.com/en/careers/i-am/undergraduate.html",
   },
   {
     slug: "mystep-gov-glc-track",
@@ -452,6 +452,6 @@ export const INTERNSHIPS_DATA: InternshipOpportunity[] = [
       "Kelayakan cuti tahunan berbayar dan cuti sakit",
       "Jambatan kerjaya terbaik sejurus tamat semester akhir atau LI",
     ],
-    officialUrl: "https://mystep.mof.gov.my/",
+    officialUrl: "https://myfuturejobs.gov.my/kerjaya-madani-2/",
   },
 ];
