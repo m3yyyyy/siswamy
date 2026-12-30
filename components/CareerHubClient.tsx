@@ -5,6 +5,7 @@ import { useEffect, useMemo, useState } from "react";
 import { AnimatePresence, motion } from "motion/react";
 import {
   ArrowRight,
+  BadgeCheck,
   Bookmark,
   Briefcase,
   Calendar,
@@ -42,53 +43,132 @@ type FilterTab = "ALL" | CareerTrack | "SAVED";
 type TemplateModalId = "surat_pendapatan" | "li_email" | "intern_rights" | null;
 type EmailPresetId = "initial" | "followup" | "accept";
 
-function CompanyLogo({
-  company,
-  domain,
-  mark,
-  brandColor,
-  size = "md",
+function CenteredEmployerWatermark({
+  item,
+  compact = false,
 }: {
-  company: string;
-  domain: string;
-  mark: string;
-  brandColor: string;
-  size?: "sm" | "md";
+  item: InternshipOpportunity;
+  compact?: boolean;
 }) {
-  const [failed, setFailed] = useState(false);
-  const boxCls = size === "sm" ? "h-10 w-10 rounded-xl" : "h-11 w-11 rounded-xl";
-  const imgCls = size === "sm" ? "h-6 w-6" : "h-7 w-7";
-
-  if (failed) {
-    return (
-      <div
-        style={{ backgroundColor: brandColor }}
-        className={`flex ${boxCls} shrink-0 items-center justify-center font-mono text-[11px] font-extrabold tracking-tight text-white shadow-2xs`}
-        aria-hidden="true"
-      >
-        {mark}
-      </div>
-    );
-  }
+  const sizeClass = compact
+    ? "h-12 w-24"
+    : "h-14 w-28 sm:h-16 sm:w-32";
 
   return (
     <div
-      className={`flex ${boxCls} shrink-0 items-center justify-center overflow-hidden border border-line bg-white p-1.5 shadow-2xs`}
+      aria-hidden="true"
+      className="pointer-events-none absolute inset-0 flex items-center justify-center overflow-hidden"
     >
-      {/* eslint-disable-next-line @next/next/no-img-element */}
-      <img
-        src={`https://www.google.com/s2/favicons?domain=${encodeURIComponent(domain)}&sz=128`}
-        alt={`${company} logo`}
-        loading="lazy"
-        decoding="async"
-        onError={() => setFailed(true)}
-        onLoad={(e) => {
-          if (e.currentTarget.naturalWidth < 24) {
-            setFailed(true);
-          }
-        }}
-        className={`${imgCls} object-contain`}
-      />
+      <div
+        className={`flex items-center justify-center transition duration-300 ${
+          compact
+            ? "opacity-[0.16] dark:opacity-[0.2]"
+            : "opacity-[0.14] group-hover:scale-105 group-hover:opacity-[0.24] dark:opacity-[0.18] dark:group-hover:opacity-[0.28]"
+        }`}
+      >
+        {item.logoSrc ? (
+          // eslint-disable-next-line @next/next/no-img-element
+          <img
+            src={item.logoSrc}
+            alt=""
+            className={`${sizeClass} object-contain ${
+              item.logoDarkInvert
+                ? "dark:invert dark:hue-rotate-180 dark:brightness-110"
+                : ""
+            }`}
+          />
+        ) : item.watermarkKey === "maybank" ? (
+          <svg viewBox="0 0 180 64" className={sizeClass} fill="none">
+            <rect x="6" y="10" width="44" height="44" rx="11" fill="#FFC800" />
+            <path d="M18 42V22L28 33L38 22V42" stroke="#111111" strokeWidth="4.5" strokeLinecap="round" strokeLinejoin="round" />
+            <text x="60" y="40" fill="#FFC800" fontSize="24" fontWeight="800" letterSpacing="-0.5">
+              Maybank
+            </text>
+          </svg>
+        ) : item.watermarkKey === "grab" ? (
+          <svg viewBox="0 0 160 64" className={sizeClass} fill="none">
+            <text x="80" y="44" textAnchor="middle" fill="#00B14F" fontSize="38" fontWeight="900" letterSpacing="-1.5">
+              Grab
+            </text>
+          </svg>
+        ) : item.watermarkKey === "shell" ? (
+          <svg viewBox="0 0 160 64" className={sizeClass} fill="none">
+            <path d="M36 52C18 52 10 38 14 22C18 11 26 8 36 8C46 8 54 11 58 22C62 38 54 52 36 52Z" fill="#FBCE07" stroke="#DD1D21" strokeWidth="4" />
+            <path d="M36 12V48M24 16L33 46M48 16L39 46" stroke="#DD1D21" strokeWidth="2.8" strokeLinecap="round" />
+            <text x="72" y="41" fill="#FBCE07" fontSize="26" fontWeight="800">
+              Shell
+            </text>
+          </svg>
+        ) : item.watermarkKey === "shopee" ? (
+          <svg viewBox="0 0 180 64" className={sizeClass} fill="none">
+            <rect x="10" y="16" width="38" height="38" rx="8" fill="#EE4D2D" />
+            <path d="M21 16C21 10 37 10 37 16" stroke="#EE4D2D" strokeWidth="3.5" strokeLinecap="round" />
+            <text x="29" y="43" textAnchor="middle" fill="#FFFFFF" fontSize="23" fontWeight="900">
+              S
+            </text>
+            <text x="58" y="42" fill="#EE4D2D" fontSize="26" fontWeight="800" letterSpacing="-0.5">
+              Shopee
+            </text>
+          </svg>
+        ) : item.watermarkKey === "big4" ? (
+          <svg viewBox="0 0 176 64" className={sizeClass} fill="none">
+            <rect x="10" y="14" width="16" height="16" rx="3" fill="#D04A02" />
+            <rect x="30" y="14" width="16" height="16" rx="3" fill="#FFE600" />
+            <rect x="10" y="34" width="16" height="16" rx="3" fill="#86BC25" />
+            <rect x="30" y="34" width="16" height="16" rx="3" fill="#00338D" />
+            <text x="60" y="42" fill="#D04A02" fontSize="28" fontWeight="900" letterSpacing="1">
+              BIG 4
+            </text>
+          </svg>
+        ) : item.watermarkKey === "intel" ? (
+          <svg viewBox="0 0 160 64" className={sizeClass} fill="none">
+            <ellipse cx="80" cy="32" rx="64" ry="22" stroke="#0071C5" strokeWidth="3.5" />
+            <text x="80" y="41" textAnchor="middle" fill="#0094FF" fontSize="28" fontWeight="800" letterSpacing="1">
+              intel.
+            </text>
+          </svg>
+        ) : item.watermarkKey === "khazanah" ? (
+          <svg viewBox="0 0 184 64" className={sizeClass} fill="none">
+            <polygon points="30,10 50,32 30,54 10,32" fill="#1B6B93" stroke="#4FC0D0" strokeWidth="3" />
+            <polygon points="30,21 40,32 30,43 20,32" fill="#4FC0D0" />
+            <text x="62" y="40" fill="#4FC0D0" fontSize="21" fontWeight="800" letterSpacing="1">
+              KHAZANAH
+            </text>
+          </svg>
+        ) : item.watermarkKey === "tnb" ? (
+          <svg viewBox="0 0 160 64" className={sizeClass} fill="none">
+            <path d="M38 10L18 35H32L26 54L48 28H34L38 10Z" fill="#EF4444" stroke="#3B82F6" strokeWidth="2.5" strokeLinejoin="round" />
+            <text x="60" y="43" fill="#3B82F6" fontSize="30" fontWeight="900" letterSpacing="1.5">
+              TNB
+            </text>
+          </svg>
+        ) : item.watermarkKey === "celcomdigi" ? (
+          <svg viewBox="0 0 190 64" className={sizeClass} fill="none">
+            <circle cx="26" cy="32" r="16" stroke="#0072CE" strokeWidth="5" />
+            <circle cx="44" cy="32" r="16" stroke="#FFD100" strokeWidth="5" />
+            <text x="72" y="39" fill="#38BDF8" fontSize="20" fontWeight="800" letterSpacing="-0.3">
+              CelcomDigi
+            </text>
+          </svg>
+        ) : item.watermarkKey === "cimb" ? (
+          <svg viewBox="0 0 164 64" className={sizeClass} fill="none">
+            <path d="M12 16H36L48 32L36 48H12L24 32L12 16Z" fill="#D71920" />
+            <text x="58" y="42" fill="#EF4444" fontSize="30" fontWeight="900" letterSpacing="1.5">
+              CIMB
+            </text>
+          </svg>
+        ) : (
+          <svg viewBox="0 0 180 64" className={sizeClass} fill="none">
+            <path d="M28 12L46 20V36C46 47 38 54 28 57C18 54 10 47 10 36V20L28 12Z" fill="#2563EB" stroke="#FACC15" strokeWidth="2.8" />
+            <text x="28" y="39" textAnchor="middle" fill="#FFFFFF" fontSize="14" fontWeight="900">
+              MY
+            </text>
+            <text x="58" y="41" fill="#60A5FA" fontSize="24" fontWeight="900" letterSpacing="0.5">
+              MySTEP
+            </text>
+          </svg>
+        )}
+      </div>
     </div>
   );
 }
@@ -547,7 +627,7 @@ Tarikh:`;
           </div>
         </div>
 
-        {/* Internship Directory Rows */}
+        {/* Internship Directory Rows (Compete-style centered watermark cards) */}
         <section className="mt-5 space-y-3">
           {filtered.length === 0 ? (
             <div className="rounded-2xl border border-dashed border-line-strong bg-surface/60 p-8 text-center">
@@ -563,15 +643,21 @@ Tarikh:`;
               </p>
             </div>
           ) : (
-            filtered.map((item) => {
+            filtered.map((item, idx) => {
               const isSaved = savedSet.has(item.slug);
               const intakeLabel = lang === "ms" ? item.intakeMs : item.intakeEn;
               const workModeLabel =
                 lang === "ms" ? item.workModeMs : item.workModeEn;
 
               return (
-                <div
+                <motion.article
                   key={item.slug}
+                  initial={{ opacity: 0, y: 6 }}
+                  animate={{ opacity: 1, y: 0 }}
+                  transition={{
+                    duration: 0.2,
+                    delay: Math.min(idx * 0.03, 0.24),
+                  }}
                   onClick={() => {
                     playUiSound("tick");
                     setSelectedItem(item);
@@ -584,89 +670,85 @@ Tarikh:`;
                       setSelectedItem(item);
                     }
                   }}
-                  className="group flex flex-col gap-3.5 rounded-2xl border border-line bg-surface p-4 shadow-2xs transition hover:border-[#020AFD]/45 dark:hover:border-[#4F6BFF]/55 sm:flex-row sm:items-center sm:justify-between sm:gap-5 sm:p-5 cursor-pointer"
+                  className="group relative flex cursor-pointer flex-col gap-3 overflow-hidden rounded-2xl border border-line bg-surface p-4 shadow-2xs transition hover:-translate-y-0.5 hover:border-[#020AFD]/45 hover:shadow-md md:flex-row md:items-center md:gap-5 md:px-5 md:py-4"
                 >
-                  <div className="flex min-w-0 flex-1 flex-col gap-3 sm:flex-row sm:items-center sm:gap-5">
-                    {/* Brand Logo + Intake Meta */}
-                    <div className="flex min-w-0 shrink-0 items-center gap-3.5 sm:w-[232px]">
-                      <CompanyLogo
-                        company={item.company}
-                        domain={item.logoDomain}
-                        mark={item.logoMark}
-                        brandColor={item.brandColor}
-                      />
-                      <div className="min-w-0 flex-1 space-y-1 overflow-hidden text-[11px] text-ink-muted">
-                        <div
-                          title={intakeLabel}
-                          className="flex min-w-0 items-center gap-1.5 font-medium"
-                        >
-                          <Calendar className="h-3.5 w-3.5 shrink-0 opacity-75" />
-                          <span className="truncate">{intakeLabel}</span>
-                        </div>
-                        <div
-                          title={workModeLabel}
-                          className="flex min-w-0 items-center gap-1.5 opacity-80"
-                        >
-                          <MapPin className="h-3.5 w-3.5 shrink-0 opacity-75" />
-                          <span className="truncate">{workModeLabel}</span>
-                        </div>
-                      </div>
-                    </div>
+                  {/* Centered Full-Color Employer Watermark (matching /compete) */}
+                  <CenteredEmployerWatermark item={item} />
 
-                    {/* Center Details */}
-                    <div className="min-w-0 flex-1">
-                      <div className="flex flex-wrap items-center gap-2">
-                        <span className="text-sm font-bold tracking-tight text-ink sm:text-[15px]">
-                          {item.company}
-                        </span>
-                        {item.status === "OPEN" && (
-                          <span className="rounded-full bg-emerald-500/15 px-2 py-0.5 text-[10px] font-bold uppercase tracking-wider text-emerald-700 dark:text-emerald-300">
-                            {lang === "ms" ? "Dibuka" : "Open Now"}
-                          </span>
-                        )}
-                      </div>
-                      <p className="mt-0.5 text-xs text-ink-secondary">
-                        {lang === "ms" ? item.programMs : item.programEn}
+                  {/* Left Fixed-Width Intake & Work Mode Column */}
+                  <div className="relative z-10 flex shrink-0 items-center justify-between gap-2 md:w-44 md:flex-col md:items-start md:border-r md:border-line/70 md:pr-4">
+                    <div
+                      title={intakeLabel}
+                      className="flex min-w-0 max-w-full items-center gap-1.5 text-xs font-semibold text-ink-secondary"
+                    >
+                      <Calendar className="h-3.5 w-3.5 shrink-0 text-ink-muted" />
+                      <span className="truncate">{intakeLabel}</span>
+                    </div>
+                    <span
+                      title={workModeLabel}
+                      className="flex min-w-0 max-w-full items-center gap-1.5 text-[11px] text-ink-muted"
+                    >
+                      <MapPin className="h-3 w-3 shrink-0 opacity-75" />
+                      <span className="truncate">{workModeLabel}</span>
+                    </span>
+                  </div>
+
+                  {/* Middle Company, Program & Cobalt Allowance Highlight */}
+                  <div className="relative z-10 min-w-0 flex-1">
+                    <div className="flex flex-wrap items-center gap-1.5">
+                      <p className="truncate text-sm font-bold tracking-tight text-ink">
+                        {item.company}
                       </p>
-                      <p className="mt-1 font-mono text-xs font-bold text-[#020AFD] dark:text-[#7E96FF] sm:text-sm">
-                        {lang === "ms" ? item.allowanceMs : item.allowanceEn}
-                      </p>
-                      <div className="mt-2 flex flex-wrap items-center gap-2">
-                        <span className="rounded-full border border-line bg-elevated/70 px-2.5 py-0.5 text-[10px] font-semibold text-ink-muted">
-                          {lang === "ms" ? item.trackLabelMs : item.trackLabelEn}
+                      <BadgeCheck className="h-4 w-4 shrink-0 fill-[#020AFD]/15 text-[#020AFD] dark:fill-[#4F6BFF]/25 dark:text-[#6C8CFF]" />
+                      {item.status === "OPEN" && (
+                        <span className="rounded-md bg-emerald-500/14 px-1.5 py-0.5 text-[10px] font-bold text-emerald-700 dark:text-emerald-300">
+                          {lang === "ms" ? "Dibuka" : "Open"}
                         </span>
-                        <span className="text-[11px] text-ink-muted">
-                          {item.location}
-                        </span>
-                      </div>
+                      )}
+                    </div>
+                    <h3 className="mt-0.5 line-clamp-1 text-xs text-ink-muted">
+                      {lang === "ms" ? item.programMs : item.programEn}
+                    </h3>
+                    <p className="mt-1.5 text-base font-bold tracking-tight text-[#020AFD] dark:text-[#7E96FF]">
+                      {lang === "ms" ? item.allowanceMs : item.allowanceEn}
+                    </p>
+                    <div className="mt-2 flex flex-wrap items-center gap-2">
+                      <span className="rounded-md border border-line bg-elevated/75 px-2 py-0.5 text-[10px] font-medium text-ink-secondary backdrop-blur-[2px]">
+                        {lang === "ms" ? item.trackLabelMs : item.trackLabelEn}
+                      </span>
+                      <span className="text-[11px] text-ink-muted">
+                        {item.location}
+                      </span>
                     </div>
                   </div>
 
-                  {/* Right Actions */}
-                  <div className="flex shrink-0 items-center justify-end gap-2.5 border-t border-line pt-3 sm:border-t-0 sm:pt-0">
+                  {/* Right Bookmark + Inline Action */}
+                  <div className="relative z-10 flex shrink-0 items-center justify-between gap-3 pt-1 md:justify-end md:pt-0">
                     <button
                       type="button"
                       onClick={(e) => {
                         e.stopPropagation();
                         toggleSaved(item.slug);
                       }}
+                      aria-pressed={isSaved}
                       aria-label={isSaved ? "Remove bookmark" : "Bookmark track"}
-                      className={`inline-flex h-9 w-9 items-center justify-center rounded-xl border transition cursor-pointer ${
+                      className={`inline-flex h-8 w-8 items-center justify-center rounded-xl border transition cursor-pointer ${
                         isSaved
-                          ? "border-[#020AFD]/45 bg-[#020AFD]/12 text-[#020AFD] dark:border-[#4F6BFF]/55 dark:bg-[#4F6BFF]/20 dark:text-[#9DB2FF]"
-                          : "border-line bg-elevated/70 text-ink-muted hover:border-line-strong hover:text-ink"
+                          ? "border-[#020AFD]/45 bg-[#020AFD]/12 text-[#020AFD] dark:border-[#4F6BFF]/50 dark:bg-[#4F6BFF]/22 dark:text-[#7E96FF]"
+                          : "border-line bg-surface/85 text-ink-muted hover:text-ink"
                       }`}
                     >
                       <Bookmark
                         className={`h-4 w-4 ${isSaved ? "fill-current" : ""}`}
                       />
                     </button>
-                    <span className="inline-flex items-center gap-1 whitespace-nowrap text-xs font-bold text-ink transition group-hover:text-[#020AFD] dark:group-hover:text-[#8BA0FF]">
+
+                    <span className="inline-flex items-center gap-1 whitespace-nowrap text-xs font-semibold text-ink-secondary transition group-hover:text-[#020AFD] dark:group-hover:text-[#7E96FF]">
                       <span>{lang === "ms" ? "Lihat butiran" : "View details"}</span>
-                      <ArrowRight className="h-3.5 w-3.5 transition-transform group-hover:translate-x-0.5" />
+                      <ArrowRight className="h-3.5 w-3.5 transition-transform duration-200 group-hover:translate-x-0.5" />
                     </span>
                   </div>
-                </div>
+                </motion.article>
               );
             })
           )}
@@ -807,24 +889,18 @@ Tarikh:`;
               className="relative z-10 max-h-[90vh] w-full max-w-lg overflow-y-auto rounded-3xl border border-line-strong bg-surface p-6 shadow-2xl"
             >
               <div className="flex items-start justify-between gap-3">
-                <div className="flex items-center gap-3">
-                  <CompanyLogo
-                    company={selectedItem.company}
-                    domain={selectedItem.logoDomain}
-                    mark={selectedItem.logoMark}
-                    brandColor={selectedItem.brandColor}
-                    size="sm"
-                  />
-                  <div>
+                <div>
+                  <div className="flex items-center gap-1.5">
                     <h2 className="text-lg font-extrabold tracking-tight text-ink">
                       {selectedItem.company}
                     </h2>
-                    <p className="mt-0.5 text-xs font-medium text-ink-secondary">
-                      {lang === "ms"
-                        ? selectedItem.programMs
-                        : selectedItem.programEn}
-                    </p>
+                    <BadgeCheck className="h-4 w-4 shrink-0 fill-[#020AFD]/15 text-[#020AFD] dark:fill-[#4F6BFF]/25 dark:text-[#6C8CFF]" />
                   </div>
+                  <p className="mt-0.5 text-xs font-medium text-ink-secondary">
+                    {lang === "ms"
+                      ? selectedItem.programMs
+                      : selectedItem.programEn}
+                  </p>
                 </div>
                 <button
                   type="button"
@@ -836,18 +912,21 @@ Tarikh:`;
                 </button>
               </div>
 
-              <div className="mt-4 rounded-2xl border border-[#020AFD]/25 bg-[#020AFD]/[0.07] p-4 dark:border-[#4F6BFF]/35 dark:bg-[#4F6BFF]/[0.12]">
-                <p className="font-mono text-base font-extrabold text-[#020AFD] dark:text-[#8BA0FF]">
-                  {lang === "ms"
-                    ? selectedItem.allowanceMs
-                    : selectedItem.allowanceEn}
-                </p>
-                <p className="mt-1 text-xs text-ink-muted">
-                  {selectedItem.location} /{" "}
-                  {lang === "ms"
-                    ? selectedItem.workModeMs
-                    : selectedItem.workModeEn}
-                </p>
+              <div className="relative mt-4 overflow-hidden rounded-2xl border border-[#020AFD]/25 bg-[#020AFD]/[0.07] p-4 dark:border-[#4F6BFF]/35 dark:bg-[#4F6BFF]/[0.12]">
+                <CenteredEmployerWatermark item={selectedItem} compact />
+                <div className="relative z-10">
+                  <p className="text-base font-extrabold tracking-tight text-[#020AFD] dark:text-[#8BA0FF]">
+                    {lang === "ms"
+                      ? selectedItem.allowanceMs
+                      : selectedItem.allowanceEn}
+                  </p>
+                  <p className="mt-1 text-xs text-ink-muted">
+                    {selectedItem.location} /{" "}
+                    {lang === "ms"
+                      ? selectedItem.workModeMs
+                      : selectedItem.workModeEn}
+                  </p>
+                </div>
               </div>
 
               <p className="mt-4 text-xs leading-relaxed text-ink-secondary sm:text-sm">

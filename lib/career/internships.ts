@@ -4,12 +4,26 @@ export type CareerTrack =
   | "ENGINEERING"
   | "GOV_GLC";
 
+export type EmployerWatermarkKey =
+  | "petronas"
+  | "maybank"
+  | "grab"
+  | "shell"
+  | "shopee"
+  | "big4"
+  | "intel"
+  | "khazanah"
+  | "tnb"
+  | "celcomdigi"
+  | "cimb"
+  | "mystep";
+
 export interface InternshipOpportunity {
   slug: string;
   company: string;
-  logoDomain: string;
-  logoMark: string;
-  brandColor: string;
+  logoSrc?: string;
+  logoDarkInvert?: boolean;
+  watermarkKey: EmployerWatermarkKey;
   programEn: string;
   programMs: string;
   track: CareerTrack;
@@ -34,9 +48,8 @@ export const INTERNSHIPS_DATA: InternshipOpportunity[] = [
   {
     slug: "petronas-industrial-training",
     company: "PETRONAS",
-    logoDomain: "petronas.com",
-    logoMark: "PET",
-    brandColor: "#00A19B",
+    logoSrc: "/logos/petronas-pesp-scholarship.png",
+    watermarkKey: "petronas",
     programEn: "Industrial Training (LI) Programme",
     programMs: "Program Latihan Industri (LI)",
     track: "ENGINEERING",
@@ -69,9 +82,7 @@ export const INTERNSHIPS_DATA: InternshipOpportunity[] = [
   {
     slug: "maybank-global-banking-tech",
     company: "Maybank",
-    logoDomain: "maybank.com",
-    logoMark: "MBB",
-    brandColor: "#E5A800",
+    watermarkKey: "maybank",
     programEn: "Global Banking & Tech Internship",
     programMs: "Latihan Industri Perbankan & Teknologi",
     track: "FINANCE_AUDIT",
@@ -104,9 +115,7 @@ export const INTERNSHIPS_DATA: InternshipOpportunity[] = [
   {
     slug: "grab-malaysia-tech-data",
     company: "Grab Malaysia",
-    logoDomain: "grab.com",
-    logoMark: "GRB",
-    brandColor: "#00B14F",
+    watermarkKey: "grab",
     programEn: "Software, Data & Ops Internships",
     programMs: "Latihan Industri Perisian, Data & Operasi",
     track: "TECH_CLOUD",
@@ -139,9 +148,7 @@ export const INTERNSHIPS_DATA: InternshipOpportunity[] = [
   {
     slug: "shell-malaysia-assessed-internship",
     company: "Shell Malaysia",
-    logoDomain: "shell.com.my",
-    logoMark: "SHL",
-    brandColor: "#DD1D21",
+    watermarkKey: "shell",
     programEn: "Shell Assessed Internship Programme",
     programMs: "Program Latihan Industri Dinilai Shell",
     track: "ENGINEERING",
@@ -174,9 +181,7 @@ export const INTERNSHIPS_DATA: InternshipOpportunity[] = [
   {
     slug: "shopee-malaysia-apprentice",
     company: "Shopee Malaysia",
-    logoDomain: "shopee.com.my",
-    logoMark: "SHP",
-    brandColor: "#EE4D2D",
+    watermarkKey: "shopee",
     programEn: "Tech, Product & E-Commerce Internship",
     programMs: "Latihan Industri Tech, Produk & E-Dagang",
     track: "TECH_CLOUD",
@@ -209,9 +214,7 @@ export const INTERNSHIPS_DATA: InternshipOpportunity[] = [
   {
     slug: "big4-audit-advisory-tech",
     company: "Big 4 (PwC, EY, Deloitte, KPMG)",
-    logoDomain: "pwc.com",
-    logoMark: "B4",
-    brandColor: "#D04A02",
+    watermarkKey: "big4",
     programEn: "Audit, Tax & Technology Consulting LI",
     programMs: "LI Audit, Cukai & Perundingan Teknologi",
     track: "FINANCE_AUDIT",
@@ -244,9 +247,7 @@ export const INTERNSHIPS_DATA: InternshipOpportunity[] = [
   {
     slug: "intel-malaysia-engineering-it",
     company: "Intel Malaysia",
-    logoDomain: "intel.com",
-    logoMark: "INT",
-    brandColor: "#0071C5",
+    watermarkKey: "intel",
     programEn: "Semiconductor, Hardware & Software Intern",
     programMs: "Latihan Industri Semikonduktor, Perkakasan & Perisian",
     track: "TECH_CLOUD",
@@ -279,9 +280,7 @@ export const INTERNSHIPS_DATA: InternshipOpportunity[] = [
   {
     slug: "khazanah-nasional-internship",
     company: "Khazanah Nasional",
-    logoDomain: "khazanah.com.my",
-    logoMark: "KHZ",
-    brandColor: "#1B4965",
+    watermarkKey: "khazanah",
     programEn: "Investments & Corporate Internship",
     programMs: "Latihan Industri Pelaburan & Korporat",
     track: "FINANCE_AUDIT",
@@ -314,9 +313,7 @@ export const INTERNSHIPS_DATA: InternshipOpportunity[] = [
   {
     slug: "tnb-industrial-training",
     company: "Tenaga Nasional (TNB)",
-    logoDomain: "tnb.com.my",
-    logoMark: "TNB",
-    brandColor: "#0052A5",
+    watermarkKey: "tnb",
     programEn: "Electrical, Grid & Digital IT LI",
     programMs: "LI Kejuruteraan Elektrik, Grid & IT Digital",
     track: "ENGINEERING",
@@ -349,9 +346,7 @@ export const INTERNSHIPS_DATA: InternshipOpportunity[] = [
   {
     slug: "celcomdigi-axiata-digital",
     company: "CelcomDigi / Axiata",
-    logoDomain: "celcomdigi.com",
-    logoMark: "CD",
-    brandColor: "#0066CC",
+    watermarkKey: "celcomdigi",
     programEn: "Network, Cloud & Data Internship",
     programMs: "Latihan Industri Rangkaian, Awan & Data",
     track: "TECH_CLOUD",
@@ -384,9 +379,7 @@ export const INTERNSHIPS_DATA: InternshipOpportunity[] = [
   {
     slug: "cimb-internship-programme",
     company: "CIMB",
-    logoDomain: "cimb.com",
-    logoMark: "CMB",
-    brandColor: "#D71920",
+    watermarkKey: "cimb",
     programEn: "CIMB Student Internship & Digital Track",
     programMs: "Latihan Industri Pelajar & Trek Digital CIMB",
     track: "FINANCE_AUDIT",
@@ -419,9 +412,7 @@ export const INTERNSHIPS_DATA: InternshipOpportunity[] = [
   {
     slug: "mystep-gov-glc-track",
     company: "MySTEP (Ministry of Finance)",
-    logoDomain: "mof.gov.my",
-    logoMark: "MY",
-    brandColor: "#020AFD",
+    watermarkKey: "mystep",
     programEn: "Short-Term Employment & Gov/GLC Track",
     programMs: "Program Pekerjaan Jangka Pendek Kerajaan & GLC",
     track: "GOV_GLC",
