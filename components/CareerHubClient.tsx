@@ -21,6 +21,7 @@ import {
   Scale,
   Search,
   Send,
+  Share2,
   ShieldAlert,
   X,
 } from "lucide-react";
@@ -325,6 +326,17 @@ export default function CareerHubClient() {
       }
     } catch {
       // Ignore storage errors
+    }
+
+    try {
+      const params = new URLSearchParams(window.location.search);
+      const itemSlug = params.get("item");
+      if (itemSlug) {
+        const match = INTERNSHIPS_DATA.find((i) => i.slug === itemSlug);
+        if (match) setSelectedItem(match);
+      }
+    } catch {
+      // Ignore URL parse errors
     }
   }, []);
 
@@ -976,6 +988,34 @@ Tarikh:`;
                     {lang === "ms" ? "Buka Portal Rasmi" : "Open Official Portal"}
                   </span>
                   <ExternalLink className="h-3.5 w-3.5" />
+                </a>
+                <a
+                  href={`https://wa.me/?text=${encodeURIComponent(
+                    `${selectedItem.company} — ${
+                      lang === "ms"
+                        ? selectedItem.programMs
+                        : selectedItem.programEn
+                    } (${
+                      lang === "ms"
+                        ? selectedItem.allowanceMs
+                        : selectedItem.allowanceEn
+                    }). Portal & panduan LI di SiswaMY: ${
+                      typeof window !== "undefined"
+                        ? `${window.location.origin}/career?item=${encodeURIComponent(
+                            selectedItem.slug
+                          )}`
+                        : `/career?item=${encodeURIComponent(
+                            selectedItem.slug
+                          )}`
+                    }`
+                  )}`}
+                  target="_blank"
+                  rel="noopener noreferrer"
+                  onClick={() => playUiSound("tick")}
+                  className="inline-flex items-center justify-center gap-1.5 rounded-xl border border-emerald-500/35 bg-emerald-500/12 px-3.5 py-2.5 text-xs font-semibold text-emerald-700 transition hover:bg-emerald-500/20 dark:text-emerald-300"
+                >
+                  <Share2 className="h-3.5 w-3.5" />
+                  <span>WhatsApp</span>
                 </a>
                 <button
                   type="button"

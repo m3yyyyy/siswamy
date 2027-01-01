@@ -45,10 +45,25 @@ export async function generateMetadata({
   const siteUrl = getSiteUrl();
   const count = getBenefitsByCategory(category).length;
 
+  const canonicalUrl = `${siteUrl}/categories/${slug}`;
+  const description = `Browse ${count} verified Malaysian student schemes under ${label.en} (${label.ms}).`;
+
   return {
     title: `${label.en} (${count}) | SiswaMY Benefits Hub`,
-    description: `Browse ${count} verified Malaysian student schemes under ${label.en} (${label.ms}).`,
-    alternates: { canonical: `${siteUrl}/categories/${slug}` },
+    description,
+    alternates: { canonical: canonicalUrl },
+    openGraph: {
+      title: `${label.en} (${count}) | SiswaMY`,
+      description,
+      url: canonicalUrl,
+      siteName: "SiswaMY",
+      type: "website",
+    },
+    twitter: {
+      card: "summary_large_image",
+      title: `${label.en} (${count}) | SiswaMY`,
+      description,
+    },
   };
 }
 

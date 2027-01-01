@@ -1,6 +1,7 @@
 import fs from "node:fs";
 import path from "node:path";
 import type { Metadata } from "next";
+import { getSiteUrl } from "@/lib/siteUrl";
 import ToolsHubClient from "@/components/ToolsHubClient";
 import type { BenefitDeadline } from "@/lib/benefits/types";
 import { COMPETITIONS_DATA } from "@/lib/compete/competitions";
@@ -9,10 +10,26 @@ import type {
   SavedPlanCompetition,
 } from "@/lib/tools/savedPlanCatalog";
 
+const siteUrl = getSiteUrl();
+
 export const metadata: Metadata = {
   title: "Student Calculators & Saved Plan (GPA, Budget, B40 & PTPTN) | SiswaMY",
   description:
     "Malaysian student calculators: First-Class CGPA waiver planner, course-by-course semester GPA, DOSM B40/M40/T20 checker, PTPTN 1% Ujrah estimator, semester budget splitter and saved plan .ics export.",
+  openGraph: {
+    title: "Student Calculators & Saved Plan | SiswaMY",
+    description:
+      "First-Class CGPA waiver planner, PTPTN 1% Ujrah estimator, DOSM B40/M40/T20 checker and semester budget splitter.",
+    url: `${siteUrl}/tools`,
+    siteName: "SiswaMY",
+    type: "website",
+  },
+  twitter: {
+    card: "summary_large_image",
+    title: "Student Calculators & Saved Plan | SiswaMY",
+    description:
+      "CGPA waiver planner, PTPTN 1% Ujrah estimator, B40 checker & budget tools.",
+  },
 };
 
 function readString(rec: Record<string, unknown>, keys: string[]): string {

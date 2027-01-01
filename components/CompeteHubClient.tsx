@@ -12,6 +12,7 @@ import {
   Cpu,
   ExternalLink,
   Flag,
+  Share2,
   Globe,
   GraduationCap,
   MapPin,
@@ -252,6 +253,17 @@ export default function CompeteHubClient() {
       }
     } catch {
       // Ignore storage errors
+    }
+
+    try {
+      const params = new URLSearchParams(window.location.search);
+      const itemSlug = params.get("item");
+      if (itemSlug) {
+        const match = COMPETITIONS_DATA.find((c) => c.slug === itemSlug);
+        if (match) setSelected(match);
+      }
+    } catch {
+      // Ignore URL parse errors
     }
 
     const onKeyDown = (e: KeyboardEvent) => {
@@ -909,6 +921,30 @@ export default function CompeteHubClient() {
                       : "Visit Official Portal"}
                   </span>
                   <ExternalLink className="h-3.5 w-3.5" />
+                </a>
+                <a
+                  href={`https://wa.me/?text=${encodeURIComponent(
+                    `${selected.organizer}: ${
+                      lang === "ms" ? selected.title_ms : selected.title_en
+                    } (${
+                      lang === "ms"
+                        ? selected.highlight_ms
+                        : selected.highlight_en
+                    }). Info & portal di SiswaMY: ${
+                      typeof window !== "undefined"
+                        ? `${window.location.origin}/compete?item=${encodeURIComponent(
+                            selected.slug
+                          )}`
+                        : `/compete?item=${encodeURIComponent(selected.slug)}`
+                    }`
+                  )}`}
+                  target="_blank"
+                  rel="noopener noreferrer"
+                  onClick={() => playUiSound("tick")}
+                  className="inline-flex items-center gap-1.5 rounded-full border border-emerald-500/35 bg-emerald-500/12 px-3.5 py-2.5 text-xs font-semibold text-emerald-700 transition hover:bg-emerald-500/20 dark:text-emerald-300"
+                >
+                  <Share2 className="h-3.5 w-3.5" />
+                  <span>WhatsApp</span>
                 </a>
                 <button
                   type="button"
